@@ -1,5 +1,7 @@
+import { Banner } from "../models/banner";
+
 export class Bannercontroller {
-    private _banners: string[];
+    private _banners: Banner[];
     private _view: HTMLElement;
     private _currentSlideIndex: number = 0;
     private _intervalId: NodeJS.Timeout | null = null;
@@ -18,15 +20,14 @@ export class Bannercontroller {
 
     private showBanner(): void {
         if (this._banners.length !== 0) {
-            const bannerData: { title: string; imageUrl: string } = JSON.parse(
-                this._banners[this._currentSlideIndex]) as { title: string; imageUrl: string}
+            const banner: Banner = this._banners[this._currentSlideIndex];
 
             const bannerSlide: HTMLElement = document.createElement("article");
             bannerSlide.classList.add("banner");
             const bannerTitle: HTMLElement = document.createElement("h1");
-            bannerTitle.innerText = bannerData.title;
+            bannerTitle.innerText = banner.getTitle();
             bannerSlide.appendChild(bannerTitle);
-            bannerSlide.style.backgroundImage = `url('${bannerData.imageUrl}')`;
+            bannerSlide.style.backgroundImage = `url('${banner.getImageUrl()}')`;
 
             this._view.replaceChild(bannerSlide, this._view.firstChild as Node);
         }
@@ -58,11 +59,7 @@ export class Bannercontroller {
         this.showBanner();
     }
 
-    private loadbanners(): string[] {
-        return [
-            JSON.stringify({ title: "Banner 1", imageurl: "https://picsum.photos/1920/200?1" }),
-            JSON.stringify({ title: "Banner 2", imageurl: "https://picsum.photos/1920/200?2" }),
-            JSON.stringify({ title: "Banner 3", imageurl: "https://picsum.photos/1920/200?3" }),
-        ];
+    private loadbanners(): Banner[] {
+        return Banner.getAll();
     }
 }
