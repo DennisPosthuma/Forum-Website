@@ -1,11 +1,10 @@
-import { Bannercontroller } from "../controllers/Logincontroller";
-
-function app(): void {
-    const view: HTMLElement = document.querySelector("#banner-container") as HTMLElement;
-    const bannercontroller: Bannercontroller = new Bannercontroller(view);
-    bannercontroller.render();
+function inlogvelder(): void {
+    const gebruikersnaam: HTMLElement = document.querySelector("inloggen") as HTMLElement;
+    const wachtwoord: HTMLElement = document.querySelector("wachtwoord") as HTMLElement;
+    console.log(wachtwoord);
+    console.log(gebruikersnaam);
 }
 
-
-
-app();
+document.getElementById("loginknop")?.addEventListener("click", () => {
+    inlogvelder();
+});
