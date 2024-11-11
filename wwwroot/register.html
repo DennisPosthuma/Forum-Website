@@ -21,7 +21,7 @@
             <a href="/hboictcloud.html">HBO-ICT.Cloud</a>
         </div>
     </nav>
-
+<div class="registratieVelden">
     <h1>Registreren</h1>
     <p>Voer de volgende velden in om een account the creëren.</p>
 
@@ -34,7 +34,7 @@
     </section>
 
     <section class="aanmaken_wachtwoord">
-        <input type="text" id="wachtwoord" placeholder="Maak een wachtwoord aan" />
+        <input type="password" id="wachtwoord" placeholder="Maak een wachtwoord aan" />
 
         <div id="wachtwoord-resultaat"></div>
 
@@ -42,7 +42,7 @@
     </section>
 
     <section class="email_toeveogen">
-        <input type="text" id="email" placeholder="Voeg een geldig email address toe." />
+        <input type="email" id="email" placeholder="Voeg een geldig email address toe." />
 
         <div id="email_adress"></div>
 
@@ -52,6 +52,8 @@
     <section class="registreren">
         <button class="button" id="registreer_button">Registreer</button>
     </section>
+</div>
 </body>
 
+<script src="/src/views/register.ts"></script>
 </html>

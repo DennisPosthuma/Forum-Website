@@ -7,7 +7,6 @@
 
 body {
     font-family: Arial, sans-serif;
-    line-height: 1.6;
 }
 
 h1 {
@@ -21,13 +20,20 @@ p {
     margin-bottom: 1rem;
 }
 
+.registratieVelden {
+background-color: white;
+margin-left: 30%;
+margin-right: 30%;
+
+}
+
 section {
     max-width: 500px;
     margin: 0 auto;
-    padding: 1rem;
+    padding: 1rem; 
 }
 
-input[type="text"] {
+input {
     width: 100%;
     padding: 0.5rem;
     margin-bottom: 0.5rem;
