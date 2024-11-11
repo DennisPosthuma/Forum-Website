@@ -1,6 +1,6 @@
 function inlogvelder(): void {
-    const gebruikersnaam: HTMLElement = document.querySelector("inloggen") as HTMLElement;
-    const wachtwoord: HTMLElement = document.querySelector("wachtwoord") as HTMLElement;
+    const gebruikersnaam: string = (<HTMLInputElement> document.getElementById("inloggen")).value;
+    const wachtwoord: string = (<HTMLInputElement> document.getElementById("wachtwoord")).value;
     console.log(wachtwoord);
     console.log(gebruikersnaam);
 }
