@@ -1,0 +1,14 @@
+h1 {
+    font-size: 2rem;
+    margin: 1rem 0;
+    text-align: center;
+}
+
+.inloggen {
+    justify-content: center;
+    text-align: center;
+}
+
+.btn {
+    font-size: 2rem;
+}
