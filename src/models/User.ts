@@ -17,17 +17,9 @@ constructor(username: string, password: string, email: string, id: number) {
 async doesUserExistsForEmail(email: string): Promise<boolean | undefined>
 async doesUserExistForUsername(password: string): Promise<boolean|undefined>
 async getUserById(id: number): Promise<boolean | undefined>
-async getUserByEmailAndPassword(email: string, password: string): Promise<User| undefined>
+async getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined>
 async create(): Promise<boolean>
 async update(): Promise<boolean>
 async delete(): Promise<boolean>
 
 // getters en setters
-get id(): number
-get email(): string
-set email(email: string)
-get password(): string
-set password(password: string)
-get username(): string
-set username(username: string)
-
