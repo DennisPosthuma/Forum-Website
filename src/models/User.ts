@@ -1,5 +1,5 @@
 import "../hicConfig";
-import { api } from "@hboictcloud/api";
+// import { api } from "@hboictcloud/api";
 
 export class User {
     private _id: number;
@@ -27,10 +27,10 @@ export class User {
 }
 
 // CRUD
-// async doesUserExistsForEmail(email: string): Promise<boolean | undefined>
-// async doesUserExistForUsername(password: string): Promise<boolean|undefined>
-// async getUserById(id: number): Promise<boolean | undefined>
-// async getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined>
-// async create(): Promise<boolean>
-// async update(): Promise<boolean>
-// async delete(): Promise<boolean>
+// public async doesUserExistsForEmail(email: string): Promise<boolean | undefined>
+// public async doesUserExistForUsername(password: string): Promise<boolean|undefined>
+// public async getUserById(id: number): Promise<boolean | undefined>
+// public async getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined>
+// public async create(): Promise<boolean>
+// pubic async update(): Promise<boolean>
+// public async delete(): Promise<boolean>
