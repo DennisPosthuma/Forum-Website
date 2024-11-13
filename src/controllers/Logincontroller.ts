@@ -1,26 +1,15 @@
-export class Logininloggen {
-    private gebruikersnaamInput: HTMLInputElement;
-    private wachtwoordInput: HTMLInputElement;
-    private inloggenknop: HTMLButtonElement;
+export class LoginController {
+    public constructor(private view: HTMLElement) {};
 
-    // Constructor ontvangt de invoervelden
-    public constructor(gebruikersnaamInput: HTMLInputElement, wachtwoordInput: HTMLInputElement, inloggenknop: HTMLButtonElement) {
-        this.gebruikersnaamInput = gebruikersnaamInput;
-        this.wachtwoordInput = wachtwoordInput;
-        this.inloggenknop = loginButton;
-
-        this.inloggenknop.addEventListener("click", () => this.onClickLogin());
+    private GetInputdata(): { gebruikersnaam: string; wachtwoord: string } {
+        const gebruikersnaam: string = (this.view.querySelector("#inloggen") as HTMLInputElement).value;
+        const wachtwoord: string = (this.view.querySelector("#wachtwoord") as HTMLInputElement).value;
+        return { gebruikersnaam, wachtwoord };
     }
 
-    // Functie om de waarden van gebruikersnaam en wachtwoord te loggen
     public async onClickLogin(): Promise<void> {
-        const gebruikersnaam = this.gebruikersnaamInput.value;
-        const wachtwoord = this.wachtwoordInput.value;
-
-        console.log("Gebruikersnaam:", gebruikersnaam);
-        console.log("Wachtwoord:", wachtwoord);
-
-        // Hier kun je verdere logica toevoegen voor het inloggen
-        // Bijvoorbeeld het versturen van de gegevens naar een server
-    }
+        const { gebruikersnaam, wachtwoord } = this.GetInputdata();
+        console.log(gebruikersnaam);
+        console.log(wachtwoord);
+    };
 }

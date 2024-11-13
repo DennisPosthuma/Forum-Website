@@ -34,3 +34,15 @@ export class User {
     public get email(): string { return this._email; }
     public set email(email: string) { this._email = email; }
 }
+<<<<<<< HEAD
+=======
+
+// CRUD
+// async doesUserExistsForEmail(email: string): Promise<boolean | undefined>
+// async doesUserExistForUsername(password: string): Promise<boolean|undefined>
+// async getUserById(id: number): Promise<boolean | undefined>
+// async getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined>
+// async create(): Promise<boolean>
+// async update(): Promise<boolean>
+// async delete(): Promise<boolean>
+>>>>>>> 07113aeaaac67bd2dbb07803e7af8f01c99f9d52

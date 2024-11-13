@@ -28,8 +28,9 @@
     <h1>Inloggen</h1>
 
     <!--Dit is het invoerveld voor het invullen van je gebruikersnaam-->
+<div id="inloggegevens"> 
     <form class="gebruikersnaamveld">
-        <input type="text" id="inloggen" placeholder="Voor je gebruikersnaam in" />
+        <input type="text" id="inloggen" placeholder="Voor je gebruikersnaam in"/>
 
         <div id="gebruiker-resultaat"></div>
 
@@ -38,7 +39,7 @@
 
     <!--Dit het invoerveld voor het invullen van je wachtwoord-->
     <form class="wachtwoordveld">
-        <input type="text" id="wachtwoord" placeholder="Voor je wachtwoord in" />
+        <input type="text" id="wachtwoord" placeholder="Voor je wachtwoord in" /> 
 
         <div id="wachtwoord-resultaat"></div>
 
@@ -46,11 +47,12 @@
     </form>
 
     <!--Dit is de knop die ervoor zorgt je inlogt-->
-    <section  class="inlogknop">
-        <button class="btn" id="loginknopje">Inloggen</button>
+    <section class="knopvoorinloggen">
+        <button class="knop" id="loginknopje">Inloggen</button>
     </section>
+</div>
 
-    <script src="/src/views/inloggen.ts" type="module"></script>
+    <script src="/src/views/login.ts" type="module"></script>
 </body>
 
 </html>
