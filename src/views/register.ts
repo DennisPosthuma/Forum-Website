@@ -1,11 +1,12 @@
+import { api } from "@hboictcloud/api";
+import "../hicConfig";
 // Haal de elementen van de HTML op met querySelector
 const usernameInput: HTMLInputElement = document.querySelector("#username")!;
 const passwordInput: HTMLInputElement = document.querySelector("#wachtwoord")!;
 const emailInput: HTMLInputElement = document.querySelector("#email")!;
 const registerButton: HTMLButtonElement = document.querySelector("#registreer_button")!;
 
-// Voeg een event listener toe aan de register knop
-registerButton.addEventListener("click", function () {
+registerButton.addEventListener("click", async function () {
     // Haal de waarden van de invoervelden op
     const username: string = usernameInput.value;
     const password: string = passwordInput.value;
@@ -13,16 +14,28 @@ registerButton.addEventListener("click", function () {
 
     // Controleer of alle velden zijn ingevuld
     if (username && password && email) {
-        // Sla de gegevens op in localStorage (of gebruik een andere methode zoals een server call)
-        localStorage.setItem("username", username);
-        localStorage.setItem("password", password);
-        localStorage.setItem("email", email);
+        try {
+            // Maak een insert query aan om de gebruiker toe te voegen
+            const result: unknown = await api.queryDatabase(
+                "INSERT INTO user (username, password, email) VALUES (?, ?, ?)",
+                usernameInput.value,
+                passwordInput.value,
+                emailInput.value
+            );
 
-        // Geef feedback aan de gebruiker (bijvoorbeeld een succesbericht)
-        alert("Account succesvol geregistreerd!");
+            // Verifieer het resultaat indien nodig
+            if (typeof result === "object" && result !== null) {
+                console.log("Registratie succesvol:", result);
+            }
+            else {
+                console.log("Onverwacht resultaat:", result);
+            }
+        }
+        catch (error) {
+            console.error("Er is een fout opgetreden bij het registreren:", error);
+        }
     }
     else {
-        // Geef een foutmelding als niet alle velden zijn ingevuld
-        alert("Vul alle velden in.");
+        console.log("Vul alle velden in.");
     }
 });

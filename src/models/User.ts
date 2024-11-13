@@ -1,5 +1,5 @@
 import "../hicConfig";
-import { api } from "@hboictcloud/api";
+// import { api } from "@hboictcloud/api";
 
 export class User {
     private _id: number;
@@ -13,7 +13,6 @@ export class User {
         this._password = password;
         this._email = email;
     }
-
 
     // Getters en setters
     public get id(): number { return this._id; }
