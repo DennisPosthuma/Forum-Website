@@ -25,17 +25,12 @@ export class User {
     public get email(): string { return this._email; }
     public set email(email: string) { this._email = email; }
 }
-<<<<<<< HEAD
 
 // CRUD
-async doesUserExistsForEmail(email: string): Promise<boolean | undefined>
-async doesUserExistForUsername(password: string): Promise<boolean|undefined>
-async getUserById(id: number): Promise<boolean | undefined>
-async getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined>
-async create(): Promise<boolean>
-async update(): Promise<boolean>
-async delete(): Promise<boolean>
-
-// getters en setters
-=======
->>>>>>> fdb2c58807498ffccb843662ab5aff976c25ee0a
+// async doesUserExistsForEmail(email: string): Promise<boolean | undefined>
+// async doesUserExistForUsername(password: string): Promise<boolean|undefined>
+// async getUserById(id: number): Promise<boolean | undefined>
+// async getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined>
+// async create(): Promise<boolean>
+// async update(): Promise<boolean>
+// async delete(): Promise<boolean>
