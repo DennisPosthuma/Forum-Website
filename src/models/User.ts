@@ -14,14 +14,6 @@ export class User {
         this._email = email;
     }
 
-    // CRUD
-    // public async doesUserExistsForEmail(email: string): Promise<boolean | undefined>
-    // public async doesUserExistForUsername(password: string): Promise<boolean|undefined>
-    // public async getUserById(id: number): Promise<boolean | undefined>
-    // public async getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined>
-    // public async create(): Promise<boolean>
-    // pubic async update(): Promise<boolean>
-    // public async delete(): Promise<boolean>
 
     // Getters en setters
     public get id(): number { return this._id; }
@@ -34,8 +26,6 @@ export class User {
     public get email(): string { return this._email; }
     public set email(email: string) { this._email = email; }
 }
-<<<<<<< HEAD
-=======
 
 // CRUD
 // async doesUserExistsForEmail(email: string): Promise<boolean | undefined>
@@ -45,4 +35,3 @@ export class User {
 // async create(): Promise<boolean>
 // async update(): Promise<boolean>
 // async delete(): Promise<boolean>
->>>>>>> 07113aeaaac67bd2dbb07803e7af8f01c99f9d52
