@@ -1,5 +1,5 @@
 export class LoginController {
-    public constructor( private view: HTMLElement) {};
+    public constructor(private view: HTMLElement) {};
 
     private GetInputdata(): { gebruikersnaam: string; wachtwoord: string } {
         const gebruikersnaam: string = (this.view.querySelector("#inloggen") as HTMLInputElement).value;
