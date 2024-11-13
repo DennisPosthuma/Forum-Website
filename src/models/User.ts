@@ -25,8 +25,6 @@ export class User {
     public get email(): string { return this._email; }
     public set email(email: string) { this._email = email; }
 }
-<<<<<<< HEAD
-=======
 
 // CRUD
 // async doesUserExistsForEmail(email: string): Promise<boolean | undefined>
@@ -36,4 +34,3 @@ export class User {
 // async create(): Promise<boolean>
 // async update(): Promise<boolean>
 // async delete(): Promise<boolean>
->>>>>>> 2bb5341cfac4bafbb36a14bf31649d877da50b48
