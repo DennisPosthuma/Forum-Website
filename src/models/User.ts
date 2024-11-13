@@ -1,5 +1,5 @@
 import "../hicConfig";
-// import { api } from "@hboictcloud/api";
+import { api } from "@hboictcloud/api";
 
 export class User {
     private _id: number;
@@ -14,6 +14,15 @@ export class User {
         this._email = email;
     }
 
+    // CRUD
+    // public async doesUserExistsForEmail(email: string): Promise<boolean | undefined>
+    // public async doesUserExistForUsername(password: string): Promise<boolean|undefined>
+    // public async getUserById(id: number): Promise<boolean | undefined>
+    // public async getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined>
+    // public async create(): Promise<boolean>
+    // pubic async update(): Promise<boolean>
+    // public async delete(): Promise<boolean>
+
     // Getters en setters
     public get id(): number { return this._id; }
     public get username(): string { return this._username; }
@@ -25,12 +34,3 @@ export class User {
     public get email(): string { return this._email; }
     public set email(email: string) { this._email = email; }
 }
-
-// CRUD
-// public async doesUserExistsForEmail(email: string): Promise<boolean | undefined>
-// public async doesUserExistForUsername(password: string): Promise<boolean|undefined>
-// public async getUserById(id: number): Promise<boolean | undefined>
-// public async getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined>
-// public async create(): Promise<boolean>
-// pubic async update(): Promise<boolean>
-// public async delete(): Promise<boolean>
