@@ -23,27 +23,19 @@
         <h1>Registreren</h1>
         <p>Voer de volgende velden in om een account te creëren.</p>
 
-        <section class="aanmaken_gebruikersnaam">
-            <p>Creëer uw eigen unieke gebruikersnaam!</p>
-            <input type="text" id="username" placeholder="Maak een gebruikersnaam aan" />
-            <div id="gebruiker-resultaat"></div>
-        </section>
-
-        <section class="aanmaken_wachtwoord">
-            <p>Maak een wachtwoord aan</p>
-            <input type="password" id="wachtwoord" placeholder="Maak een wachtwoord aan" />
-            <div id="wachtwoord-resultaat"></div>
-        </section>
-
-        <section class="email_toeveogen">
-            <p>Voeg een geldig e-mailadres toe</p>
-            <input type="email" id="email" placeholder="Voeg een geldig emailadres toe." />
-            <div id="email_adress"></div>
-        </section>
-
-        <section class="registreren">
-            <button class="button" id="registreer_button">Registreer</button>
-        </section>
+        <form id="registerForm">
+            <label for="username">Gebruikersnaam:</label>
+            <input type="text" id="username" name="username" required>
+            
+            <label for="wachtwoord">Wachtwoord:</label>
+            <input type="password" id="wachtwoord" name="password" required>
+            
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <button id="registreer_button" type="button">Registreren</button>
+        </form>
+        
     </div>
 
     <script type="module" src="/src/views/register.ts"></script>
