@@ -1,3 +1,4 @@
+import { error } from "console";
 import "../hicConfig";
 import { api } from "@hboictcloud/api";
 
@@ -23,6 +24,15 @@ export class LoginController {
                     username,
                     password
                 );
+
+                if (result.length === 0) {
+                    alert("Er is geen account gevonden");
+                }
+
+                else {
+                    console.log("Er is een account gevonden");
+                    window.location.href = "index.html";
+                }
 
                 // Verifieer het resultaat indien nodig
                 if (typeof result === "object" && result !== null) {
