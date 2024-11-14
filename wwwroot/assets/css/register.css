@@ -20,13 +20,6 @@ p {
     margin-bottom: 1rem;
 }
 
-.registratieVelden {
-background-color: white;
-margin-left: 30%;
-margin-right: 30%;
-
-}
-
 section {
     max-width: 500px;
     margin: 0 auto;
@@ -41,7 +34,8 @@ input {
     border-radius: 4px;
 }
 
-.registreren .button {
+#registreer_button {
+    margin-top: 1vh;
     background-color: var(--accent-color);
     display: block;
     width: 100%;

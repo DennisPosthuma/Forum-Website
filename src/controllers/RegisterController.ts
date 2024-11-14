@@ -64,6 +64,7 @@ export class RegisterController {
                 if (success) {
                     console.log("Registratie succesvol.");
                     alert("Je bent succesvol geregistreerd!");
+                    window.location.href = "inloggen.html";
                     // Redirect of toon succesbericht
                 }
                 else {
