@@ -1,5 +1,4 @@
-import "../hicConfig";
-// import { api } from "@hboictcloud/api";
+import { api } from "@hboictcloud/api";
 
 export class User {
     private _id: number;
@@ -24,13 +23,40 @@ export class User {
 
     public get email(): string { return this._email; }
     public set email(email: string) { this._email = email; }
-}
 
-// CRUD
-// async doesUserExistsForEmail(email: string): Promise<boolean | undefined>
-// async doesUserExistForUsername(password: string): Promise<boolean|undefined>
-// async getUserById(id: number): Promise<boolean | undefined>
-// async getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined>
-// async create(): Promise<boolean>
-// async update(): Promise<boolean>
-// async delete(): Promise<boolean>
+    // Methodes voor database-interactie
+    public static async createUser(username: string, password: string, email: string): Promise<boolean> {
+        try {
+            const result: unknown = await api.queryDatabase(
+                "INSERT INTO user (username, password, email) VALUES (?, ?, ?)",
+                username, password, email
+            );
+            return result !== null;
+        }
+        catch (error) {
+            console.error("Fout bij het maken van gebruiker:", error);
+            return false;
+        }
+    }
+
+    public static async doesUserExist(username: string, email: string): Promise<boolean> {
+        try {
+            const result: unknown = await api.queryDatabase(
+                "SELECT * FROM user WHERE username = ? OR email = ?",
+                username, email
+            );
+
+            // Controleer of er resultaten zijn
+            if (result && Array.isArray(result) && result.length > 0) {
+                return true;
+            }
+            else {
+                return false;
+            }
+        }
+        catch (error) {
+            console.error("Fout bij het controleren van de gebruiker:", error);
+            return false;
+        }
+    }
+}
