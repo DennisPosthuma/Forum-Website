@@ -2,7 +2,7 @@ import { User } from "../models/User";
 
 export class RegisterController {
     public view: HTMLElement;
-
+    public user!: User;
     public constructor(view: HTMLElement) {
         this.view = view;
     }
@@ -40,7 +40,7 @@ export class RegisterController {
                 }
 
                 // Controleert of het e-mailadres al bestaat
-                const emailExists: boolean = await User.doesUserExistByEmail(email);
+                const emailExists: boolean = await this.user.doesUserExistByEmail(email);
                 if (emailExists) {
                     console.log("E-mailadres bestaat al.");
                     alert("Dit e-mailadres is al geregistreerd. Gebruik een ander e-mailadres.");
@@ -60,16 +60,16 @@ export class RegisterController {
                 newUser.password = password;
                 newUser.email = email;
 
-                const success: boolean = await User.createUser(newUser.username, newUser.password, newUser.email);
+                // Geeft een succes berricht of een redirect met een aleert om het opneiw te maken
+                const success: boolean = await this.user.createUser(newUser.username, newUser.password, newUser.email);
                 if (success) {
                     console.log("Registratie succesvol.");
                     alert("Je bent succesvol geregistreerd!");
                     window.location.href = "inloggen.html";
-                    // Redirect of toon succesbericht
                 }
                 else {
                     console.log("Er is een fout opgetreden bij de registratie.");
-                    alert("Er is iets misgegaan tijdens de registratie. Probeer het opnieuw.");
+                    alert("Er bestaat al een account met dee E-mail. Probeer het opnieuw.");
                 }
             }
             else {

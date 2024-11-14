@@ -27,17 +27,15 @@ export class User {
     public set email(email: string) { this._email = email; }
 
     // Methodes voor database-interactie
-    public static async doesUserExistByEmail(email: string): Promise<boolean> {
+    public async doesUserExistByEmail(email: string): Promise<boolean> {
         try {
-            const result: unknown = await api.queryDatabase(
-                "SELECT * FROM user WHERE email = ?",
-                email
-            );
-
-            if (result && Array.isArray(result) && result.length > 0) {
+            const result: string = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as string;
+            if (result === email) {
                 return true;
             }
-            return false;
+            else {
+                return false;
+            }
         }
         catch (error) {
             console.error("Fout bij het controleren van de gebruiker:", error);
@@ -45,13 +43,12 @@ export class User {
         }
     }
 
-    public static async createUser(username: string, password: string, email: string): Promise<boolean> {
+    public async createUser(username: string, password: string, email: string): Promise<boolean> {
         try {
-            const result: unknown = await api.queryDatabase(
-                "INSERT INTO user (username, password, email) VALUES (?, ?, ?)",
-                username, password, email
-            );
-            return result !== null;
+            const result: Array<unknown> = await api.queryDatabase("INSERT INTO user (username, password, email) VALUES (?, ?, ?)", username, password, email) as Array<unknown>;
+            console.log (result);
+
+            return true;
         }
         catch (error) {
             console.error("Fout bij het maken van gebruiker:", error);
