@@ -7,13 +7,13 @@ export class RegisterController {
         this.view = view;
     }
 
-    // Functie om te valideren of een e-mailadres geldig is
+    // Functie om te valideren of een e-mailadres geldig is (from chatgpt)
     private isValidEmail(email: string): boolean {
         const emailRegex: RegExp = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
         return emailRegex.test(email);
     }
 
-    // Functie om te valideren of een wachtwoord veilig is
+    // Functie om te valideren of een wachtwoord veilig is (from chatgpt)
     private isValidPassword(password: string): boolean {
         const passwordRegex: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
         return passwordRegex.test(password);
@@ -32,14 +32,14 @@ export class RegisterController {
 
             // Controleer of de velden zijn ingevuld
             if (username && password && email) {
-                // Valideer e-mailadres
+                // Valideert het e-mailadres
                 if (!this.isValidEmail(email)) {
                     console.log("Ongeldig e-mailadres.");
                     alert("Voer een geldig e-mailadres in.");
                     return;
                 }
 
-                // Controleer of het e-mailadres al bestaat
+                // Controleert of het e-mailadres al bestaat
                 const emailExists: boolean = await User.doesUserExistByEmail(email);
                 if (emailExists) {
                     console.log("E-mailadres bestaat al.");
@@ -47,15 +47,15 @@ export class RegisterController {
                     return;
                 }
 
-                // Valideer wachtwoord
+                // Valideert het wachtwoord
                 if (!this.isValidPassword(password)) {
                     console.log("Wachtwoord voldoet niet aan de vereisten.");
                     alert("Het wachtwoord moet minimaal 8 tekens lang zijn, een hoofdletter, een kleine letter en een cijfer bevatten.");
                     return;
                 }
 
-                // Maak de nieuwe gebruiker aan
-                const newUser: User = new User(username, password, email); // Typedeclaratie toegevoegd
+                // Maakt de nieuwe gebruiker aan
+                const newUser: User = new User(username, password, email);
                 newUser.username = username;
                 newUser.password = password;
                 newUser.email = email;
