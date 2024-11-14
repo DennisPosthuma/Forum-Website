@@ -15,7 +15,6 @@ export class RegisterController {
 
     // Functie om te valideren of een wachtwoord veilig is
     private isValidPassword(password: string): boolean {
-        // Minimaal 8 tekens, minstens 1 hoofdletter, 1 kleine letter, 1 cijfer
         const passwordRegex: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
         return passwordRegex.test(password);
     }
@@ -56,7 +55,12 @@ export class RegisterController {
                 }
 
                 // Maak de nieuwe gebruiker aan
-                const success: boolean = await User.createUser(username, password, email);
+                const newUser: User = new User(username, password, email); // Typedeclaratie toegevoegd
+                newUser.username = username;
+                newUser.password = password;
+                newUser.email = email;
+
+                const success: boolean = await User.createUser(newUser.username, newUser.password, newUser.email);
                 if (success) {
                     console.log("Registratie succesvol.");
                     alert("Je bent succesvol geregistreerd!");
@@ -74,24 +78,3 @@ export class RegisterController {
         });
     }
 }
-
-// // CRUD
-// public static async doesUserExistsForEmail(email: string): Promise<boolean | undefined> {
-// }
-
-// public static async doesUserExistsForUsername(username: string):  Promise<boolean | undefined> {
-// }
-
-// public static async getUserById(id: number): Promise<User | undefined> {
-// }
-
-// public static async getUserByEmailAndPassword(email: string, password: string): Promise<User | undefined> {
-// }
-
-// public async create(): Promise<boolean> {
-// }
-
-// public async update(): Promise<boolean> {
-// }
-
-// public async delete(): Promise<boolean> {

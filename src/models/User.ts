@@ -15,6 +15,8 @@ export class User {
 
     // Getters en setters
     public get id(): number { return this._id; }
+    public set id(id: number) { this._id = id; }
+
     public get username(): string { return this._username; }
     public set username(username: string) { this._username = username; }
 
@@ -25,8 +27,6 @@ export class User {
     public set email(email: string) { this._email = email; }
 
     // Methodes voor database-interactie
-
-    // Controleert of gebruiker al bestaat op basis van e-mail
     public static async doesUserExistByEmail(email: string): Promise<boolean> {
         try {
             const result: unknown = await api.queryDatabase(
@@ -34,7 +34,6 @@ export class User {
                 [email]
             );
 
-            // Controleer of er resultaten zijn
             if (result && Array.isArray(result) && result.length > 0) {
                 return true;
             }
@@ -46,7 +45,6 @@ export class User {
         }
     }
 
-    // maakt niewe gebruiker aanmaken
     public static async createUser(username: string, password: string, email: string): Promise<boolean> {
         try {
             const result: unknown = await api.queryDatabase(
