@@ -7,6 +7,19 @@ export class RegisterController {
         this.view = view;
     }
 
+    // Functie om te valideren of een e-mailadres geldig is
+    private isValidEmail(email: string): boolean {
+        const emailRegex: RegExp = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+        return emailRegex.test(email);
+    }
+
+    // Functie om te valideren of een wachtwoord veilig is
+    private isValidPassword(password: string): boolean {
+        // Minimaal 8 tekens, minstens 1 hoofdletter, 1 kleine letter, 1 cijfer
+        const passwordRegex: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+        return passwordRegex.test(password);
+    }
+
     public onClickRegister(): void {
         const usernameInput: HTMLInputElement = document.querySelector("#username")!;
         const passwordInput: HTMLInputElement = document.querySelector("#wachtwoord")!;
@@ -20,11 +33,25 @@ export class RegisterController {
 
             // Controleer of de velden zijn ingevuld
             if (username && password && email) {
-                // Controleer of de gebruiker al bestaat
-                const userExists: boolean = await User.doesUserExist(username, email);
-                if (userExists) {
-                    console.log("Gebruiker bestaat al.");
-                    alert("De gebruiker met deze gebruikersnaam of e-mail bestaat al.");
+                // Valideer e-mailadres
+                if (!this.isValidEmail(email)) {
+                    console.log("Ongeldig e-mailadres.");
+                    alert("Voer een geldig e-mailadres in.");
+                    return;
+                }
+
+                // Controleer of het e-mailadres al bestaat
+                const emailExists: boolean = await User.doesUserExistByEmail(email);
+                if (emailExists) {
+                    console.log("E-mailadres bestaat al.");
+                    alert("Dit e-mailadres is al geregistreerd. Gebruik een ander e-mailadres.");
+                    return;
+                }
+
+                // Valideer wachtwoord
+                if (!this.isValidPassword(password)) {
+                    console.log("Wachtwoord voldoet niet aan de vereisten.");
+                    alert("Het wachtwoord moet minimaal 8 tekens lang zijn, een hoofdletter, een kleine letter en een cijfer bevatten.");
                     return;
                 }
 

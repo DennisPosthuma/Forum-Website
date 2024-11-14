@@ -25,37 +25,38 @@ export class User {
     public set email(email: string) { this._email = email; }
 
     // Methodes voor database-interactie
-    public static async createUser(username: string, password: string, email: string): Promise<boolean> {
-        try {
-            const result: unknown = await api.queryDatabase(
-                "INSERT INTO user (username, password, email) VALUES (?, ?, ?)",
-                username, password, email
-            );
-            return result !== null;
-        }
-        catch (error) {
-            console.error("Fout bij het maken van gebruiker:", error);
-            return false;
-        }
-    }
 
-    public static async doesUserExist(username: string, email: string): Promise<boolean> {
+    // Controleert of gebruiker al bestaat op basis van e-mail
+    public static async doesUserExistByEmail(email: string): Promise<boolean> {
         try {
             const result: unknown = await api.queryDatabase(
-                "SELECT * FROM user WHERE username = ? OR email = ?",
-                username, email
+                "SELECT * FROM user WHERE email = ?",
+                [email]
             );
 
             // Controleer of er resultaten zijn
             if (result && Array.isArray(result) && result.length > 0) {
                 return true;
             }
-            else {
-                return false;
-            }
+            return false;
         }
         catch (error) {
             console.error("Fout bij het controleren van de gebruiker:", error);
+            return false;
+        }
+    }
+
+    // maakt niewe gebruiker aanmaken
+    public static async createUser(username: string, password: string, email: string): Promise<boolean> {
+        try {
+            const result: unknown = await api.queryDatabase(
+                "INSERT INTO user (username, password, email) VALUES (?, ?, ?)",
+                [username, password, email]
+            );
+            return result !== null;
+        }
+        catch (error) {
+            console.error("Fout bij het maken van gebruiker:", error);
             return false;
         }
     }
