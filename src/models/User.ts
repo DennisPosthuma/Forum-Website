@@ -31,7 +31,7 @@ export class User {
         try {
             const result: unknown = await api.queryDatabase(
                 "SELECT * FROM user WHERE email = ?",
-                [email]
+                email
             );
 
             if (result && Array.isArray(result) && result.length > 0) {
@@ -49,7 +49,7 @@ export class User {
         try {
             const result: unknown = await api.queryDatabase(
                 "INSERT INTO user (username, password, email) VALUES (?, ?, ?)",
-                [username, password, email]
+                username, password, email
             );
             return result !== null;
         }
