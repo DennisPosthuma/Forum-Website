@@ -1,5 +1,5 @@
 import "../hicConfig";
-// import { api } from "@hboictcloud/api";
+import { api } from "@hboictcloud/api";
 
 export class User {
     private _id: number;
