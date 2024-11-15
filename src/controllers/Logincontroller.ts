@@ -1,4 +1,3 @@
-import { error } from "console";
 import "../hicConfig";
 import { api } from "@hboictcloud/api";
 
@@ -19,11 +18,7 @@ export class LoginController {
         if (username && password) {
             try {
                 // Maak een insert query aan om de gebruiker toe te voegen
-                const result: unknown = await api.queryDatabase(
-                    "SELECT * FROM user WHERE username = ? AND password = ?",
-                    username,
-                    password
-                );
+                const result: Array<unknown> = await api.queryDatabase("SELECT * FROM user WHERE username = ? AND password = ?", username, password) as Array<unknown>;
 
                 if (result.length === 0) {
                     alert("Er is geen account gevonden");
@@ -35,7 +30,7 @@ export class LoginController {
                 }
 
                 // Verifieer het resultaat indien nodig
-                if (typeof result === "object" && result !== null) {
+                if (typeof result === "object") {
                     console.log("Inloggen gelukt", result);
                 }
                 else {
