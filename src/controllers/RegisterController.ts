@@ -2,18 +2,20 @@ import { User } from "../models/User";
 
 export class RegisterController {
     public view: HTMLElement;
-    public user!: User;
+    public user: User;
+
     public constructor(view: HTMLElement) {
         this.view = view;
+        this.user = new User("", "", "");
     }
 
-    // Functie om te valideren of een e-mailadres geldig is (from chatgpt)
+    // Functie om te valideren of een e-mailadres geldig is (regexp from chatgpt)
     private isValidEmail(email: string): boolean {
         const emailRegex: RegExp = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
         return emailRegex.test(email);
     }
 
-    // Functie om te valideren of een wachtwoord veilig is (from chatgpt)
+    // Functie om te valideren of een wachtwoord veilig is (regexp from chatgpt)
     private isValidPassword(password: string): boolean {
         const passwordRegex: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
         return passwordRegex.test(password);
@@ -56,11 +58,8 @@ export class RegisterController {
 
                 // Maakt de nieuwe gebruiker aan
                 const newUser: User = new User(username, password, email);
-                newUser.username = username;
-                newUser.password = password;
-                newUser.email = email;
 
-                // Geeft een succes berricht of een redirect met een aleert om het opneiw te maken
+                // Geeft een succesbericht of een redirect met een alert om het opnieuw te maken
                 const success: boolean = await this.user.createUser(newUser.username, newUser.password, newUser.email);
                 if (success) {
                     console.log("Registratie succesvol.");
@@ -69,7 +68,7 @@ export class RegisterController {
                 }
                 else {
                     console.log("Er is een fout opgetreden bij de registratie.");
-                    alert("Er bestaat al een account met dee E-mail. Probeer het opnieuw.");
+                    alert("Er bestaat al een account met dit e-mailadres. Probeer het opnieuw.");
                 }
             }
             else {
