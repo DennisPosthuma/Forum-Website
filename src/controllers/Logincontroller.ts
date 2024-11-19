@@ -14,12 +14,9 @@ export class LoginController {
 
     public async onClickLogin(): Promise<void> {
         const { username, password } = this.GetInputdata();
-<<<<<<< HEAD
-=======
         console.log(username);
         console.log(password);
         sessionStorage.setItem("username", username);
->>>>>>> fda32f149ed0ff49fbe800ee2d638b206d060d45
 
         if (username && password) {
             try {

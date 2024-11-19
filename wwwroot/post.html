@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Code Exchange - Home</title>
+
+    <link rel="stylesheet" href="/assets/css/post.css" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">Code Exchange</div>
+    
+        <div class="nav-links">
+            <a href="/index.html" class="active">Home</a>
+            <a href="/inloggen.html" id="loginLink">Inloggen</a>
+            <button id="logout_button" style="display: none;">Uitloggen</button>
+            <span id="username_display" style="display: none;"></span>
+        </div>
+    </nav>
+
+<div id="postgegevens"> 
+    <form class="titelveld">
+        <textarea id="titel" placeholder="Titel"></textarea>
+
+        <div id="titel-resultaat"></div>
+
+        <div class="voorbeeld-titel"></div>
+    </form>
+
+    <form class="Commentveld">
+        <textarea id="comment" placeholder="Body"></textarea>
+
+        <div id="comment-resultaat"></div>
+
+        <div class="voorbeeld-comment"></div>
+    </form>
+
+    <section class="knopvoorposten">
+        <button class="knop" id="postknopje">Post</button>
+    </section>
+</div>
+
+    <script src="/src/views/post.ts" type="module"></script>
+    <script src="/src/views/logout.ts" type="module"></script>
+    <script src="/src/views/nav.ts" type="module"></script>
+</body>
+
+</html>
