@@ -29,13 +29,9 @@ export class User {
     // Methodes voor database-interactie
     public async doesUserExistByEmail(email: string): Promise<boolean> {
         try {
-            const result: string = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as string;
-            if (result === email) {
-                return true;
-            }
-            else {
-                return false;
-            }
+            // Controleer of de gebruiker bestaat via de e-mail in de database
+            const result: Array<unknown> = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as Array<unknown>;
+            return result.length > 0;
         }
         catch (error) {
             console.error("Fout bij het controleren van de gebruiker:", error);
@@ -45,13 +41,37 @@ export class User {
 
     public async createUser(username: string, password: string, email: string): Promise<boolean> {
         try {
+            // Maak een nieuwe gebruiker aan in de database
             const result: Array<unknown> = await api.queryDatabase("INSERT INTO user (username, password, email) VALUES (?, ?, ?)", username, password, email) as Array<unknown>;
-            console.log (result);
-
+            console.log(result);
             return true;
         }
         catch (error) {
             console.error("Fout bij het maken van gebruiker:", error);
+            return false;
+        }
+    }
+
+    public async updateUser(id: number, username: string, password: string, email: string): Promise<boolean> {
+        try {
+            const result: Array<unknown> = await api.queryDatabase("UPDATE user SET username = ?, password = ?, email = ? WHERE id = ?", username, password, email, id) as Array<unknown>;
+            console.log(result);
+            return true;
+        }
+        catch (error) {
+            console.error("Fout bij het bijwerken van gebruiker:", error);
+            return false;
+        }
+    }
+
+    public async deleteUser(id: number): Promise<boolean> {
+        try {
+            const result: Array<unknown> = await api.queryDatabase("DELETE FROM user WHERE id = ?", id) as Array<unknown>;
+            console.log(result);
+            return true;
+        }
+        catch (error) {
+            console.error("Fout bij het verwijderen van gebruiker:", error);
             return false;
         }
     }

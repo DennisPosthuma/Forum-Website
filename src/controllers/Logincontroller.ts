@@ -2,7 +2,9 @@ import "../hicConfig";
 import { api } from "@hboictcloud/api";
 
 export class LoginController {
-    public constructor(private view: HTMLElement) {};
+    public constructor(private view: HTMLElement) {
+        this.view = view;
+    };
 
     private GetInputdata(): { username: string; password: string } {
         const username: string = (this.view.querySelector("#inloggen") as HTMLInputElement).value;
@@ -12,6 +14,12 @@ export class LoginController {
 
     public async onClickLogin(): Promise<void> {
         const { username, password } = this.GetInputdata();
+<<<<<<< HEAD
+=======
+        console.log(username);
+        console.log(password);
+        sessionStorage.setItem("username", username);
+>>>>>>> fda32f149ed0ff49fbe800ee2d638b206d060d45
 
         if (username && password) {
             try {
