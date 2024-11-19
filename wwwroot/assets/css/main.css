@@ -18,3 +18,26 @@ body {
     font-size: 1.2em;
     color: var(--black);
 }
+
+.maincontent {
+    display: flex;
+    justify-content: center;
+}
+
+.Code-Exchange {
+    text-align: center;
+}
+
+.topnav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#comment {
+    overflow: hidden;
+    resize: none;
+    width: 100%;
+    font-size: 16px;
+    min-height: 50px;
+}

@@ -12,8 +12,6 @@ export class LoginController {
 
     public async onClickLogin(): Promise<void> {
         const { username, password } = this.GetInputdata();
-        console.log(username);
-        console.log(password);
 
         if (username && password) {
             try {
