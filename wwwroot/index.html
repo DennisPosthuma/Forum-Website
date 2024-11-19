@@ -13,16 +13,16 @@
 
 <body>
     <nav class="navbar">
-        <div class="logo">
-            Code Exchange
-        </div>
-
+        <div class="logo">Code Exchange</div>
+    
         <div class="nav-links">
             <a href="/index.html" class="active">Home</a>
-            <a href="/inloggen.html">Inloggen</a>
-            <a href="/hboictcloud.html">(temp) HBO-ICT.Cloud</a>
+            <a href="/inloggen.html" id="loginLink">Inloggen</a>
+            <button id="logout_button" style="display: none;">Uitloggen</button>
+            <span id="username_display" style="display: none;"></span>
         </div>
     </nav>
+    
 
     <main class="main-content">
         <h1>Welkom bij Code Exchange!</h1>
@@ -33,6 +33,8 @@
     </main>
 
     <script src="/src/views/index.ts" type="module"></script>
+    <script src="/src/views/logout.ts" type="module"></script>
+    <script src="/src/views/nav.ts" type="module"></script>
 </body>
 
 </html>

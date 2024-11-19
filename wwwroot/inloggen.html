@@ -13,14 +13,11 @@
 
 <body>
     <nav class="navbar">
-        <div class="logo">
-            Code Exchange
-        </div>
-
+        <div class="logo">Code Exchange</div>
         <div class="nav-links">
             <a href="/index.html" class="active">Home</a>
             <a href="/inloggen.html">Inloggen</a>
-            <a href="/hboictcloud.html">(temp) HBO-ICT.Cloud</a>
+            <button id="logout_button">Uitloggen</button>
         </div>
     </nav>
 
@@ -38,7 +35,7 @@
 
     <!--Dit het invoerveld voor het invullen van je wachtwoord-->
     <form class="wachtwoordveld">
-        <input type="text" id="wachtwoord" placeholder="Voor je wachtwoord in" /> 
+        <input type="password" id="wachtwoord" placeholder="Voor je wachtwoord in" /> 
 
         <div id="wachtwoord-resultaat"></div>
 
@@ -54,6 +51,8 @@
 </div>
 
     <script src="/src/views/login.ts" type="module"></script>
+    <script src="/src/views/logout.ts" type="module"></script>
+    <script src="/src/views//nav.ts"></script>
 </body>
 
 </html>
