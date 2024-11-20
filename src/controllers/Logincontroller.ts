@@ -28,7 +28,7 @@ export class LoginController {
                 }
 
                 else {
-                    console.log("Er is een account gevonden");
+                    alert("Je bent succesvol ingelogd");
                     window.location.href = "index.html";
                 }
 

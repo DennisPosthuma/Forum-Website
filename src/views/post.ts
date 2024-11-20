@@ -4,7 +4,7 @@ const view: HTMLElement = document.querySelector("#postgegevens") as HTMLElement
 
 document.getElementById("postknopje")?.addEventListener("click", async () => {
     const postController: PostController = new PostController(view);
-    await postController.onClickLogin();
+    await postController.onClickPost();
 });
 
 const textarea = document.getElementById("comment");

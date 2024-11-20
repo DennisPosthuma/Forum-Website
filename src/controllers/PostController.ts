@@ -1,17 +1,53 @@
-export class PostController {
-    public constructor(private view: HTMLElement) {
-        this.view = view;
-    };
+import { Post } from "../models/Post";
 
-    private GetInputdata(): { title: string; comment: string } {
-        const title: string = (this.view.querySelector("#titel") as HTMLInputElement).value;
-        const comment: string = (this.view.querySelector("#comment") as HTMLInputElement).value;
-        return { title, comment };
+export class PostController {
+    public view: HTMLElement;
+    public post: Post;
+
+    public constructor(view: HTMLElement) {
+        this.view = view;
+        this.post = new Post("", "", "", "");
     }
 
-    public onClickLogin(): Promise<void> {
-        const { title, comment } = this.GetInputdata();
-        console.log(title);
-        console.log(comment);
+    private GetInputdata(): { title: string; content: string } {
+        const title: string = (this.view.querySelector("#titel") as HTMLInputElement).value;
+        const content: string = (this.view.querySelector("#comment") as HTMLInputElement).value;
+        return { title, content };
+    }
+
+    public async onClickPost(): Promise<void> {
+        const user_id: string | null = sessionStorage.getItem("username");
+        const { title, content } = this.GetInputdata();
+
+        const timestamp: Date = new Date();
+        const created_at: string = timestamp.toLocaleString("nl-NL", {
+            hour12: false,
+            timeZone: "Europe/Amsterdam"
+        }).replace(",", "").replace(" ", "T");
+
+        // Controleer of de gebruiker is ingelogd
+        if (!user_id) {
+            alert("Je moet inloggen");
+            return;
+        }
+
+        // Controleer of beide invoervelden zijn ingevuld
+        if (!title || !content) {
+            alert("Niet allebei de invoervelden zijn ingevoerd");
+            return;
+        }
+
+        const newPost: Post = new Post(user_id, title, content, created_at);
+
+        // Geeft een succesbericht of een redirect met een alert om het opnieuw te maken
+        const success: boolean = await this.post.createPost(newPost.user_id, newPost.title, newPost.content, newPost.created_at);
+        if (success) {
+            console.log("Post maken succesvol.");
+            alert("De post is gemaakt");
+        }
+        else {
+            console.log("Er is een fout opgetreden bij de registratie.");
+            alert("Er bestaat al een account met dit e-mailadres. Probeer het opnieuw.");
+        }
     }
 };
