@@ -21,9 +21,14 @@ export class PostController {
 
         const timestamp: Date = new Date();
         const created_at: string = timestamp.toLocaleString("nl-NL", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
             hour12: false,
             timeZone: "Europe/Amsterdam",
-        }).replace(",", "").replace(" ", "T");
+        }).replace(",", ":");
 
         // Controleer of de gebruiker is ingelogd
         if (!username) {
