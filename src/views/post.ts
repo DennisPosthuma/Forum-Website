@@ -7,14 +7,14 @@ document.getElementById("postknopje")?.addEventListener("click", async () => {
     await postController.onClickPost();
 });
 
-const textarea = document.getElementById("comment");
+const textarea: HTMLElement = document.getElementById("comment");
 
 textarea.addEventListener("input", function () {
     this.style.height = "auto";
     this.style.height = this.scrollHeight + "px";
 });
 
-const textarea1 = document.getElementById("titel");
+const textarea1: HTMLElement = document.getElementById("titel");
 
 textarea1.addEventListener("keydown", function (event) {
     if (event.key === "Enter") {

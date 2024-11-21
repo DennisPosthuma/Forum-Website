@@ -40,6 +40,7 @@ export class LoginController {
                     console.log("Onverwacht resultaat", result);
                 }
             }
+
             catch (error) {
                 console.error("Er is een fout opgetreden bij het registreren:", error);
             }

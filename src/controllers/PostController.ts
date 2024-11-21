@@ -16,17 +16,17 @@ export class PostController {
     }
 
     public async onClickPost(): Promise<void> {
-        const user_id: string | null = sessionStorage.getItem("username");
+        const username: string | null = sessionStorage.getItem("username");
         const { title, content } = this.GetInputdata();
 
         const timestamp: Date = new Date();
         const created_at: string = timestamp.toLocaleString("nl-NL", {
             hour12: false,
-            timeZone: "Europe/Amsterdam"
+            timeZone: "Europe/Amsterdam",
         }).replace(",", "").replace(" ", "T");
 
         // Controleer of de gebruiker is ingelogd
-        if (!user_id) {
+        if (!username) {
             alert("Je moet inloggen");
             return;
         }
@@ -37,10 +37,10 @@ export class PostController {
             return;
         }
 
-        const newPost: Post = new Post(user_id, title, content, created_at);
+        const newPost: Post = new Post(username, title, content, created_at);
 
         // Geeft een succesbericht of een redirect met een alert om het opnieuw te maken
-        const success: boolean = await this.post.createPost(newPost.user_id, newPost.title, newPost.content, newPost.created_at);
+        const success: boolean = await this.post.createPost(newPost.username, newPost.title, newPost.content, newPost.created_at);
         if (success) {
             console.log("Post maken succesvol.");
             alert("De post is gemaakt");
