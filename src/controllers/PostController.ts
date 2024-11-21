@@ -22,7 +22,7 @@ export class PostController {
         const timestamp: Date = new Date();
         const created_at: string = timestamp.toLocaleString("nl-NL", {
             hour12: false,
-            timeZone: "Europe/Amsterdam"
+            timeZone: "Europe/Amsterdam",
         }).replace(",", "").replace(" ", "T");
 
         // Controleer of de gebruiker is ingelogd
