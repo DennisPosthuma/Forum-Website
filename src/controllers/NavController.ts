@@ -1,4 +1,3 @@
-// navbarController.ts
 export class NavbarController {
     public constructor(public view: HTMLElement) {
         this.view = view;

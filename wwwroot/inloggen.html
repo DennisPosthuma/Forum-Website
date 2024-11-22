@@ -9,16 +9,13 @@
 
     <link rel="stylesheet" href="/assets/css/inloggen.css" />
     <link rel="stylesheet" href="/assets/css/main.css" />
+    <link rel="stylesheet" href="/assets/css/menu.css" />
 </head>
 
 <body>
     <nav class="navbar">
         <div class="logo">Code Exchange</div>
-        <div class="nav-links">
-            <a href="/index.html" class="active">Home</a>
-            <a href="/inloggen.html">Inloggen</a>
-            <button id="logout_button">Uitloggen</button>
-        </div>
+        <div id="sidebarMenu"></div>
     </nav>
 
     <h1>Inloggen</h1>
@@ -51,8 +48,8 @@
 </div>
 
     <script src="/src/views/login.ts" type="module"></script>
-    <script src="/src/views/logout.ts" type="module"></script>
     <script src="/src/views//nav.ts"></script>
+    <script src="/src/views/menu.ts" type="module"></script>
 </body>
 
 </html>

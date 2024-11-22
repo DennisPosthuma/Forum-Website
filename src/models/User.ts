@@ -75,4 +75,13 @@ export class User {
             return false;
         }
     }
+
+    public static fromSessionStorage(): User | null {
+        const username: string | null = sessionStorage.getItem("username");
+        const id: string | null = sessionStorage.getItem("userId");
+        if (username && id) {
+            return new User(username, "", "", Number(id));
+        }
+        return null;
+    }
 }

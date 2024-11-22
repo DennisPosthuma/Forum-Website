@@ -7,16 +7,13 @@
     <title>Code Exchange - Register</title>
     <link rel="stylesheet" href="/assets/css/register.css" />
     <link rel="stylesheet" href="/assets/css/main.css" />
+    <link rel="stylesheet" href="/assets/css/menu.css" />
 </head>
 
 <body>
     <nav class="navbar">
         <div class="logo">Code Exchange</div>
-        <div class="nav-links">
-            <a href="/index.html" class="active">Home</a>
-            <a href="/inloggen.html">Inloggen</a>
-            <button id="logout_button">Uitloggen</button>
-        </div>
+        <div id="sidebarMenu"></div>
     </nav>
 
     <div>
@@ -40,8 +37,8 @@
     </div>
 
     <script type="module" src="/src/views/register.ts"></script>
-    <script src="/src/views/logout.ts" type="module"></script>
     <script src="/src/views//nav.ts"></script>
+    <script src="/src/views/menu.ts" type="module"></script>
 </body>
 
 </html>
