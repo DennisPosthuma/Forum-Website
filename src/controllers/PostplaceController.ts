@@ -8,12 +8,10 @@ export class PostplaceController {
 
     public async postplacer(): Promise<void> {
         try {
-            const result: Array<unknown> = await api.queryDatabase("SELECT username, title, created_at FROM post") as Array<{ username: string; title: string; created_at: string }>;
+            const result: Array<unknown> = await api.queryDatabase("SELECT username, title, created_at FROM post ORDER BY created_at DESC") as Array<{ username: string; title: string; created_at: string }>;
             console.log(result);
 
             if (result.length !== 0) {
-                result.sort((a, b) => b.created_at.localeCompare(a.created_at));
-
                 this.view.innerHTML = "";
 
                 result.forEach(post => {
