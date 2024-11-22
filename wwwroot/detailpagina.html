@@ -23,20 +23,25 @@
         </div>
     </nav>
     
+    <div id="postgegevens"> 
+        <form class="commentveld">
+            <textarea id="comment" placeholder="comment"></textarea>
+    
+            <div id="comment-resultaat"></div>
+    
+            <div class="voorbeeld-comment"></div>
+        </form>
 
-    <main class="maincontent">
-        <h1 class="Code-Exchange">Welkom bij Code Exchange!</h1>
-    </main>
-
-    <p>Post maken <a href="post.html">creëer</a></p>
-
-    <main id="postplace"></main>
+        <section class="knopvoorcommenten">
+            <button class="knop" id="commentknopje">comment</button>
+        </section>
+    </div>
 
     <script src="/src/views/index.ts" type="module"></script>
     <script src="/src/views/logout.ts" type="module"></script>
     <script src="/src/views/nav.ts" type="module"></script>
     <script src="/src/views/placepost.ts" type="module"></script>
-    <script src="/src/views/detailpagelink.ts" type="module"></script>
+    <script src="/src/views/comment.ts" type="module"></script>
 </body>
 
 </html>

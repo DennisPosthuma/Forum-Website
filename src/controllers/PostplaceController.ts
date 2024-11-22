@@ -8,27 +8,40 @@ export class PostplaceController {
 
     public async postplacer(): Promise<void> {
         try {
-            const result: Array<unknown> = await api.queryDatabase("SELECT username, title, created_at FROM post ORDER BY created_at DESC") as Array<{ username: string; title: string; created_at: string }>;
+            const result: Array<unknown> = await api.queryDatabase("SELECT post_id, username, title, created_at FROM post ORDER BY created_at DESC") as Array<{ post_id: number; username: string; title: string; created_at: string }>;
+
             console.log(result);
 
             if (result.length !== 0) {
-                this.view.innerHTML = "";
-
+                // Leeg de view niet meer, maar voeg posts toe zonder innerHTML te resetten
                 result.forEach(post => {
-                    this.view.innerHTML += `
-                    <div class="post">
+                    // Maak een nieuwe div aan voor elke post
+                    const postDiv = document.createElement("div");
+                    postDiv.classList.add("post");
+                    postDiv.setAttribute("data-post-id", post.post_id.toString());
+
+                    postDiv.innerHTML = `
                         <div class="top-row">
                             <p id="gebruikersnaam">${post.username}</p>
                             <p id="datum">${(post.created_at)}</p>
                         </div>
                         <p id="titel">${post.title}</p>
-                    </div>
-                `;
+                    `;
+
+                    // Voeg de postDiv toe aan de view
+                    this.view.appendChild(postDiv);
+
+                    // Voeg de event listener toe voor klik
+                    postDiv.addEventListener("click", () => {
+                        const postId = postDiv.getAttribute("data-post-id");
+                        if (postId) {
+                            sessionStorage.setItem("post_id", postId);
+                            window.location.href = "detailpagina.html";
+                        }
+                    });
                 });
             }
-        }
-
-        catch (error) {
+        } catch (error) {
             console.log("Er is een fout opgetreden bij het registreren:", error);
         }
     }
