@@ -10,7 +10,6 @@ body {
     color: #333;
 }
 
-/* Navigation */
 /* Navbar */
 .navbar {
     background-color: var(--primary-color);
@@ -20,98 +19,78 @@ body {
     align-items: center;
     color: var(--white);
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 10;
 }
 
-/* Center-align the logo and nav-links */
+/* Logo styling */
 .navbar .logo {
     font-weight: bold;
     font-size: 2rem;
     color: var(--white);
 }
 
-/* Styling the navbar items */
+/* Nav-links styling */
 .navbar .nav-links {
     display: flex;
     gap: 1rem;
     align-items: center;
+    transition: max-height 0.3s ease-out;
 }
 
-/* Styling the navbar items as buttons */
-.navbar .nav-links a,
-#logout_button {
-    text-decoration: none;
-    color: var(--white);
-    font-weight: 500;
-    padding: 0.75rem 1rem;
-    background-color: var(--accent-color);
-    border-radius: 0.25rem;
-    display: inline-block;
-    width: 150px;
-    height: 50px;
-    text-align: center;
-}
-
-/* Hover effect for navbar buttons */
-.navbar .nav-links a:hover,
-#logout_button:hover {
-    background-color: var(--secondary-color);
-}
-
-#logout_button {
+/* Hamburger menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
     cursor: pointer;
-    display: none; 
-    border: none; 
     outline: none;
+    z-index: 11;
 }
 
-#username_display {
-    font-weight: bold;
-    color: var(--white);
-    display: none; 
-    margin-left: 1rem;
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--white);
+    transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
-/* Hoofdinhoud styling */
-.main-content {
-    padding: 2rem;
-    text-align: center;
+/* Actief menu */
+.navbar.active .hamburger span {
+    background-color: var(--accent-color);
 }
 
-h1 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    color: #333;
+/* Verberg menu voor kleine schermen */
+.navbar .nav-links {
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    background-color: var(--primary-color);
+    border-top: 1px solid var(--accent-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-p {
-    font-size: 1.2rem;
-    color: #555;
+/* Toon menu als actief */
+.navbar.active .nav-links {
+    max-height: 300px;
 }
 
 /* Responsive Styling */
 @media (max-width: 768px) {
-    .navbar {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .navbar .nav-links {
-        flex-direction: column;
-        width: 100%;
-        margin-top: 1rem;
-    }
-
-    .navbar .nav-links a,
-    #logout_button {
-        width: 100%;
-        text-align: center;
-        padding: 1rem 0;
+    .hamburger {
+        display: flex;
         height: auto;
     }
 
-    #username_display {
-        margin-left: 0;
-    }
 }
 
 @media (max-width: 480px) {
@@ -121,13 +100,5 @@ p {
 
     .navbar .logo {
         font-size: 1.5rem;
-    }
-
-    h1 {
-        font-size: 2rem;
-    }
-
-    p {
-        font-size: 1rem;
     }
 }
