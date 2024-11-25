@@ -23,26 +23,13 @@ export class MenuView {
             this.sidebarMenu.innerHTML = menuHTML;
 
             // Bind functionaliteiten
-            this.bindLogout();
+            this.menuController.bindLogout();
             this.bindToggleMenu();
 
             console.log("Menu succesvol geladen:", menuHTML);
         }
         catch (error) {
             console.error("Fout bij het renderen van het menu:", error);
-        }
-    }
-
-    private bindLogout(): void {
-        const logoutButton: HTMLElement | null = this.sidebarMenu ? this.sidebarMenu.querySelector("button[data-logout]") : null;
-        if (logoutButton) {
-            logoutButton.addEventListener("click", () => {
-                const confirmation: boolean = confirm("Weet je zeker dat je wilt uitloggen?");
-                if (confirmation) {
-                    sessionStorage.clear();
-                    window.location.href = "/index.html";
-                }
-            });
         }
     }
 
