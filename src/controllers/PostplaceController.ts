@@ -41,7 +41,9 @@ export class PostplaceController {
                     });
                 });
             }
-        } catch (error) {
+        }
+
+        catch (error) {
             console.log("Er is een fout opgetreden bij het registreren:", error);
         }
     }

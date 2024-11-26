@@ -9,19 +9,22 @@
 
     <link rel="stylesheet" href="/assets/css/main.css" />
     <link rel="stylesheet" href="/assets/css/index.css" />
+    <link rel="stylesheet" href="/assets/css/menu.css" />
+    <link rel="stylesheet" href="/assets/css/detail.css" />
 </head>
 
 <body>
     <nav class="navbar">
         <div class="logo">Code Exchange</div>
-    
-        <div class="nav-links">
-            <a href="/index.html" class="active">Home</a>
-            <a href="/inloggen.html" id="loginLink">Inloggen</a>
-            <button id="logout_button" style="display: none;">Uitloggen</button>
-            <span id="username_display" style="display: none;"></span>
-        </div>
+        <div id="sidebarMenu"></div>
     </nav>
+
+    <div>
+        <p id="naam"></p>
+        <p id="datum"></p>
+        <p id="titel"></p>
+        <p id="content"></p>
+    </div>
     
     <div id="postgegevens"> 
         <form class="commentveld">
@@ -42,6 +45,8 @@
     <script src="/src/views/nav.ts" type="module"></script>
     <script src="/src/views/placepost.ts" type="module"></script>
     <script src="/src/views/comment.ts" type="module"></script>
+    <script src="/src/views/menu.ts" type="module"></script>
+    <script src="/src/views/detail.ts" type="module"></script>
 </body>
 
 </html>
