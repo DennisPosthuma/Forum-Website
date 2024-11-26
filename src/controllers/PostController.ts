@@ -6,18 +6,19 @@ export class PostController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.post = new Post("", "", "", "");
+        this.post = new Post("", "", "", "", "");
     }
 
-    private GetInputdata(): { title: string; content: string } {
+    private GetInputdata(): { title: string; content: string; codesnippet: string } {
         const title: string = (this.view.querySelector("#titel") as HTMLInputElement).value;
         const content: string = (this.view.querySelector("#comment") as HTMLInputElement).value;
-        return { title, content };
+        const codesnippet: string = (this.view.querySelector("#code-snippet") as HTMLInputElement).value;
+        return { title, content, codesnippet };
     }
 
     public async onClickPost(): Promise<void> {
         const username: string | null = sessionStorage.getItem("username");
-        const { title, content } = this.GetInputdata();
+        const { title, content, codesnippet } = this.GetInputdata();
 
         const timestamp: Date = new Date();
         const created_at: string = timestamp.toLocaleString("nl-NL", {
@@ -42,14 +43,15 @@ export class PostController {
             return;
         }
 
-        const newPost: Post = new Post(username, title, content, created_at);
+        const newPost: Post = new Post(username, title, content, codesnippet, created_at);
 
         // Geeft een succesbericht of een redirect met een alert om het opnieuw te maken
-        const success: boolean = await this.post.createPost(newPost.username, newPost.title, newPost.content, newPost.created_at);
+        const success: boolean = await this.post.createPost(newPost.username, newPost.title, newPost.content, newPost.codesnippet, newPost.created_at);
         if (success) {
             console.log("Post maken succesvol.");
             alert("De post is gemaakt");
         }
+
         else {
             console.log("Er is een fout opgetreden bij de registratie.");
             alert("Er bestaat al een account met dit e-mailadres. Probeer het opnieuw.");

@@ -48,7 +48,7 @@ body {
     border-radius: 4px;
     display: flex;               /* Use flexbox for the layout */
     flex-direction: column;      /* Stack children vertically */
-    justify-content: flex-start; /* Start from the top */
+    justify-content: flex-start; 
 }
 
 .top-row {
@@ -64,5 +64,4 @@ body {
     text-align: center;
     font-size: 1.5rem;
     color: white;
-    
 }
