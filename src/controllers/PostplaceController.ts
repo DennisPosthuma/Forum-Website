@@ -15,17 +15,18 @@ export class PostplaceController {
             if (result.length !== 0) {
                 // Leeg de view niet meer, maar voeg posts toe zonder innerHTML te resetten
                 result.forEach(post => {
+                    const Post: { post_id: number; username: string; title: string; created_at: string } = post as { post_id: number; username: string; title: string; created_at: string };
                     // Maak een nieuwe div aan voor elke post
-                    const postDiv = document.createElement("div");
+                    const postDiv: HTMLDivElement = document.createElement("div");
                     postDiv.classList.add("post");
-                    postDiv.setAttribute("data-post-id", post.post_id.toString());
+                    postDiv.setAttribute("data-post-id", Post.post_id.toString());
 
                     postDiv.innerHTML = `
                         <div class="top-row">
-                            <p id="gebruikersnaam">${post.username}</p>
-                            <p id="datum">${(post.created_at)}</p>
+                            <p id="gebruikersnaam">${Post.username}</p>
+                            <p id="datum">${(Post.created_at)}</p>
                         </div>
-                        <p id="titel">${post.title}</p>
+                        <p id="titel">${Post.title}</p>
                     `;
 
                     // Voeg de postDiv toe aan de view
@@ -33,7 +34,7 @@ export class PostplaceController {
 
                     // Voeg de event listener toe voor klik
                     postDiv.addEventListener("click", () => {
-                        const postId = postDiv.getAttribute("data-post-id");
+                        const postId: string | null = postDiv.getAttribute("data-post-id");
                         if (postId) {
                             sessionStorage.setItem("post_id", postId);
                             window.location.href = "detailpagina.html";
