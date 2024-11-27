@@ -7,17 +7,21 @@ document.getElementById("postknopje")?.addEventListener("click", async () => {
     await postController.onClickPost();
 });
 
-const textarea: HTMLElement = document.getElementById("comment");
+const textarea: HTMLElement | null = document.getElementById("comment");
 
-textarea.addEventListener("input", function () {
-    this.style.height = "auto";
-    this.style.height = this.scrollHeight + "px";
-});
+if (textarea) {
+    textarea.addEventListener("input", function () {
+        this.style.height = "auto";
+        this.style.height = this.scrollHeight.toString() + "px";
+    });
+}
 
-const textarea1: HTMLElement = document.getElementById("titel");
+const textarea1: HTMLElement | null = document.getElementById("titel");
 
-textarea1.addEventListener("keydown", function (event) {
-    if (event.key === "Enter") {
-        event.preventDefault();
-    }
-});
+if (textarea1) {
+    textarea1.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+        }
+    });
+}
