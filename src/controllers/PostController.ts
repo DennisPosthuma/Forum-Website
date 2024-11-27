@@ -6,7 +6,7 @@ export class PostController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.post = new Post("", "", "", "", "");
+        this.post = new Post("", "", "", "", "", 0);
     }
 
     private GetInputdata(): { title: string; content: string; codesnippet: string } {
@@ -43,10 +43,10 @@ export class PostController {
             return;
         }
 
-        const newPost: Post = new Post(username, title, content, codesnippet, created_at);
+        const newPost: Post = new Post(username, title, content, codesnippet, created_at, 0);
 
         // Geeft een succesbericht of een redirect met een alert om het opnieuw te maken
-        const success: boolean = await this.post.createPost(newPost.username, newPost.title, newPost.content, newPost.codesnippet, newPost.created_at);
+        const success: boolean = await this.post.createPost(newPost.username, newPost.title, newPost.content, newPost.codesnippet, newPost.created_at, newPost.commentCount);
         if (success) {
             console.log("Post maken succesvol.");
             alert("De post is gemaakt");

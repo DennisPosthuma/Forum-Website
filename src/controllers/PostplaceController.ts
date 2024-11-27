@@ -8,7 +8,7 @@ export class PostplaceController {
 
     public async postplacer(): Promise<void> {
         try {
-            const result: Array<unknown> = await api.queryDatabase("SELECT post_id, username, title, created_at FROM post ORDER BY created_at DESC") as Array<{ post_id: number; username: string; title: string; created_at: string }>;
+            const result: Array<unknown> = await api.queryDatabase("SELECT post_id, username, title, created_at, commentCount FROM post ORDER BY created_at DESC") as Array<{ post_id: number; username: string; title: string; created_at: string; commentCount: number }>;
 
             console.log(result);
 

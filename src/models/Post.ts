@@ -7,14 +7,16 @@ export class Post {
     private _content: string;
     private _codesnippet: string;
     private _created_at: string;
+    private _commentCount: number;
 
-    public constructor(username: string, title: string, content: string, codesnippet: string, created_at: string, post_id: number = 0) {
+    public constructor(username: string, title: string, content: string, codesnippet: string, created_at: string, commentCount: number = 0, post_id: number = 0) {
         this._post_id = post_id;
         this._username = username;
         this._title = title;
         this._content = content;
         this._codesnippet = codesnippet;
         this._created_at = created_at;
+        this._commentCount = commentCount;
     }
 
     // Getters en setters
@@ -36,10 +38,13 @@ export class Post {
     public get created_at(): string { return this._created_at; }
     public set created_at(created_at: string) { this._created_at = created_at; }
 
-    public async createPost(username: string, title: string, content: string, codesnippet: string, created_at: string): Promise<boolean> {
+    public get commentCount(): number { return this._commentCount; }
+    public set commentCount(commentCount: number) { this._commentCount = commentCount; }
+
+    public async createPost(username: string, title: string, content: string, codesnippet: string, created_at: string, commentCount: number): Promise<boolean> {
         try {
             // Maak een nieuwe post aan in de database
-            const result: Array<unknown> = await api.queryDatabase("INSERT INTO post (username, title, content, codesnippet, created_at) VALUES (?, ?, ?, ?, ?)", username, title, content, codesnippet, created_at) as Array<unknown>;
+            const result: Array<unknown> = await api.queryDatabase("INSERT INTO post (username, title, content, codesnippet, created_at, commentCount) VALUES (?, ?, ?, ?, ?, ?)", username, title, content, codesnippet, created_at, commentCount) as Array<unknown>;
             console.log(result);
             return true;
         }
@@ -50,9 +55,9 @@ export class Post {
         }
     }
 
-    public async updatePost(post_id: number, username: string, title: string, content: string, codesnippet: string, created_at: string): Promise<boolean> {
+    public async updatePost(post_id: number, username: string, title: string, content: string, codesnippet: string, created_at: string, commentCount: number): Promise<boolean> {
         try {
-            const result: Array<unknown> = await api.queryDatabase("UPDATE post SET username = ?, title = ?, content = ?, codesnippet = ?, WHERE post_id = ?", username, title, content, codesnippet, created_at, post_id) as Array<unknown>;
+            const result: Array<unknown> = await api.queryDatabase("UPDATE post SET username = ?, title = ?, content = ?, codesnippet = ?, commentCount = ?, WHERE post_id = ?", username, title, content, codesnippet, created_at, commentCount, post_id) as Array<unknown>;
             console.log(result);
             return true;
         }
