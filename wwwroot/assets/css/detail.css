@@ -1,60 +1,154 @@
-#commentknopje {
-    margin-top: 1vh;
-    background-color: var(--accent-color);
-    display: block;
-    width: 100%;
-    padding: 0.75rem;
-    border: none;
-    cursor: pointer;
-    font-size: 1rem;
-    text-align: center;
-    border-radius: 4px;
+/* Algemene instellingen */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
 }
 
-.button:hover {
-    text-decoration: underline;
+textarea {
+    font-family: inherit;
 }
 
-section {
-    max-width: 500px;
-    margin: 0 auto;
-    padding: 1rem; 
-}
-
-#naam {
-    margin-top: 10px;
-    text-align: center;
-    font-size: 1.5rem;
-    color: white;
-}
-
-#content {
-    margin-top: 10px;
-    text-align: center;
-    font-size: 1.5rem;
-    color: white;
-}
-
-#datum {
-    margin-top: 10px;
-    text-align: center;
-    font-size: 1.5rem;
-    color: white;
-}
-
+/* Postgegevens-sectie */
+/* Algemeen stijl voor de postgegevens */
 #postdata {
-    margin-top: 1vh;
-    margin-left: auto;
-    margin-right: auto;          /* Center the .post div */
-    background-color: var(--accent-color);
-    width: 50%;                  /* Set the width of .post */
-    padding: 0.75rem;
-    border: none;
-    cursor: pointer;
-    font-size: 1rem;
-    text-align: center;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 60%;
+    margin-left: 20%;
+}
+
+
+/* Stijl voor de individuele post details */
+#postdata p {
+    font-size: 16px;
+    margin: 10px 0;
+    color: #333;
+}
+
+/* Titel stijl */
+#postdata #titel {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2a2a2a;
+}
+
+/* Code snippet stijl */
+#postdata #code-snippet {
+
+    border: 1px solid #ccc;
+    padding: 10px;
     border-radius: 4px;
-    display: flex;               /* Use flexbox for the layout */
-    flex-direction: column;      /* Stack children vertically */
-    justify-content: flex-start; 
+    font-family: monospace;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+
+/* Comment formulier */
+.commentveld {
+    margin: 20px auto;
+    padding: 15px;
+    max-width: 800px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.commentveld textarea {
+    width: 100%;
+    height: 80px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    resize: none;
+    font-size: 1rem;
+}
+
+.knopvoorcommenten {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+.knopvoorcommenten .knop {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.knopvoorcommenten .knop:hover {
+    background-color: var(--primary-color);
+}
+
+/* Comment sectie */
+.comments-section {
+    margin: 20px auto;
+    padding: 15px;
+    max-width: 800px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.comment {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.comment:last-child {
+    border-bottom: none;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.comment-username {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.comment-timestamp {
+    font-size: 0.9rem;
+    color: #999;
+}
+
+.comment-content {
+    font-size: 1rem;
+    line-height: 1.4;
+    color: #333;
+}
+
+/* Geen comments melding */
+.comments-section p {
+    text-align: center;
+    font-style: italic;
+    color: #999;
+}
+
+/* Responsiviteit */
+@media (max-width: 600px) {
+    #postgegevens, .commentveld, .comments-section {
+        padding: 10px;
+        width: 100%;
+    }
+
+    .knopvoorcommenten .knop {
+        width: 100%;
+        text-align: center;
+    }
 }

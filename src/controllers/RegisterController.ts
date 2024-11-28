@@ -34,7 +34,6 @@ export class RegisterController {
 
             // Controleer of de velden zijn ingevuld
             if (username && password && email) {
-                // Valideert het e-mailadres
                 if (!this.isValidEmail(email)) {
                     console.log("Ongeldig e-mailadres.");
                     alert("Voer een geldig e-mailadres in.");
@@ -59,7 +58,6 @@ export class RegisterController {
                 // Maakt de nieuwe gebruiker aan
                 const newUser: User = new User(username, password, email);
 
-                // Geeft een succesbericht of een redirect met een alert om het opnieuw te maken
                 const success: boolean = await this.user.createUser(newUser.username, newUser.password, newUser.email);
                 if (success) {
                     console.log("Registratie succesvol.");

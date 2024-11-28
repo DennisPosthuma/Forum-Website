@@ -1,5 +1,4 @@
 import { Comment } from "../models/Comment";
-import { api } from "@hboictcloud/api";
 
 export class CommentController {
     public view: HTMLElement;
@@ -43,6 +42,12 @@ export class CommentController {
 
             if (!username) {
                 alert("Je moet ingelogd zijn om te kunnen commenten.");
+                return;
+            }
+
+            // Bevestiging van de gebruiker
+            const confirmation: boolean = window.confirm("Weet je zeker dat je deze comment wilt plaatsen?");
+            if (!confirmation) {
                 return;
             }
 
@@ -105,6 +110,13 @@ export class CommentController {
 
         if (comments.length === 0) {
             commentsContainer.innerHTML = "<p>Geen comments beschikbaar.</p>";
+        }
+
+        // Haal het aantal comments op en werk het bij in de HTML
+        const totalComments: number = await this.getTotalComments();
+        const commentTellerElement: HTMLElement | null = document.getElementById("commentteller");
+        if (commentTellerElement) {
+            commentTellerElement.textContent = `Aantal comments: ${totalComments}`;
         }
     }
 

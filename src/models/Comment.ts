@@ -76,7 +76,7 @@ export class Comment {
     public async getAllComments(post_id: number): Promise<Array<{ username: string; content: string; created_at: string }>> {
         try {
             const result: Array<{ username: string; content: string; created_at: string }> = await api.queryDatabase(
-                "SELECT username, content, created_at FROM comments WHERE post_id = ? ORDER BY created_at DESC",
+                "SELECT username, content, created_at FROM comment WHERE post_id = ? ORDER BY created_at DESC",
                 post_id
             ) as Array<{ username: string; content: string; created_at: string }>;
 
