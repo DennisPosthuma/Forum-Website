@@ -33,7 +33,6 @@ export class Comment {
 
     public async createComment(username: string, content: string, created_at: string, post_id: number): Promise<boolean> {
         try {
-            // Fix SQL query and match the number of parameters
             const result: Array<unknown> = await api.queryDatabase("INSERT INTO comment (post_id, username, content, created_at) VALUES (?, ?, ?, ?)", post_id, username, content, created_at) as Array<unknown>;
             console.log(result);
             return true;
@@ -45,9 +44,24 @@ export class Comment {
         }
     }
 
+    public async getTotalComments(post_id: number): Promise<number> {
+        try {
+            const result: Array<unknown> = await api.queryDatabase("SELECT * FROM comment") as Array<unknown>;
+            console.log(result);
+
+            const returnResult: number = (result as { post_id: number }[]).filter(comment => comment.post_id === post_id).length;
+            console.log(returnResult);
+            return returnResult;
+        }
+
+        catch (error) {
+            console.error("Fout bij het bijwerken van de post:", error);
+            return 0;
+        }
+    }
+
     public async updateComment(post_id: number, username: string, comment_id: number, content: string, created_at: string): Promise<boolean> {
         try {
-            // Fix missing comma and correct parameter order
             const result: Array<unknown> = await api.queryDatabase("UPDATE comment SET username = ?, comment_id = ?, post_id = ?, content = ?, created_at = ? WHERE comment_id = ?", username, comment_id, post_id, content, created_at, comment_id) as Array<unknown>;
             console.log(result);
             return true;
@@ -56,6 +70,21 @@ export class Comment {
         catch (error) {
             console.error("Fout bij het bijwerken van de post:", error);
             return false;
+        }
+    }
+
+    public async getAllComments(post_id: number): Promise<Array<{ username: string; content: string; created_at: string }>> {
+        try {
+            const result: Array<{ username: string; content: string; created_at: string }> = await api.queryDatabase(
+                "SELECT username, content, created_at FROM comments WHERE post_id = ? ORDER BY created_at DESC",
+                post_id
+            ) as Array<{ username: string; content: string; created_at: string }>;
+
+            return result;
+        }
+        catch (error) {
+            console.error("Fout bij het ophalen van de comments:", error);
+            return [];
         }
     }
 }

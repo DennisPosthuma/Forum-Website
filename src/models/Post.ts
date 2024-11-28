@@ -55,10 +55,12 @@ export class Post {
         }
     }
 
-    public async updatePost(post_id: number, username: string, title: string, content: string, codesnippet: string, created_at: string, commentCount: number): Promise<boolean> {
+    public async updatePost(post_id: number, username: string, title: string, content: string, codesnippet: string, commentCount: number): Promise<boolean> {
         try {
-            const result: Array<unknown> = await api.queryDatabase("UPDATE post SET username = ?, title = ?, content = ?, codesnippet = ?, commentCount = ?, WHERE post_id = ?", username, title, content, codesnippet, created_at, commentCount, post_id) as Array<unknown>;
-            console.log(result);
+            await api.queryDatabase(
+                "UPDATE post SET username = ?, title = ?, content = ?, codesnippet = ?, commentCount = ? WHERE post_id = ?",
+                username, title, content, codesnippet, commentCount, post_id
+            );
             return true;
         }
         catch (error) {

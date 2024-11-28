@@ -1,15 +1,38 @@
 import { CommentController } from "../controllers/CommentController";
-import "../hicConfig";
-const view: HTMLElement = document.querySelector("#postgegevens") as HTMLElement;
 
-document.getElementById("commentknopje")?.addEventListener("click", async () => {
+document.addEventListener("DOMContentLoaded", () => {
+    const view: HTMLElement = document.getElementById("postgegevens") as HTMLElement;
+
     const commentController: CommentController = new CommentController(view);
-    await commentController.onClickComment();
-});
 
-const textarea: HTMLElement = document.getElementById("comment");
+    // Laad de bestaande comments
+    const showLoading: () => void = () => {
+        document.body.classList.add("loading");
+    };
+    const hideLoading: () => void = () => {
+        document.body.classList.remove("loading");
+    };
 
-textarea.addEventListener("input", function () {
-    this.style.height = "auto";
-    this.style.height = this.scrollHeight + "px";
+    showLoading();
+    commentController.displayComments()
+        .then(() => hideLoading())
+        .catch((error: unknown) => {
+            hideLoading();
+            console.error("Fout bij het laden van comments:", error);
+            alert("Er is een fout opgetreden bij het ophalen van de comments.");
+        });
+
+    // Koppel de knop voor het toevoegen van een comment
+    const addCommentBtn: HTMLButtonElement = document.getElementById("add-comment-btn") as HTMLButtonElement;
+
+    addCommentBtn.addEventListener("click", () => {
+        commentController.onClickComment()
+            .then(() => {
+                console.log("Comment succesvol toegevoegd.");
+            })
+            .catch((error: unknown) => {
+                console.error("Fout bij het toevoegen van een comment:", error);
+                alert("Er is een fout opgetreden bij het toevoegen van de comment.");
+            });
+    });
 });
