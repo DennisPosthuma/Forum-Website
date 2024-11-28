@@ -1,4 +1,5 @@
 import { Comment } from "../models/Comment";
+import { api } from "@hboictcloud/api";
 
 export class CommentController {
     public view: HTMLElement;

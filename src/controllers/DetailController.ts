@@ -20,7 +20,9 @@ export class DetailController {
             const query: string = "SELECT post_id, username, title, content, codesnippet, created_at FROM post WHERE post_id = ?";
 
             // Voer de query uit en geef de post_id door als parameter
-            type PostDetails = { post_id: number; username: string; title: string; content: string; codesnippet: string; created_at: string };
+            type PostDetails = {
+                commentCount: number; post_id: number; username: string; title: string; content: string; codesnippet: string; created_at: string 
+};
             const result: PostDetails[] | string = await api.queryDatabase(query, [postId]);
 
             if (typeof result === "string") {
@@ -54,6 +56,13 @@ export class DetailController {
                 const codesnippet: string = result[0].codesnippet;
                 const codetextje: HTMLElement | null = document.getElementById("code-snippet");
                 if (codetextje) codetextje.innerText = codesnippet;
+
+                const commentCount: number = result[0].commentCount;
+                const commentcounter: HTMLElement | null = document.getElementById("commentteller");
+
+                if (commentcounter) {
+                    commentcounter.innerText = commentCount.toString();
+                }
             }
             else {
                 console.log("Geen postdetails gevonden voor post_id:", postId);
