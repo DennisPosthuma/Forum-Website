@@ -55,5 +55,13 @@ export class CommentController {
             console.log("Er is een fout opgetreden bij de registratie.");
             alert("Er bestaat al een account met dit e-mailadres. Probeer het opnieuw.");
         }
+        await this.getTotalComments();
+    }
+
+    public async getTotalComments(): Promise<number> {
+        const postIdString: string | null = sessionStorage.getItem("post_id");
+        const post_id: number = postIdString ? parseInt(postIdString) : 0;
+        const totalComments: number = await this.comment.getTotalComments(post_id);
+        return totalComments;
     }
 };
