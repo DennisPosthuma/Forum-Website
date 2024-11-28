@@ -9,7 +9,7 @@ export class MenuController {
                         <li><span>Welkom, ${username}</span></li>
                         <li><a href="/index.html">Home</a></li>
                         <li><a href="post.html">Creëer Post</a></p>
-                        <li><a href="/profile.html">Profiel</a></li>
+                        <li><a href="profielpagina.html">Profiel</a></li>
                         <li><button id="logoutButton" class="logout">Uitloggen</button></li>
                     </ul>
                 `);

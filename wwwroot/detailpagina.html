@@ -14,12 +14,14 @@
 </head>
 
 <body>
+    <!-- Navigatie -->
     <nav class="navbar">
         <div class="logo">Code Exchange</div>
         <button id="hamburgerButton" class="hamburger" aria-label="Menu openen">&#9776;</button>
         <div id="sidebarMenu"></div>
     </nav>
 
+    <!-- Postgegevens -->
     <div id="postdata">
         <p id="naam"></p>
         <p id="datum"></p>
@@ -27,21 +29,24 @@
         <p id="content"></p>
         <p id="code-snippet"></p>
     </div>
-    
-    <div id="postgegevens"> 
+
+    <!-- Commentsectie -->
+    <div id="postgegevens">
         <form class="commentveld">
-            <textarea id="comment" placeholder="comment"></textarea>
-    
-            <div id="comment-resultaat"></div>
-    
-            <div class="voorbeeld-comment"></div>
+            <textarea id="comment-input" placeholder="Voeg je opmerking toe..."></textarea>
         </form>
 
+        <!-- Knop voor het plaatsen van een comment -->
         <section class="knopvoorcommenten">
-            <button class="knop" id="commentknopje">comment</button>
+            <button class="knop" id="add-comment-btn">Plaats comment</button>
         </section>
+
+        <!-- Container voor weergegeven comments -->
+        <div id="comments-container" class="comments-section">
+        </div>
     </div>
 
+    <!-- JavaScript-modules -->
     <script src="/src/views/index.ts" type="module"></script>
     <script src="/src/views/logout.ts" type="module"></script>
     <script src="/src/views/nav.ts" type="module"></script>
