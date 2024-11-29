@@ -112,7 +112,7 @@ export class CommentController {
             commentsContainer.innerHTML = "<p>Geen comments beschikbaar.</p>";
         }
 
-        // Haal het aantal comments op en werk het bij in de HTML
+        // Haal het aantal comments op en werk het in de HTML
         const totalComments: number = await this.getTotalComments();
         const commentTellerElement: HTMLElement | null = document.getElementById("commentteller");
         if (commentTellerElement) {
