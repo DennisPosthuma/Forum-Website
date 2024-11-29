@@ -10,7 +10,6 @@ export class DetailController {
         this.post = new Post("", "", "", "", "");
     }
 
-
     public async placepostdetails(): Promise<void> {
         try {
             const postId: string | null = sessionStorage.getItem("post_id");

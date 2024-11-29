@@ -69,17 +69,19 @@ export class Post {
         }
     }
 
-    public async detailpageplace(username: string, title: string, content: string, codesnippet: string, created_at: string): Promise<boolean> {
+    public async detailpageplace(username: string, title: string, content: string, codesnippet: string, created_at: string): Promise<Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string }>> {
         try {
             // Maak een nieuwe post aan in de database
-            const result: Array<unknown> = await api.queryDatabase("INSERT INTO post (username, title, content, codesnippet, created_at, commentCount) VALUES (?, ?, ?, ?, ?, ?)", username, title, content, codesnippet, created_at, commentCount) as Array<unknown>;
+            const result: Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string }> = await api.queryDatabase("SELECT post_id, username, title, content, codesnippet, created_at FROM post WHERE post_id = ?", username, title, content, codesnippet, created_at) as Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string }>;
+            if (result.length !== 0) {
+                return result;
+            }
             console.log(result);
-            return true;
+            return [];
         }
-
         catch (error) {
-            console.error("Fout bij het maken van de post:", error);
-            return false;
+            console.error("Fout bij het maken van de post: ", error);
+            return [];
         }
     }
 
