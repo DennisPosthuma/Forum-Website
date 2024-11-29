@@ -68,4 +68,35 @@ export class Post {
             return false;
         }
     }
+
+    public async detailpageplace(username: string, title: string, content: string, codesnippet: string, created_at: string): Promise<boolean> {
+        try {
+            // Maak een nieuwe post aan in de database
+            const result: Array<unknown> = await api.queryDatabase("INSERT INTO post (username, title, content, codesnippet, created_at, commentCount) VALUES (?, ?, ?, ?, ?, ?)", username, title, content, codesnippet, created_at, commentCount) as Array<unknown>;
+            console.log(result);
+            return true;
+        }
+
+        catch (error) {
+            console.error("Fout bij het maken van de post:", error);
+            return false;
+        }
+    }
+
+    public async placePost(username: string, title: string, created_at: string): Promise<boolean> {
+        try {
+            // Maak een nieuwe post aan in de database
+            const result: Array<unknown> = await api.queryDatabase("INSERT INTO post (username, title, created_at) VALUES (?, ?, ?)", username, title, created_at) as Array<unknown>;
+            if (result.length !== 0) {
+                return false;
+            }
+
+            console.log(result);
+            return true;
+        }
+        catch (error) {
+            console.error("Inloggen niet gelukt.", error);
+            return false;
+        }
+    }
 }

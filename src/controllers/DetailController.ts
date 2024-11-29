@@ -1,12 +1,15 @@
 import "../hicConfig";
-import { api } from "@hboictcloud/api";
+import { Post } from "../models/Post";
 
 export class DetailController {
-    protected view: HTMLElement;
+    public view: HTMLElement;
+    public post: Post;
 
     public constructor(view: HTMLElement) {
         this.view = view;
+        this.post = new Post("", "", "", "", "");
     }
+
 
     public async placepostdetails(): Promise<void> {
         try {
@@ -17,57 +20,33 @@ export class DetailController {
                 return;
             }
 
-            const query: string = "SELECT post_id, username, title, content, codesnippet, created_at FROM post WHERE post_id = ?";
+            const postDetails = await this.post.detailpageplace(Number(postId));
 
-            // Voer de query uit en geef de post_id door als parameter
-            type PostDetails = {
-                commentCount: number; post_id: number; username: string; title: string; content: string; codesnippet: string; created_at: string 
-};
-            const result: PostDetails[] | string = await api.queryDatabase(query, [postId]);
+            if (postDetails.length > 0) {
+                const post = postDetails[0]; // Extract the first (and likely only) post detail
+                console.log("Postdetails:", post);
 
-            if (typeof result === "string") {
-                console.error("Error from queryDatabase:", result);
-                return;
-            }
+                // Update HTML elements
+                const titeltje = document.getElementById("titel");
+                if (titeltje) titeltje.innerText = post.title;
 
-            if (!Array.isArray(result)) {
-                console.error("Unexpected result from queryDatabase:", result);
-                return;
-            }
+                const contentplaatsen = document.getElementById("content");
+                if (contentplaatsen) contentplaatsen.innerText = post.content;
 
-            if (result.length > 0) {
-                console.log("Postdetails:", result[0]);
-                const title: string = result[0].title;
-                const titeltje: HTMLElement | null = document.getElementById("titel");
-                if (titeltje) titeltje.innerText = title;
+                const datumpje = document.getElementById("datum");
+                if (datumpje) datumpje.innerText = post.created_at;
 
-                const content: string = result[0].content;
-                const contentplaatsen: HTMLElement | null = document.getElementById("content");
-                if (contentplaatsen) contentplaatsen.innerText = content;
+                const gebruikersnaampje = document.getElementById("naam");
+                if (gebruikersnaampje) gebruikersnaampje.innerText = post.username;
 
-                const created_at: string = result[0].created_at;
-                const datumpje: HTMLElement | null = document.getElementById("datum");
-                if (datumpje) datumpje.innerText = created_at;
+                const codetextje = document.getElementById("code-snippet");
+                if (codetextje) codetextje.innerText = post.codesnippet;
 
-                const username: string = result[0].username;
-                const gebruikersnaampje: HTMLElement | null = document.getElementById("naam");
-                if (gebruikersnaampje) gebruikersnaampje.innerText = username;
-
-                const codesnippet: string = result[0].codesnippet;
-                const codetextje: HTMLElement | null = document.getElementById("code-snippet");
-                if (codetextje) codetextje.innerText = codesnippet;
-
-                const commentCount: number = result[0].commentCount;
-                const commentcounter: HTMLElement | null = document.getElementById("commentteller");
-
-                if (commentcounter) {
-                    commentcounter.innerText = commentCount.toString();
-                }
-            }
-            else {
-                console.log("Geen postdetails gevonden voor post_id:", postId);
+                const commentcounter = document.getElementById("commentteller");
+                if (commentcounter) commentcounter.innerText = post.commentCount.toString();
             }
         }
+
         catch (error) {
             console.error("Fout bij het ophalen van de postdetails:", error);
         }

@@ -76,6 +76,23 @@ export class User {
         }
     }
 
+    public async loginUser(username: string, password: string): Promise<boolean> {
+        try {
+            const login: Array<unknown> = await api.queryDatabase("SELECT * FROM user WHERE username = ? AND password = ?", username, password) as Array<unknown>;
+
+            if (login.length === 0) {
+                return false;
+            }
+
+            console.log(login);
+            return true;
+        }
+        catch (error) {
+            console.error("Inloggen niet gelukt.", error);
+            return false;
+        }
+    }
+
     public static fromSessionStorage(): User | null {
         const username: string | null = sessionStorage.getItem("username");
         const id: string | null = sessionStorage.getItem("userId");

@@ -1,10 +1,14 @@
 import "../hicConfig";
-import { api } from "@hboictcloud/api";
+import { User } from "../models/User";
 
 export class LoginController {
-    public constructor(private view: HTMLElement) {
+    public view: HTMLElement;
+    public user: User;
+
+    public constructor(view: HTMLElement) {
         this.view = view;
-    };
+        this.user = new User("", "", "");
+    }
 
     private GetInputdata(): { username: string; password: string } {
         const username: string = (this.view.querySelector("#inloggen") as HTMLInputElement).value;
@@ -21,23 +25,23 @@ export class LoginController {
         if (username && password) {
             try {
                 // Maak een insert query aan om de gebruiker toe te voegen
-                const result: Array<unknown> = await api.queryDatabase("SELECT * FROM user WHERE username = ? AND password = ?", username, password) as Array<unknown>;
+                const success: boolean = await this.user.loginUser(username, password);
 
-                if (result.length === 0) {
-                    alert("Er is geen account gevonden");
-                }
-
-                else {
+                if (success) {
                     alert("Je bent succesvol ingelogd");
                     window.location.href = "index.html";
                 }
 
+                else {
+                    alert("Er is geen account gevonden");
+                };
+
                 // Verifieer het resultaat indien nodig
-                if (typeof result === "object") {
-                    console.log("Inloggen gelukt", result);
+                if (typeof success === "object") {
+                    console.log("Inloggen gelukt", success);
                 }
                 else {
-                    console.log("Onverwacht resultaat", result);
+                    console.log("Onverwacht resultaat", success);
                 }
             }
 
