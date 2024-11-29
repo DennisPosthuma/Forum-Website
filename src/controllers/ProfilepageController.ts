@@ -1,74 +1,74 @@
 import "../hicConfig"; 
-import { api } from "@hboictcloud/api";
 import { Comment } from "../models/Comment";
+import { Post } from "../models/Post";
 
 export class PostplaceController {
     public view: HTMLElement;
     public comment: Comment;
+    public postje: Post;
 
     public constructor(view: HTMLElement) {
         this.view = view;
         this.comment = new Comment("", "", "", 0); // Lege constructor, je kunt deze later aanpassen
+        this.postje = new Post("", "", "", "", "");
     }
 
-    public async postplacer(): Promise<void> {
+    public async postplacer(post_id: number, username: string, title: string, created_at: string): Promise<void> {
         try {
-            const result: Array<unknown> = await api.queryDatabase("SELECT post_id, username, title, created_at FROM post ORDER BY created_at DESC") as Array<{ post_id: number; username: string; title: string; created_at: string }>;
+            const success: any = await this.postje.placePost(post_id, username, title, created_at);
 
-            console.log(result);
+            console.log(success);
 
-            if (result.length !== 0) {
-                // Leeg de view niet meer, maar voeg posts toe zonder innerHTML te resetten
-                result.forEach(async (post) => {
+            // Haal de 'username' uit sessionStorage
+            const storedUsername = sessionStorage.getItem("username");
+
+            if (Array.isArray(success)) { // Controleer of 'success' een array is
+                success.forEach(async (post) => {
                     const Post: { post_id: number; username: string; title: string; created_at: string } = post as { post_id: number; username: string; title: string; created_at: string };
 
-                    // Maak een nieuwe div aan voor elke post
-                    const postDiv: HTMLDivElement = document.createElement("div");
-                    postDiv.classList.add("post");
-                    postDiv.setAttribute("data-post-id", Post.post_id.toString());
+                    // Vergelijk de 'username' van de post met de opgeslagen 'username'
+                    if (Post.username === storedUsername) {
+                        // Maak een nieuwe div aan voor de post
+                        const postDiv: HTMLDivElement = document.createElement("div");
+                        postDiv.classList.add("post");
+                        postDiv.setAttribute("data-post-id", Post.post_id.toString());
 
-                    // Voeg de basis HTML voor de post toe
-                    postDiv.innerHTML = `
-                        <div class="top-row">
-                            <p id="gebruikersnaam">${Post.username}</p>
-                            <p id="datum">${(Post.created_at)}</p>
-                        </div>
-                        <p id="titel">${Post.title}</p>
-                        <p id="commentteller">Aantal comments: 0</p> <!-- Dit wordt later dynamisch ingevuld -->
-                    `;
+                        // Voeg de basis HTML voor de post toe
+                        postDiv.innerHTML = `
+                            <div class="top-row">
+                                <p id="gebruikersnaam">${Post.username}</p>
+                                <p id="datum">${Post.created_at}</p>
+                            </div>
+                            <p id="titel">${Post.title}</p>
+                            <p id="commentteller">Aantal comments: 0</p> <!-- Dit wordt later dynamisch ingevuld -->
+                        `;
 
-                    // Voeg de postDiv toe aan de view
-                    this.view.appendChild(postDiv);
+                        // Voeg de postDiv toe aan de view
+                        this.view.appendChild(postDiv);
 
-                    // Haal het aantal comments op voor deze post met de comment instantie
-                    const success: boolean = await this.comment.getAllComments(Post.username, Post.title, Post.created_at);
+                        // Haal het aantal comments op voor deze post met de comment instantie
+                        const totalComments: number = await this.comment.getTotalComments(Post.post_id);
 
-                    // Werk de commentteller bij als comments succesvol zijn opgehaald
-                    const commentTellerElement: HTMLElement | null = postDiv.querySelector("#commentteller");
-                    if (commentTellerElement) {
-                        if (success) {
-                            // Als er comments zijn, geef dit weer
-                            commentTellerElement.textContent = `Aantal comments: gevonden`;
+                        // Zoek het element voor het aantal comments en werk het bij
+                        const commentTellerElement: HTMLElement | null = postDiv.querySelector("#commentteller");
+                        if (commentTellerElement) {
+                            commentTellerElement.textContent = `Aantal comments: ${totalComments}`;
                         }
 
-                        else {
-                            // Als er geen comments zijn
-                            commentTellerElement.textContent = `Aantal comments: 0`;
-                        }
+                        // Voeg de event listener toe voor klik
+                        postDiv.addEventListener("click", () => {
+                            const postId: string | null = postDiv.getAttribute("data-post-id");
+                            if (postId) {
+                                sessionStorage.setItem("post_id", postId);
+                                window.location.href = "detailpagina.html";
+                            }
+                        });
                     }
-
-                    // Voeg de event listener toe voor klik
-                    postDiv.addEventListener("click", () => {
-                        const postId: string | null = postDiv.getAttribute("data-post-id");
-                        if (postId) {
-                            sessionStorage.setItem("post_id", postId);
-                            window.location.href = "detailpagina.html";
-                        }
-                    });
                 });
+            } else {
+                console.error("De returned data is geen array:", success);
             }
         }
-
         catch (error) {
             console.log("Er is een fout opgetreden bij het registreren:", error);
         }

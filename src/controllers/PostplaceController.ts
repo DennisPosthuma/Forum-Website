@@ -1,4 +1,4 @@
-import "../hicConfig"; 
+import "../hicConfig";
 import { Comment } from "../models/Comment";
 import { Post } from "../models/Post";
 
@@ -13,14 +13,13 @@ export class PostplaceController {
         this.postje = new Post ("", "", "", "", "");
     }
 
-    public async postplacer(username: string, title: string, created_at: string): Promise<void> {
+    public async postplacer(post_id: number, username: string, title: string, created_at: string): Promise<void> {
         try {
-            const success: boolean = await this.postje.placePost(username, title, created_at);
+            const success: any = await this.postje.placePost(post_id, username, title, created_at);
 
             console.log(success);
 
-            if (success) {
-                // Leeg de view niet meer, maar voeg posts toe zonder innerHTML te resetten
+            if (Array.isArray(success)) { // Controleer of 'success' een array is
                 success.forEach(async (post) => {
                     const Post: { post_id: number; username: string; title: string; created_at: string } = post as { post_id: number; username: string; title: string; created_at: string };
 
@@ -60,9 +59,10 @@ export class PostplaceController {
                         }
                     });
                 });
+            } else {
+                console.error("De returned data is geen array:", success);
             }
         }
-
         catch (error) {
             console.log("Er is een fout opgetreden bij het registreren:", error);
         }

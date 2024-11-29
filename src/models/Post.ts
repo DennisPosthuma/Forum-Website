@@ -83,20 +83,19 @@ export class Post {
         }
     }
 
-    public async placePost(username: string, title: string, created_at: string): Promise<boolean> {
+    public async placePost(username: string, title: string, created_at: string): Promise<Array<{ post_id: number; username: string; title: string; created_at: string }>> {
         try {
             // Maak een nieuwe post aan in de database
-            const result: Array<unknown> = await api.queryDatabase("INSERT INTO post (username, title, created_at) VALUES (?, ?, ?)", username, title, created_at) as Array<unknown>;
+            const result: Array<{ post_id: number; username: string; title: string; created_at: string }> = await api.queryDatabase("SELECT post_id, username, title, created_at FROM post ORDER BY created_at DESC", username, title, created_at) as Array<{ post_id: number; username: string; title: string; created_at: string }>;
             if (result.length !== 0) {
-                return false;
+                return result;
             }
-
             console.log(result);
-            return true;
+            return [];
         }
         catch (error) {
             console.error("Inloggen niet gelukt.", error);
-            return false;
+            return [];
         }
     }
 }
