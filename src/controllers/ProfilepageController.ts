@@ -1,4 +1,4 @@
-import "../hicConfig"; 
+import "../hicConfig";
 import { Comment } from "../models/Comment";
 import { Post } from "../models/Post";
 
@@ -15,15 +15,15 @@ export class PostplaceController {
 
     public async postplacer(post_id: number, username: string, title: string, created_at: string): Promise<void> {
         try {
-            const success: any = await this.postje.placePost(post_id, username, title, created_at);
+            const success: { post_id: number; username: string; title: string; created_at: string; commentCount: number }[] | string = await this.postje.placePost(username, title, created_at, post_id);
 
             console.log(success);
 
             // Haal de 'username' uit sessionStorage
-            const storedUsername = sessionStorage.getItem("username");
+            const storedUsername: string | null = sessionStorage.getItem("username");
 
             if (Array.isArray(success)) { // Controleer of 'success' een array is
-                success.forEach(async (post) => {
+                success.forEach(async post => {
                     const Post: { post_id: number; username: string; title: string; created_at: string } = post as { post_id: number; username: string; title: string; created_at: string };
 
                     // Vergelijk de 'username' van de post met de opgeslagen 'username'
@@ -65,7 +65,8 @@ export class PostplaceController {
                         });
                     }
                 });
-            } else {
+            }
+            else {
                 console.error("De returned data is geen array:", success);
             }
         }
