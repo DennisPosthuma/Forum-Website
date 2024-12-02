@@ -69,10 +69,10 @@ export class Post {
         }
     }
 
-    public async detailpageplace(username: string, title: string, content: string, codesnippet: string, created_at: string): Promise<Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string }>> {
+    public async detailpageplace(username: string, title: string, content: string, codesnippet: string, created_at: string, commentCount: number): Promise<Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>> {
         try {
             // Maak een nieuwe post aan in de database
-            const result: Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string }> = await api.queryDatabase("SELECT post_id, username, title, content, codesnippet, created_at FROM post WHERE post_id = ?", username, title, content, codesnippet, created_at) as Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string }>;
+            const result: Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }> = await api.queryDatabase("SELECT post_id, username, title, content, codesnippet, created_at, commentCount FROM post WHERE post_id = ?", username, title, content, codesnippet, created_at, commentCount) as Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>;
             if (result.length !== 0) {
                 return result;
             }
@@ -85,10 +85,10 @@ export class Post {
         }
     }
 
-    public async placePost(username: string, title: string, created_at: string): Promise<Array<{ post_id: number; username: string; title: string; created_at: string }>> {
+    public async placePost(username: string, title: string, created_at: string, commentCount: number): Promise<Array<{ post_id: number; username: string; title: string; created_at: string; commentCount: number }>> {
         try {
             // Maak een nieuwe post aan in de database
-            const result: Array<{ post_id: number; username: string; title: string; created_at: string }> = await api.queryDatabase("SELECT post_id, username, title, created_at FROM post ORDER BY created_at DESC", username, title, created_at) as Array<{ post_id: number; username: string; title: string; created_at: string }>;
+            const result: Array<{ post_id: number; username: string; title: string; created_at: string; commentCount: number }> = await api.queryDatabase("SELECT post_id, username, title, created_at, commentCount FROM post ORDER BY created_at DESC", username, title, created_at, commentCount) as Array<{ post_id: number; username: string; title: string; created_at: string; commentCount: number }>;
             if (result.length !== 0) {
                 return result;
             }

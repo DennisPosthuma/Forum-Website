@@ -43,6 +43,8 @@ export class DetailController {
 
                 const commentcounter = document.getElementById("commentteller");
                 if (commentcounter) commentcounter.innerText = post.commentCount.toString();
+
+                console.log("Postdetails:", postDetails);
             }
         }
 

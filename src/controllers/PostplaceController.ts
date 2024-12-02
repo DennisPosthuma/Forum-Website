@@ -10,18 +10,18 @@ export class PostplaceController {
     public constructor(view: HTMLElement) {
         this.view = view;
         this.comment = new Comment("", "", "", 0); // Lege constructor, je kunt deze later aanpassen
-        this.postje = new Post ("", "", "", "", "");
+        this.postje = new Post ("", "", "", "", "", 0);
     }
 
-    public async postplacer(post_id: number, username: string, title: string, created_at: string): Promise<void> {
+    public async postplacer(post_id: number, username: string, title: string, created_at: string, commentCount: number): Promise<void> {
         try {
-            const success: any = await this.postje.placePost(post_id, username, title, created_at);
+            const success: any = await this.postje.placePost(post_id, username, title, created_at, commentCount);
 
             console.log(success);
 
             if (Array.isArray(success)) { // Controleer of 'success' een array is
                 success.forEach(async (post) => {
-                    const Post: { post_id: number; username: string; title: string; created_at: string } = post as { post_id: number; username: string; title: string; created_at: string };
+                    const Post: { post_id: number; username: string; title: string; created_at: string; commentCount: number } = post as { post_id: number; username: string; title: string; created_at: string; commentCount: number };
 
                     // Maak een nieuwe div aan voor elke post
                     const postDiv: HTMLDivElement = document.createElement("div");
@@ -35,20 +35,11 @@ export class PostplaceController {
                             <p id="datum">${(Post.created_at)}</p>
                         </div>
                         <p id="titel">${Post.title}</p>
-                        <p id="commentteller">Aantal comments: 0</p> <!-- Dit wordt later dynamisch ingevuld -->
+                        <p id="commentteller">${Post.commentCount}</p>
                     `;
 
                     // Voeg de postDiv toe aan de view
                     this.view.appendChild(postDiv);
-
-                    // Haal het aantal comments op voor deze post met de comment instantie
-                    const totalComments: number = await this.comment.getTotalComments(Post.post_id);
-
-                    // Zoek het element voor het aantal comments en werk het bij
-                    const commentTellerElement: HTMLElement | null = postDiv.querySelector("#commentteller");
-                    if (commentTellerElement) {
-                        commentTellerElement.textContent = `Aantal comments: ${totalComments}`;
-                    }
 
                     // Voeg de event listener toe voor klik
                     postDiv.addEventListener("click", () => {
