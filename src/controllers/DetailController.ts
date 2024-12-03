@@ -46,10 +46,10 @@ export class DetailController {
                 const codetextje = document.getElementById("code-snippet");
                 if (codetextje) codetextje.innerText = post.codesnippet;
 
-                const commentcounter = document.getElementById("commentteller");
+                const commentcounter = document.getElementById("commentaantalgetal");
                 if (commentcounter) {
                     console.log("Setting comment count to: ", post.commentCount);
-                    commentcounter.innerText = post.commentCount.toString();
+                    commentcounter.textContent = post.commentCount.toString();
                 }
             }
         }
