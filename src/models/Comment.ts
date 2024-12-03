@@ -50,8 +50,7 @@ export class Comment {
                 "SELECT COUNT(comment_id) AS comment_count FROM comment WHERE post_id = ?",
                 [post_id]
             );
-
-            const totalComments: number = result.length > 0 ? result[0].comment_count : 0;
+            const totalComments = result.length > 0 ? result[0].comment_count : 0;
 
             console.log("Aantal reacties opgehaald:", totalComments);
 
@@ -60,22 +59,14 @@ export class Comment {
                 console.log("Type of totalComments:", typeof totalComments, "Value:", totalComments);
                 console.log("Type of post_id:", typeof post_id, "Value:", post_id);
 
-                const query: string = "UPDATE post SET commentCount = ? WHERE post_id = ?";
-                const updateResult: unknown = await api.queryDatabase(query, [totalComments, post_id]);
-
-                if (updateResult) {
-                    console.log("Post succesvol bijgewerkt.");
-                }
-                else {
-                    console.log("Fout bij het bijwerken van de post.");
-                }
+                const query = `UPDATE post SET commentCount = ${totalComments} WHERE post_id = ${post_id}`;
+                const seven = await api.queryDatabase(query);
+                console.log(seven);
             }
-
-            return totalComments;
         }
+
         catch (error) {
-            console.error("Fout bij ophalen of bijwerken van reacties:", error);
-            return 0;
+            console.error("Fout bij het uitvoeren van de query:", error);
         }
     }
 

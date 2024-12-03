@@ -38,7 +38,10 @@ export class DetailController {
                 if (datumpje) datumpje.innerText = post.created_at;
 
                 const gebruikersnaampje = document.getElementById("naam");
-                if (gebruikersnaampje) gebruikersnaampje.innerText = post.username;
+                if (gebruikersnaampje) {
+                    console.log("Dit is de gebruikersnaam", post.username);
+                    gebruikersnaampje.innerText = post.username;
+                }
 
                 const codetextje = document.getElementById("code-snippet");
                 if (codetextje) codetextje.innerText = post.codesnippet;
