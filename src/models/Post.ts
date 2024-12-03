@@ -69,18 +69,19 @@ export class Post {
         }
     }
 
-    public async detailpageplace(username: string, title: string, content: string, codesnippet: string, created_at: string, commentCount: number): Promise<Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>> {
+    public async detailpageplace(postId: number): Promise<Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>> {
         try {
-            // Maak een nieuwe post aan in de database
-            const result: Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }> = await api.queryDatabase("SELECT post_id, username, title, content, codesnippet, created_at, commentCount FROM post WHERE post_id = ?", username, title, content, codesnippet, created_at, commentCount) as Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>;
+            // Haal de postdetails op met alleen het postId
+            const result = await api.queryDatabase("SELECT username, title, content, codesnippet, created_at, commentCount FROM post WHERE post_id = ?", postId);
+
             if (result.length !== 0) {
                 return result;
             }
+
             console.log(result);
             return [];
-        }
-        catch (error) {
-            console.error("Fout bij het maken van de post: ", error);
+        } catch (error) {
+            console.error("Fout bij het ophalen van de post details:", error);
             return [];
         }
     }

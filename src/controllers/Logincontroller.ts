@@ -10,17 +10,17 @@ export class LoginController {
         this.user = new User("", "", "");
     }
 
+    // Haalt de ingevoerde waarden op uit het HTML inputveld
     private GetInputdata(): { username: string; password: string } {
         const username: string = (this.view.querySelector("#inloggen") as HTMLInputElement).value;
         const password: string = (this.view.querySelector("#wachtwoord") as HTMLInputElement).value;
         return { username, password };
     }
 
+    // Functie die ervoor zorgt dat een gebruiker succesvol wordt ingelogd
     public async onClickLogin(): Promise<void> {
-        const { username, password } = this.GetInputdata();
-        console.log(username);
-        console.log(password);
-        sessionStorage.setItem("username", username);
+        const { username, password } = this.GetInputdata(); // Roept de functie GetInputdata op
+        sessionStorage.setItem("username", username); // Zet de gebruikersnaam in de sessionstorage
 
         if (username && password) {
             try {
@@ -29,10 +29,11 @@ export class LoginController {
 
                 if (success) {
                     alert("Je bent succesvol ingelogd");
-                    window.location.href = "index.html";
+                    window.location.href = "index.html"; // Je wordt doorgeleid naar de homepagina
                 }
 
                 else {
+                    // Geeft een melding als er geen account is gevonden
                     alert("Er is geen account gevonden");
                 };
 

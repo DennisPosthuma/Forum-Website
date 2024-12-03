@@ -1,4 +1,4 @@
-import "../hicConfig"; 
+import "../hicConfig";
 import { Comment } from "../models/Comment";
 import { Post } from "../models/Post";
 
@@ -9,7 +9,7 @@ export class PostplaceController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.comment = new Comment("", "", "", 0); // Lege constructor, je kunt deze later aanpassen
+        this.comment = new Comment(0, "", "", ""); // Lege constructor, je kunt deze later aanpassen
         this.postje = new Post("", "", "", "", "");
     }
 

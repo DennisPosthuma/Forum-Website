@@ -7,7 +7,7 @@ export class DetailController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.post = new Post("", "", "", "", "");
+        this.post = new Post("", "", "", "", ""); // Here we still initialize with default values
     }
 
     public async placepostdetails(): Promise<void> {
@@ -19,13 +19,15 @@ export class DetailController {
                 return;
             }
 
+            // Haal de postdetails op met postId
             const postDetails = await this.post.detailpageplace(Number(postId));
 
+            // Controleer of postDetails niet leeg is en pak het eerste object
             if (postDetails.length > 0) {
-                const post = postDetails[0]; // Extract the first (and likely only) post detail
+                const post = postDetails[0]; // Extract the first post detail
                 console.log("Postdetails:", post);
 
-                // Update HTML elements
+                // Update HTML elementen
                 const titeltje = document.getElementById("titel");
                 if (titeltje) titeltje.innerText = post.title;
 
@@ -42,9 +44,10 @@ export class DetailController {
                 if (codetextje) codetextje.innerText = post.codesnippet;
 
                 const commentcounter = document.getElementById("commentteller");
-                if (commentcounter) commentcounter.innerText = post.commentCount.toString();
-
-                console.log("Postdetails:", postDetails);
+                if (commentcounter) {
+                    console.log("Setting comment count to: ", post.commentCount);
+                    commentcounter.innerText = post.commentCount.toString();
+                }
             }
         }
 
