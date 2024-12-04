@@ -25,28 +25,69 @@ textarea {
 
 
 /* Stijl voor de individuele post details */
-#postdata p {
-    font-size: 16px;
-    margin: 10px 0;
-    color: #333;
+/* Stijlen voor de gehele postdata-div */
+#postdata {
+    background-color: #f4f4f4; /* Zachte achtergrondkleur */
+    border: 1px solid #ddd; /* Dunne rand om het kader te definiëren */
+    border-radius: 8px; /* Afgeronde hoeken */
+    padding: 16px; /* Ruimte rondom de inhoud */
+    margin: 20px auto; /* Centraal plaatsen en verticale ruimte */
+    width: 60%; /* Brede maar niet te grote weergave */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Schaduw voor diepte */
+    font-family: Arial, sans-serif; /* Net lettertype */
+    color: #333; /* Tekstkleur voor contrast */
+    overflow-wrap: break-word; /* Lange woorden netjes afbreken */
 }
 
-/* Titel stijl */
-#postdata #titel {
-    font-size: 20px;
+/* Stijlen voor de naam en datum */
+#naam {
+    font-weight: bold; /* Laat de naam opvallen */
+    color: var(--primary-color);
+    font-size: 1.4rem; /* Iets groter voor nadruk */
+    margin-bottom: 8px; /* Ruimte onder de naam */
+}
+
+#datum {
+    font-size: 0.9rem; /* Kleiner lettertype voor datum */
+    color: #888; /* Subtielere kleur */
+    margin-bottom: 16px; /* Extra ruimte onder datum */
+}
+
+/* Stijlen voor de titel */
+#titel {
+    font-size: 1.5rem; /* Groot en opvallend */
     font-weight: bold;
-    color: #2a2a2a;
+    text-align: center; /* Titel centreren */
+    color: #444; /* Donkerdere kleur voor focus */
+    margin-bottom: 12px;
 }
 
-/* Code snippet stijl */
-#postdata #code-snippet {
+/* Stijlen voor de content */
+#content {
+    font-size: 1rem;
+    line-height: 1.6; /* Betere leesbaarheid met meer regelafstand */
+    color: black; /* Neutrale kleur voor de inhoud */
+    margin-bottom: 16px;
+}
 
-    border: 1px solid #ccc;
-    padding: 10px;
-    border-radius: 4px;
-    font-family: monospace;
-    white-space: pre-wrap;
-    word-wrap: break-word;
+/* Stijlen voor de code-snippet */
+#code-snippet {
+    background-color: #2d2d2d; /* Donkere achtergrond voor code */
+    color: #f8f8f2; /* Lichte tekstkleur */
+    font-family: "Courier New", Courier, monospace; /* Monospace voor code */
+    padding: 12px; /* Ruimte rondom de code */
+    border-radius: 6px;
+    font-size: 0.95rem; /* Iets kleiner lettertype */
+    overflow-x: auto; /* Scrollbaar bij lange regels */
+    margin-bottom: 16px;
+}
+
+/* Stijlen voor het commentaantal */
+#commentaantalgetal {
+    font-size: 1rem;
+    font-style: italic; /* Schuin om minder nadruk te geven */
+    color: var(--primary-color); /* Subtiele kleur */
+    text-align: right; /* Rechts uitgelijnd */
 }
 
 

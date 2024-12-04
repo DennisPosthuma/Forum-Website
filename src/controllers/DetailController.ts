@@ -28,25 +28,25 @@ export class DetailController {
                 console.log("Postdetails:", post);
 
                 // Update HTML elementen
-                const titeltje = document.getElementById("titel");
+                const titeltje: HTMLElement | null = document.getElementById("titel");
                 if (titeltje) titeltje.innerText = post.title;
 
-                const contentplaatsen = document.getElementById("content");
+                const contentplaatsen: HTMLElement | null = document.getElementById("content");
                 if (contentplaatsen) contentplaatsen.innerText = post.content;
 
-                const datumpje = document.getElementById("datum");
+                const datumpje: HTMLElement | null = document.getElementById("datum");
                 if (datumpje) datumpje.innerText = post.created_at;
 
-                const gebruikersnaampje = document.getElementById("naam");
+                const gebruikersnaampje: HTMLElement | null = document.getElementById("naam");
                 if (gebruikersnaampje) {
                     console.log("Dit is de gebruikersnaam", post.username);
                     gebruikersnaampje.innerText = post.username;
                 }
 
-                const codetextje = document.getElementById("code-snippet");
+                const codetextje: HTMLElement | null = document.getElementById("code-snippet");
                 if (codetextje) codetextje.innerText = post.codesnippet;
 
-                const commentcounter = document.getElementById("commentaantalgetal");
+                const commentcounter: HTMLElement | null = document.getElementById("commentaantalgetal");
                 if (commentcounter) {
                     console.log("Setting comment count to: ", post.commentCount);
                     commentcounter.textContent = post.commentCount.toString();
