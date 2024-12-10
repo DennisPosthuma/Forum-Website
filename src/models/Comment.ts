@@ -78,6 +78,21 @@ export class Comment {
         }
     }
 
+    // Functie om een comment te verwijderen
+    public async deleteComment(comment_id: number): Promise<boolean> {
+        try {
+            await api.queryDatabase(
+                "DELETE FROM comment WHERE comment_id = ?",
+                comment_id
+            );
+            return true;
+        }
+        catch (error) {
+            console.error("Fout bij het verwijderen van de comment:", error);
+            return false;
+        }
+    }
+
     public async getCommentById(comment_id: number): Promise<Comment | null> {
         try {
             const result: Array<{ comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null }> = await api.queryDatabase(

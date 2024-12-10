@@ -68,11 +68,6 @@ export class CommentController {
         const post_id: number = this.getPostId();
         const username: string | null = sessionStorage.getItem("username");
 
-        if (!username) {
-            alert("Je moet ingelogd zijn om comments te kunnen bewerken.");
-            return;
-        }
-
         const commentsData: { username: string; content: string; created_at: string; comment_id: number; last_edited_at: string | null }[] = await this.comment.getAllComments(post_id);
         const comments: Comment[] = commentsData.map(data => new Comment(data.username, data.content, data.created_at, post_id, data.comment_id, data.last_edited_at));
 
@@ -92,18 +87,26 @@ export class CommentController {
                 <div class="comment-header">
                     <span class="comment-username">${comment.username}</span>
                     <span class="comment-timestamp">${comment.created_at}</span>
-                    ${comment.last_edited_at ? `<span class="comment-edited">Bewerkt op: ${comment.last_edited_at}</span>` : ""}
-                    ${comment.username === username ? `<button class="edit-comment-btn" data-comment-id="${comment.comment_id}">Bewerk</button>` : ""}
-                </div>
-                <div class="comment-content">${comment.content}</div>
+                     ${comment.last_edited_at ? `<span class="comment-edited">Bewerkt op: ${comment.last_edited_at}</span>` : ""}
+                <div class="button-group">
+                    ${username && comment.username === username ? `<button class="edit-comment-btn" data-comment-id="${comment.comment_id}">Bewerk</button>` : ""}
+                     ${username && comment.username === username ? `<button class="delete-comment-btn" data-comment-id="${comment.comment_id}">Verwijder</button>` : ""}
+                 </div>
+            </div>
+            <div class="comment-content">${comment.content}</div>
             `;
 
             commentsContainer.appendChild(commentElement);
 
-            // Voeg event listener toe voor bewerken
+            // Voeg event listeners toe voor bewerken en verwijderen
             const editButton: HTMLButtonElement | null = commentElement.querySelector(".edit-comment-btn");
             if (editButton) {
                 editButton.addEventListener("click", event => this.onClickEditComment(event, comment.comment_id));
+            }
+
+            const deleteButton: HTMLButtonElement | null = commentElement.querySelector(".delete-comment-btn");
+            if (deleteButton) {
+                deleteButton.addEventListener("click", event => this.onClickDeleteComment(event, comment.comment_id));
             }
         });
 
@@ -117,7 +120,7 @@ export class CommentController {
             const username: string | null = sessionStorage.getItem("username");
             const comment: Comment | null = await this.comment.getCommentById(comment_id);
 
-            if (!comment || (comment).username !== username) {
+            if (!comment || comment.username !== username) {
                 alert("Je kunt alleen je eigen comment bewerken.");
                 return;
             }
@@ -145,6 +148,37 @@ export class CommentController {
         }
         catch (error) {
             console.error("Fout bij het bewerken van de comment:", error);
+            alert("Er is een onverwachte fout opgetreden.");
+        }
+    }
+
+    public async onClickDeleteComment(_event: MouseEvent, comment_id: number): Promise<void> {
+        try {
+            const username: string | null = sessionStorage.getItem("username");
+            const comment: Comment | null = await this.comment.getCommentById(comment_id);
+
+            if (!comment || comment.username !== username) {
+                alert("Je kunt alleen je eigen comment verwijderen.");
+                return;
+            }
+
+            const confirmation: boolean = window.confirm("Weet je zeker dat je deze comment wilt verwijderen?");
+            if (!confirmation) {
+                return;
+            }
+
+            const success: boolean = await this.comment.deleteComment(comment_id);
+
+            if (success) {
+                alert("De comment is succesvol verwijderd.");
+                await this.displayComments();
+            }
+            else {
+                alert("Er is een fout opgetreden bij het verwijderen van de comment.");
+            }
+        }
+        catch (error) {
+            console.error("Fout bij het verwijderen van de comment:", error);
             alert("Er is een onverwachte fout opgetreden.");
         }
     }
