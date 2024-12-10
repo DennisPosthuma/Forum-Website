@@ -7,7 +7,7 @@
 
     <title>Code Exchange - Home</title>
 
-    <link rel="stylesheet" href="/assets/css/main.css" />
+    <link rel="stylesheet" href="/assets/css/profiledata.css" />
 </head>
 
 <body>
@@ -17,18 +17,23 @@
         <div id="sidebarMenu"></div>
     </nav>
 
-    <main class="maincontent">
-        <h1 class="Code-Exchange">Welkom bij Code Exchange!</h1>
-    </main>
-
     <main id="postplace"></main>
     
+    <main class="profiledata">
+        <p id="gebruiker"></p>
+        <p id="mail"></p>
+        <p id="geboortedatum"></p>
+        <p id="expertise"></p>
+        <p id="jaren-ervaring"></p>
+        <p>Gegevens aanpassen klik <a href="profielaanpassen.html">hier</a>!</p>
+    </main>
 
     <script src="/src/views/index.ts" type="module"></script>
     <script src="/src/views/nav.ts" type="module"></script>
     <script src="/src/views/profile.ts" type="module"></script>
     <script src="/src/views/menu.ts" type="module"></script>
     <script src="/src/views/commentcount.ts" type="module"></script>
+    <script src="/src/views/profiledata.ts" type="module"></script>
 </body>
 
 </html>

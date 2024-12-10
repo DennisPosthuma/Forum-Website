@@ -13,47 +13,36 @@ export class PostplaceController {
         this.postje = new Post("", "", "", "", "");
     }
 
-    public async postplacer(post_id: number, username: string, title: string, created_at: string): Promise<void> {
+    public async postplacer(post_id: number, username: string, title: string, created_at: string, commentCount: number): Promise<void> {
         try {
-            const success: { post_id: number; username: string; title: string; created_at: string; commentCount: number }[] | string = await this.postje.placePost(username, title, created_at, post_id);
+            const success: any = await this.postje.placePost(post_id, username, title, created_at, commentCount);
 
             console.log(success);
 
-            // Haal de 'username' uit sessionStorage
-            const storedUsername: string | null = sessionStorage.getItem("username");
+            const storedUsername = sessionStorage.getItem("username");
 
             if (Array.isArray(success)) { // Controleer of 'success' een array is
-                success.forEach(async post => {
-                    const Post: { post_id: number; username: string; title: string; created_at: string } = post as { post_id: number; username: string; title: string; created_at: string };
+                success.forEach(async (post) => {
+                    const Post: { post_id: number; username: string; title: string; created_at: string; commentCount: number } = post as { post_id: number; username: string; title: string; created_at: string; commentCount: number };
 
-                    // Vergelijk de 'username' van de post met de opgeslagen 'username'
+                    // Maak een nieuwe div aan voor elke post
                     if (Post.username === storedUsername) {
-                        // Maak een nieuwe div aan voor de post
                         const postDiv: HTMLDivElement = document.createElement("div");
                         postDiv.classList.add("post");
                         postDiv.setAttribute("data-post-id", Post.post_id.toString());
 
                         // Voeg de basis HTML voor de post toe
                         postDiv.innerHTML = `
-                            <div class="top-row">
-                                <p id="gebruikersnaam">${Post.username}</p>
-                                <p id="datum">${Post.created_at}</p>
-                            </div>
-                            <p id="titel">${Post.title}</p>
-                            <p id="commentteller">Aantal comments: 0</p> <!-- Dit wordt later dynamisch ingevuld -->
+                        <div class="top-row">
+                            <p id="gebruikersnaam">${Post.username}</p>
+                            <p id="datum">${(Post.created_at)}</p>
+                        </div>
+                        <p id="titel">${Post.title}</p>
+                        <p id="commentteller">${Post.commentCount}</p>
                         `;
 
                         // Voeg de postDiv toe aan de view
                         this.view.appendChild(postDiv);
-
-                        // Haal het aantal comments op voor deze post met de comment instantie
-                        const totalComments: number = await this.comment.getTotalComments(Post.post_id);
-
-                        // Zoek het element voor het aantal comments en werk het bij
-                        const commentTellerElement: HTMLElement | null = postDiv.querySelector("#commentteller");
-                        if (commentTellerElement) {
-                            commentTellerElement.textContent = `Aantal comments: ${totalComments}`;
-                        }
 
                         // Voeg de event listener toe voor klik
                         postDiv.addEventListener("click", () => {
@@ -66,6 +55,7 @@ export class PostplaceController {
                     }
                 });
             }
+
             else {
                 console.error("De returned data is geen array:", success);
             }
