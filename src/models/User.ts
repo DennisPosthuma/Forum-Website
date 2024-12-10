@@ -101,4 +101,18 @@ export class User {
         }
         return null;
     }
+
+    public async userdataforfieldsprofilepage(username: string): Promise<Array<{ username: string; password: string; email: string }>> {
+        try {
+        // Haal de postdetails op met alleen het postId
+            const userdataforpage: Array<{ username: string; password: string; email: string }> = await api.queryDatabase("SELECT username, password, email FROM user WHERE username = ?", username) as Array<{ username: string; password: string; email: string }>;
+            console.log("Dit is de gebruikersdata", userdataforpage);
+            return userdataforpage;
+        }
+
+        catch (error) {
+            console.error("Fout bij het ophalen van de post details:", error);
+            return [];
+        }
+    }
 }
