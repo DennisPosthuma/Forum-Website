@@ -151,6 +151,7 @@ textarea {
     border-bottom: none;
 }
 
+/* Comment Header */
 .comment-header {
     display: flex;
     justify-content: space-between;
@@ -158,6 +159,7 @@ textarea {
     margin-bottom: 5px;
 }
 
+/* Username en Timestamp */
 .comment-username {
     font-weight: bold;
     color: var(--primary-color);
@@ -168,10 +170,34 @@ textarea {
     color: #999;
 }
 
+/* Bewerkknop */
+.edit-comment-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+/* Hover-effect voor de bewerkknop */
+.edit-comment-btn:hover {
+    background-color: var(--accent-color);
+}
+
+/* Content van de comment */
 .comment-content {
     font-size: 1rem;
     line-height: 1.4;
     color: #333;
+}
+
+/* Laatst bewerkt melding */
+.comment-edited {
+    font-size: 0.9rem;
+    color: #999;
 }
 
 /* Geen comments melding */
@@ -183,7 +209,7 @@ textarea {
 
 /* Responsiviteit */
 @media (max-width: 600px) {
-    #postgegevens, .commentveld, .comments-section {
+    #postdata, .commentveld, .comments-section {
         padding: 10px;
         width: 100%;
     }

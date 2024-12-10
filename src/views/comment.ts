@@ -2,8 +2,23 @@ import { CommentController } from "../controllers/CommentController";
 
 document.addEventListener("DOMContentLoaded", () => {
     const view: HTMLElement = document.getElementById("postgegevens") as HTMLElement;
-
     const commentController: CommentController = new CommentController(view);
+
+    // Laad de bestaande comments
+    commentController.displayComments()
+        .then(() => {
+            console.log("Comments successvol gedladen.");
+        })
+        .catch((error: unknown) => {
+            console.error("Error loading comments:", error);
+            alert("An error occurred while loading the comments.");
+        });
+
+    // Koppel de knop voor het toevoegen van een comment
+    const commentBtn: HTMLElement | null = document.getElementById("comment-btn");
+    if (commentBtn) {
+        commentBtn.addEventListener("click", () => commentController.onClickComment());
+    }
 
     // Laad de bestaande comments
     const showLoading: () => void = () => {
