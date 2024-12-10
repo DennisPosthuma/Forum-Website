@@ -72,7 +72,7 @@ export class Post {
     public async detailpageplace(postId: number): Promise<Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>> {
         try {
             // Haal de postdetails op met alleen het postId
-            const result: Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }> = await api.queryDatabase("SELECT username, title, content, codesnippet, created_at, commentCount FROM post WHERE post_id = ?", postId) as Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>;
+            const result = await api.queryDatabase("SELECT username, title, content, codesnippet, created_at, commentCount FROM post WHERE post_id = ?", postId);
 
             if (result.length !== 0) {
                 return result;
@@ -80,8 +80,7 @@ export class Post {
 
             console.log(result);
             return [];
-        }
-        catch (error) {
+        } catch (error) {
             console.error("Fout bij het ophalen van de post details:", error);
             return [];
         }

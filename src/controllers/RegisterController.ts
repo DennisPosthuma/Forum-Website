@@ -6,7 +6,7 @@ export class RegisterController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.user = new User("", "", "");
+        this.user = new User("", "", "", "", "", "");
     }
 
     // Functie om te valideren of een e-mailadres geldig is (regexp from chatgpt)
@@ -56,9 +56,9 @@ export class RegisterController {
                 }
 
                 // Maakt de nieuwe gebruiker aan
-                const newUser: User = new User(username, password, email);
+                const newUser: User = new User(username, password, email, birthdate, expertise, years_experience);
 
-                const success: boolean = await this.user.createUser(newUser.username, newUser.password, newUser.email);
+                const success: boolean = await this.user.createUser(newUser.username, newUser.password, newUser.email, newUser.birthdate, newUser.expertise, newUser.years_experience);
                 if (success) {
                     console.log("Registratie succesvol.");
                     alert("Je bent succesvol geregistreerd!");

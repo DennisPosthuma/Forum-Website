@@ -7,7 +7,7 @@ export class ProfiledataController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.user = new User("", "", "");
+        this.user = new User("", "", "", "", "", "");
     }
 
     public async manageProfiledata(): Promise<void> {
@@ -34,6 +34,15 @@ export class ProfiledataController {
 
                 const contentplaatsen = document.getElementById("mail");
                 if (contentplaatsen) contentplaatsen.innerText = "Email: " + user.email;
+
+                const geboortedatumplaatsen = document.getElementById("geboortedatum");
+                if (geboortedatumplaatsen) geboortedatumplaatsen.innerText = "Geboortedatum: " + user.birthdate;
+
+                const expertiseplaatsen = document.getElementById("expertise");
+                if (expertiseplaatsen) expertiseplaatsen.innerText = "Expertise: " + user.expertise;
+
+                const years_experienceplaatsen = document.getElementById("jaren-ervaring");
+                if (years_experienceplaatsen) years_experienceplaatsen.innerText = "Aantal jaren ervaring: " + user.years_experience;
             }
         }
 

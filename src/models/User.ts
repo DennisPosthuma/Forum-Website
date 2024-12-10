@@ -5,12 +5,18 @@ export class User {
     private _username: string;
     private _password: string;
     private _email: string;
+    private _birthdate: string;
+    private _expertise: string;
+    private _years_experience: string;
 
-    public constructor(username: string, password: string, email: string, id: number = 0) {
+    public constructor(username: string, password: string, email: string, birthdate: string, expertise: string, years_experience: string, id: number = 0) {
         this._id = id;
         this._username = username;
         this._password = password;
         this._email = email;
+        this._birthdate = birthdate;
+        this._expertise = expertise;
+        this._years_experience = years_experience;
     }
 
     // Getters en setters
@@ -25,6 +31,15 @@ export class User {
 
     public get email(): string { return this._email; }
     public set email(email: string) { this._email = email; }
+
+    public get birthdate(): string { return this._birthdate; }
+    public set birthdate(birthdate: string) { this._birthdate = birthdate; }
+
+    public get expertise(): string { return this._expertise; }
+    public set expertise(expertise: string) { this._expertise = expertise; }
+
+    public get years_experience(): string { return this._years_experience; }
+    public set years_experience(years_experience: string) { this._years_experience = years_experience; }
 
     // Methodes voor database-interactie
     public async doesUserExistByEmail(email: string): Promise<boolean> {
@@ -97,15 +112,15 @@ export class User {
         const username: string | null = sessionStorage.getItem("username");
         const id: string | null = sessionStorage.getItem("userId");
         if (username && id) {
-            return new User(username, "", "", Number(id));
+            return new User(username, "", "", "", "", "", Number(id));
         }
         return null;
     }
 
-    public async userdataforfieldsprofilepage(username: string): Promise<Array<{ username: string; password: string; email: string }>> {
+    public async userdataforfieldsprofilepage(username: string): Promise<Array<{ username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string; }>> {
         try {
         // Haal de postdetails op met alleen het postId
-            const userdataforpage: Array<{ username: string; password: string; email: string }> = await api.queryDatabase("SELECT username, password, email FROM user WHERE username = ?", username) as Array<{ username: string; password: string; email: string }>;
+            const userdataforpage: Array<{ username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string;}> = await api.queryDatabase("SELECT username, password, email, birthdate, expertise, years_experience FROM user WHERE username = ?", username) as Array<{ username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string; }>;
             console.log("Dit is de gebruikersdata", userdataforpage);
             return userdataforpage;
         }

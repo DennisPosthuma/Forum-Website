@@ -63,7 +63,9 @@ body {
     margin-top: 10px;
     text-align: center;
     font-size: 1.5rem;
+    font-weight: bold; /* Maak de titel opvallender */
     color: white;
+    line-height: 1.4; /* Zorg voor betere leesbaarheid */
 }
 
 .profiledata p {
@@ -90,8 +92,9 @@ body {
     margin-top: 70px; /* Voeg ruimte toe aan de bovenkant van de container */
 }
 
-
-
-
-
-
+#commentteller {
+    font-size: 0.9rem;
+    color: white;
+    display: flex;
+    margin-right: 80%;
+  }

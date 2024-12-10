@@ -10,8 +10,8 @@ export class PostController {
     }
 
     private GetInputdata(): { title: string; content: string; codesnippet: string } {
-        const title: string = (this.view.querySelector("#titel") as HTMLInputElement).value;
-        const content: string = (this.view.querySelector("#comment") as HTMLInputElement).value;
+        const title: string = (this.view.querySelector("#titelneerzetten") as HTMLInputElement).value;
+        const content: string = (this.view.querySelector("#toelichting") as HTMLInputElement).value;
         const codesnippet: string = (this.view.querySelector("#code-snippet") as HTMLInputElement).value;
         return { title, content, codesnippet };
     }
