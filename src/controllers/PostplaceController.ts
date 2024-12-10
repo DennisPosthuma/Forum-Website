@@ -34,13 +34,8 @@ export class PostplaceController {
                             <p id="gebruikersnaam">${Post.username}</p>
                             <p id="datum">${(Post.created_at)}</p>
                         </div>
-<<<<<<< HEAD
-                        <p id="titelvoorpost">${Post.title}</p>
-                        <p id="commentteller">${Post.commentCount}</p>
-=======
                         <p id="titel">${Post.title}</p>
                         <p id="commentteller">Aantal comments: ${Post.commentCount}</p>
->>>>>>> 2f916c392e9a27631c1f315ad07fb31a41543c4d
                     `;
 
                     // Voeg de postDiv toe aan de view
