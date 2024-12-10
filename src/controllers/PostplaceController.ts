@@ -13,14 +13,14 @@ export class PostplaceController {
         this.postje = new Post ("", "", "", "", "", 0);
     }
 
-    public async postplacer(post_id: number, username: string, title: string, created_at: string, commentCount: number): Promise<void> {
+    public async postplacer(username: string, title: string, created_at: string, commentCount: number): Promise<void> {
         try {
-            const success: any = await this.postje.placePost(post_id, username, title, created_at, commentCount);
+            const success: Array<{ post_id: number; username: string; title: string; created_at: string; commentCount: number }> = await this.postje.placePost(username, title, created_at, commentCount);
 
             console.log(success);
 
             if (Array.isArray(success)) { // Controleer of 'success' een array is
-                success.forEach(async (post) => {
+                success.forEach((post) => {
                     const Post: { post_id: number; username: string; title: string; created_at: string; commentCount: number } = post as { post_id: number; username: string; title: string; created_at: string; commentCount: number };
 
                     // Maak een nieuwe div aan voor elke post
@@ -34,8 +34,13 @@ export class PostplaceController {
                             <p id="gebruikersnaam">${Post.username}</p>
                             <p id="datum">${(Post.created_at)}</p>
                         </div>
+<<<<<<< HEAD
                         <p id="titelvoorpost">${Post.title}</p>
                         <p id="commentteller">${Post.commentCount}</p>
+=======
+                        <p id="titel">${Post.title}</p>
+                        <p id="commentteller">Aantal comments: ${Post.commentCount}</p>
+>>>>>>> 2f916c392e9a27631c1f315ad07fb31a41543c4d
                     `;
 
                     // Voeg de postDiv toe aan de view
