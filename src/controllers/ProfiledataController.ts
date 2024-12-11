@@ -43,6 +43,9 @@ export class ProfiledataController {
 
                 const years_experienceplaatsen = document.getElementById("jaren-ervaring");
                 if (years_experienceplaatsen) years_experienceplaatsen.innerText = "Aantal jaren ervaring: " + user.years_experience;
+
+                const idtje: string = user.id.toString();
+                sessionStorage.setItem("Gebruiker id: ", idtje);
             }
         }
 

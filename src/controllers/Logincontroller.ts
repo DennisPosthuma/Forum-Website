@@ -7,7 +7,7 @@ export class LoginController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.user = new User("", "", "");
+        this.user = new User("", "", "", "", "", "");
     }
 
     // Haalt de ingevoerde waarden op uit het HTML inputveld

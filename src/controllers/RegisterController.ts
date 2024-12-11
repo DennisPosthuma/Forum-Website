@@ -31,6 +31,9 @@ export class RegisterController {
             const username: string = usernameInput.value;
             const password: string = passwordInput.value;
             const email: string = emailInput.value;
+            const birthdate: string = "Onbekend";
+            const expertise: string = "Onbekend";
+            const years_experience: string = "Onbekend";
 
             // Controleer of de velden zijn ingevuld
             if (username && password && email) {

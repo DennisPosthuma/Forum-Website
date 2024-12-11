@@ -1,0 +1,93 @@
+import "../hicConfig";
+import { User } from "../models/User";
+
+export class ProfilepagechangingloaderController {
+    public view: HTMLElement;
+    public user: User;
+
+    public constructor(view: HTMLElement) {
+        this.view = view;
+        this.user = new User("", "", "", "", "", "");
+    }
+
+    public async loadProfiledata(): Promise<void> {
+        try {
+            const username: string | null = sessionStorage.getItem("username");
+
+            if (!username) {
+                console.error("Geen username gevonden in sessionStorage.");
+                return;
+            }
+
+            // Haal de postdetails op met postId
+            const postDetails = await this.user.userdataforfieldsprofilepage(String(username));
+            console.log("dit zijn de gebruikersdetails ", postDetails);
+
+            // Controleer of postDetails niet leeg is en pak het eerste object
+            if (postDetails.length > 0) {
+                const user = postDetails[0]; // Extract the first post detail
+                console.log("Postdetails:", user);
+
+                // Update HTML elementen
+                const naamvangebruikertje: HTMLInputElement = document.getElementById("gebruikerdenaamvan") as HTMLInputElement;
+                if (user.username.trim().toLowerCase() === "onbekend") {
+                    // Laat het veld leeg als de waarde "onbekend" is
+                    naamvangebruikertje.value = "";
+                }
+
+                else {
+                // Stel de waarde in als het niet "onbekend" is
+                    naamvangebruikertje.value = user.username.toString();
+                }
+
+                const emailplaatsen: HTMLInputElement = document.getElementById("emailadresjewijzig") as HTMLInputElement;
+                if (user.email.trim().toLowerCase() === "onbekend") {
+                    // Laat het veld leeg als de waarde "onbekend" is
+                    emailplaatsen.value = "";
+                }
+
+                else {
+                // Stel de waarde in als het niet "onbekend" is
+                    emailplaatsen.value = user.email.toString();
+                }
+
+                const geboortedatumplaatsen: HTMLInputElement = document.getElementById("geboortedatumpjewijzig") as HTMLInputElement;
+                if (user.birthdate.trim().toLowerCase() === "onbekend") {
+                    // Laat het veld leeg als de waarde "onbekend" is
+                    geboortedatumplaatsen.value = "";
+                }
+
+                else {
+                // Stel de waarde in als het niet "onbekend" is
+                    geboortedatumplaatsen.value = user.birthdate.toString();
+                }
+
+                const expertiseplaatsen: HTMLInputElement = document.getElementById("expertisewijzig") as HTMLInputElement;
+                if (user.expertise.trim().toLowerCase() === "onbekend") {
+                    // Laat het veld leeg als de waarde "onbekend" is
+                    expertiseplaatsen.value = "";
+                }
+
+                else {
+                // Stel de waarde in als het niet "onbekend" is
+                    expertiseplaatsen.value = user.expertise.toString();
+                }
+
+                const yearsExperienceInput: HTMLInputElement = document.getElementById("ervaringsjarenwijzig") as HTMLInputElement;
+                if (user.years_experience.trim().toLowerCase() === "onbekend") {
+                    // Laat het veld leeg als de waarde "onbekend" is
+                    yearsExperienceInput.value = "";
+                }
+
+                else {
+                // Stel de waarde in als het niet "onbekend" is
+                    yearsExperienceInput.value = user.years_experience.toString();
+                }
+            }
+        }
+
+        catch (error) {
+            console.error("Fout bij het ophalen van de postdetails:", error);
+        }
+    }
+}

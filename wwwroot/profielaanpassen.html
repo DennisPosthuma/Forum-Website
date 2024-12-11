@@ -8,6 +8,7 @@
     <title>Code Exchange - Home</title>
 
     <link rel="stylesheet" href="/assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/wijziging.css" />
 </head>
 
 <body>
@@ -21,18 +22,61 @@
         <h1 class="Code-Exchange">Welkom bij Code Exchange!</h1>
     </main>
 
-    <div class="topnav">
-        <input type="text" placeholder="Search..">
+        <!--Dit is het invoerveld voor het invullen van je gebruikersnaam-->
+    <div id="wijzingvangegevens"> 
+        <form class="veldgebruikersnaam">
+            <input type="text" id="gebruikerdenaamvan" placeholder="Voer je gebruikersnaam in"/>
 
-        <button class="knop" id="zoekknopje">Zoeken</button>
+            <div id="gebruikerdenaamvan-resultaat"></div>
+
+            <div class="voorbeeld-gebruikerdenaamvan"></div>
+        </form>
+
+        <!--Dit het invoerveld voor het invullen van je wachtwoord-->
+        <form class="emailwijzigveld">
+            <input type="text" id="emailadresjewijzig" placeholder="Voer je emailadres in" /> 
+
+            <div id="emailadresjewijzig-resultaat"></div>
+
+            <div class="voorbeeld-emailadresjewijzig"></div>
+        </form>
+
+        <form class="geboortedatumwijzigveld">
+            <input type="text" id="geboortedatumpjewijzig" placeholder="Voer je geboortedatum in" /> 
+
+            <div id="geboortedatumpjewijzig-resultaat"></div>
+
+            <div class="voorbeeld-geboortedatumpjewijzig"></div>
+        </form>
+
+        <form class="expertisewijzigveld">
+            <input type="text" id="expertisewijzig" placeholder="Voer je expertise in" /> 
+
+            <div id="expertisewijzig-resultaat"></div>
+
+            <div class="voorbeeld-expertisewijzig"></div>
+        </form>
+
+        <form class="ervaringswaardewijzigveld">
+            <input type="text" id="ervaringsjarenwijzig" placeholder="Hoeveel jaar ervaring heb je?" /> 
+
+            <div id="ervaringsjarenwijzig-resultaat"></div>
+
+            <div class="voorbeeld-ervaringsjarenwijzig"></div>
+        </form>
+
+        <section class="knopvoorwijziginggegevens">
+            <button class="knop" id="wijzigingsknopje">Opslaan</button>
+        </section>
     </div>
-    
 
     <script src="/src/views/index.ts" type="module"></script>
     <script src="/src/views/nav.ts" type="module"></script>
     <script src="/src/views/placepost.ts" type="module"></script>
     <script src="/src/views/menu.ts" type="module"></script>
     <script src="/src/views/comments.ts" type="module"></script>
+    <script src="/src/views/changingprofileloader.ts" type="module"></script>
+    <script src="/src/views/dataprofilechange.ts" type="module"></script>
 </body>
 
 </html>

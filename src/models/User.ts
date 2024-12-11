@@ -54,10 +54,10 @@ export class User {
         }
     }
 
-    public async createUser(username: string, password: string, email: string): Promise<boolean> {
+    public async createUser(username: string, password: string, email: string, birthdate: string, expertise: string, years_experience: string): Promise<boolean> {
         try {
             // Maak een nieuwe gebruiker aan in de database
-            const result: Array<unknown> = await api.queryDatabase("INSERT INTO user (username, password, email) VALUES (?, ?, ?)", username, password, email) as Array<unknown>;
+            const result: Array<unknown> = await api.queryDatabase("INSERT INTO user (username, password, email) VALUES (?, ?, ?)", username, password, email, birthdate, expertise, years_experience) as Array<unknown>;
             console.log(result);
             return true;
         }
@@ -117,16 +117,34 @@ export class User {
         return null;
     }
 
-    public async userdataforfieldsprofilepage(username: string): Promise<Array<{ username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string; }>> {
+    public async userdataforfieldsprofilepage(username: string): Promise<Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>> {
         try {
         // Haal de postdetails op met alleen het postId
-            const userdataforpage: Array<{ username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string;}> = await api.queryDatabase("SELECT username, password, email, birthdate, expertise, years_experience FROM user WHERE username = ?", username) as Array<{ username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string; }>;
+            const userdataforpage: Array<{id: number; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase("SELECT id, username, email, birthdate, expertise, years_experience FROM user WHERE username = ?", username) as Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
             console.log("Dit is de gebruikersdata", userdataforpage);
             return userdataforpage;
         }
 
         catch (error) {
             console.error("Fout bij het ophalen van de post details:", error);
+            return [];
+        }
+    }
+
+    public async updateProfile(id: number, username: string, email: string, birthdate: string, expertise: string, years_experience: string): Promise<Array<{ username: string; email: string; birthdate: string; expertise: string; years_experience: string }>> {
+        try {
+            console.log("Input values:", { id, username, email, birthdate, expertise, years_experience });
+
+            const updatedprofileinfo: Array<{ username: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase(
+                "UPDATE user SET username = ?, email = ?, birthdate = ?, expertise = ?, years_experience = ? WHERE id = ?",
+                username, email, birthdate, expertise, years_experience, id
+            ) as Array<{ username: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
+
+            console.log(updatedprofileinfo);
+            return updatedprofileinfo;
+        }
+        catch (error) {
+            console.error("Fout bij het bijwerken van gebruiker:", error);
             return [];
         }
     }
