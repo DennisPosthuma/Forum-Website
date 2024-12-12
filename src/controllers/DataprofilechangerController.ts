@@ -53,7 +53,10 @@ export class DataprofilechangerController {
         if (success) {
             console.log("Profiel bijwerken succesvol.");
             alert("Je profiel is succesvol bijgewerkt.");
-        } else {
+            sessionStorage.setItem("username", username);
+        }
+
+        else {
             console.log("Er is een fout opgetreden bij het bijwerken.");
             alert("Er is een fout opgetreden. Probeer het opnieuw.");
         }
