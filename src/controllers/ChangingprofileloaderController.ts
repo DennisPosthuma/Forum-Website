@@ -12,15 +12,15 @@ export class ProfilepagechangingloaderController {
 
     public async loadProfiledata(): Promise<void> {
         try {
-            const username: string | null = sessionStorage.getItem("username");
+            const id: string | null = sessionStorage.getItem("User_id");
 
-            if (!username) {
+            if (!id) {
                 console.error("Geen username gevonden in sessionStorage.");
                 return;
             }
 
             // Haal de postdetails op met postId
-            const postDetails = await this.user.userdataforfieldsprofilepage(String(username));
+            const postDetails = await this.user.userdataforfieldsprofilepage(String(id));
             console.log("dit zijn de gebruikersdetails ", postDetails);
 
             // Controleer of postDetails niet leeg is en pak het eerste object

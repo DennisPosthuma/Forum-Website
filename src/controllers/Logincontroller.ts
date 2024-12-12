@@ -19,39 +19,34 @@ export class LoginController {
 
     // Functie die ervoor zorgt dat een gebruiker succesvol wordt ingelogd
     public async onClickLogin(): Promise<void> {
-        const { username, password } = this.GetInputdata(); // Roept de functie GetInputdata op
-        sessionStorage.setItem("username", username); // Zet de gebruikersnaam in de sessionstorage
+        const { username, password } = this.GetInputdata(); // Retrieve user input
 
         if (username && password) {
             try {
-                // Maak een insert query aan om de gebruiker toe te voegen
-                const success: boolean = await this.user.loginUser(username, password);
+                // Attempt login and get the user id
+                const userId: number | null = await this.user.loginUser(username, password);
 
-                if (success) {
+                if (userId !== null) {
+                    // Store the username and user ID in sessionStorage
+                    sessionStorage.setItem("username", username);
+                    sessionStorage.setItem("User_id", userId.toString());
+
                     alert("Je bent succesvol ingelogd");
-                    window.location.href = "index.html"; // Je wordt doorgeleid naar de homepagina
+                    window.location.href = "index.html"; // Redirect to homepage
                 }
 
                 else {
-                    // Geeft een melding als er geen account is gevonden
-                    alert("Er is geen account gevonden");
-                };
-
-                // Verifieer het resultaat indien nodig
-                if (typeof success === "object") {
-                    console.log("Inloggen gelukt", success);
-                }
-                else {
-                    console.log("Onverwacht resultaat", success);
+                    alert("Er is geen account gevonden"); // No account found
                 }
             }
 
             catch (error) {
-                console.error("Er is een fout opgetreden bij het registreren:", error);
+                console.error("Er is een fout opgetreden bij het inloggen:", error);
             }
         }
+
         else {
-            console.log("Vul alle velden in.");
+            alert("Vul alle velden in."); // Input validation
         }
     }
 };

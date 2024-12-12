@@ -19,7 +19,7 @@ export class DataprofilechangerController {
         const years_experience: string = (this.view.querySelector("#ervaringsjarenwijzig") as HTMLInputElement).value || "onbekend";
 
         // Log the values to check their correctness
-        console.log({ username, email, birthdate, expertise, years_experience });
+        console.log({ "Wat ik ingevoerd heb: ": username, email, birthdate, expertise, years_experience });
 
         return { username, email, birthdate, expertise, years_experience };
     }
@@ -30,7 +30,8 @@ export class DataprofilechangerController {
         const { username, email, birthdate, expertise, years_experience } = this.GetInputdata();
 
         // Haal het Gebruiker id op uit de sessionStorage en zet het om naar een getal
-        const idgebruiker = sessionStorage.getItem("Gebruiker id: ");
+        const idgebruiker = sessionStorage.getItem("User_id");
+        console.log("Dit is de id: ", idgebruiker);
 
         // Zet de waarde om naar een getal
         const id = parseInt(idgebruiker || "", 10);
