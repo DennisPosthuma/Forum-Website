@@ -44,7 +44,7 @@ export class DataprofilechangerController {
         }
 
         // Maak een nieuw User object met de gegevens van de gebruiker
-        const newUser = new User(username, email, birthdate, expertise, years_experience, 0);
+        const newUser = new User(username, email, birthdate, expertise, years_experience);
 
         // Roep de updateProfile functie aan met de id en de andere gegevens
         const success = await this.user.updateProfile(id, newUser.username, newUser.email, newUser.birthdate, newUser.expertise, newUser.years_experience);
