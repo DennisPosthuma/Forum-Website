@@ -20,12 +20,12 @@ export class ProfilepagechangingloaderController {
             }
 
             // Haal de postdetails op met postId
-            const postDetails = await this.user.userdataforfieldsprofilepage(String(id));
+            const postDetails: { id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = await this.user.userdataforfieldsprofilepage(String(id));
             console.log("dit zijn de gebruikersdetails ", postDetails);
 
             // Controleer of postDetails niet leeg is en pak het eerste object
             if (postDetails.length > 0) {
-                const user = postDetails[0]; // Extract the first post detail
+                const user: { id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string } = postDetails[0];
                 console.log("Postdetails:", user);
 
                 // Update HTML elementen

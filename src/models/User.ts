@@ -1,22 +1,22 @@
 import { api } from "@hboictcloud/api";
 
 export class User {
-    private _id: number;
     private _username: string;
     private _password: string;
     private _email: string;
     private _birthdate: string;
     private _expertise: string;
     private _years_experience: string;
+    private _id: number;
 
     public constructor(username: string, password: string, email: string, birthdate: string, expertise: string, years_experience: string, id: number = 0) {
-        this._id = id;
         this._username = username;
         this._password = password;
         this._email = email;
         this._birthdate = birthdate;
         this._expertise = expertise;
         this._years_experience = years_experience;
+        this._id = id;
     }
 
     // Getters en setters
@@ -144,14 +144,14 @@ export class User {
         }
     }
 
-    public async updateProfile(id: number, username: string, email: string, birthdate: string, expertise: string, years_experience: string): Promise<Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>> {
+    public async updateProfile(username: string, email: string, birthdate: string, expertise: string, years_experience: string, id: number): Promise<Array<{ username: string; email: string; birthdate: string; expertise: string; years_experience: string; id: number }>> {
         try {
-            console.log("Input values:", { username, email, birthdate, expertise, years_experience, id });
+            console.log("Input values:", { id, username, email, birthdate, expertise, years_experience });
 
-            const updatedprofileinfo: Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase(
+            const updatedprofileinfo: Array<{ username: string; email: string; birthdate: string; expertise: string; years_experience: string; id: number }> = await api.queryDatabase(
                 "UPDATE user SET username = ?, email = ?, birthdate = ?, expertise = ?, years_experience = ? WHERE id = ?",
                 username, email, birthdate, expertise, years_experience, id
-            ) as Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
+            ) as Array<{ username: string; email: string; birthdate: string; expertise: string; years_experience: string; id: number }>;
 
             console.log(updatedprofileinfo);
             return updatedprofileinfo;
