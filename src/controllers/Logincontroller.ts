@@ -10,43 +10,68 @@ export class LoginController {
         this.user = new User("", "", "", "", "", "");
     }
 
-    // Haalt de ingevoerde waarden op uit het HTML inputveld
+    private showModal(message: string, onConfirm: () => void): void {
+        const dialog: HTMLDialogElement = document.createElement("dialog");
+        dialog.innerHTML = `
+            <div class="modal-header">
+                <span class="modal-title">Melding</span>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>${message}</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button confirm">OK</button>
+            </div>
+        `;
+
+        document.body.appendChild(dialog);
+
+        const closeModal: () => void = () => {
+            dialog.close();
+            dialog.remove();
+        };
+
+        dialog.querySelector(".modal-close")?.addEventListener("click", closeModal);
+        dialog.querySelector(".confirm")?.addEventListener("click", () => {
+            closeModal();
+            onConfirm();
+        });
+
+        dialog.showModal();
+    }
+
     private GetInputdata(): { username: string; password: string } {
         const username: string = (this.view.querySelector("#inloggen") as HTMLInputElement).value;
         const password: string = (this.view.querySelector("#wachtwoord") as HTMLInputElement).value;
         return { username, password };
     }
 
-    // Functie die ervoor zorgt dat een gebruiker succesvol wordt ingelogd
     public async onClickLogin(): Promise<void> {
-        const { username, password } = this.GetInputdata(); // Retrieve user input
+        const { username, password } = this.GetInputdata();
 
         if (username && password) {
             try {
-                // Attempt login and get the user id
                 const userId: number | null = await this.user.loginUser(username, password);
 
                 if (userId !== null) {
-                    // Store the username and user ID in sessionStorage
                     sessionStorage.setItem("username", username);
                     sessionStorage.setItem("User_id", userId.toString());
 
-                    alert("Je bent succesvol ingelogd");
-                    window.location.href = "index.html"; // Redirect to homepage
+                    this.showModal("Je bent succesvol ingelogd.", () => {
+                        window.location.href = "index.html";
+                    });
                 }
-
                 else {
-                    alert("Er is geen account gevonden"); // No account found
+                    this.showModal("Er is geen account gevonden.", () => {});
                 }
             }
-
             catch (error) {
                 console.error("Er is een fout opgetreden bij het inloggen:", error);
             }
         }
-
         else {
-            alert("Vul alle velden in."); // Input validation
+            this.showModal("Vul alle velden in.", () => {});
         }
     }
-};
+}

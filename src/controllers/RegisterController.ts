@@ -9,16 +9,47 @@ export class RegisterController {
         this.user = new User("", "", "", "", "", "");
     }
 
-    // Functie om te valideren of een e-mailadres geldig is (regexp from chatgpt)
     private isValidEmail(email: string): boolean {
         const emailRegex: RegExp = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
         return emailRegex.test(email);
     }
 
-    // Functie om te valideren of een wachtwoord veilig is (regexp from chatgpt)
     private isValidPassword(password: string): boolean {
         const passwordRegex: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
         return passwordRegex.test(password);
+    }
+
+    private showModal(message: string, onConfirm: () => void): void {
+        const dialog: HTMLDialogElement = document.createElement("dialog");
+        dialog.innerHTML = `
+            <div class="modal-header">
+                <span class="modal-title">Bevestiging</span>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>${message}</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button confirm">OK</button>
+                <button class="modal-button cancel">Annuleren</button>
+            </div>
+        `;
+
+        document.body.appendChild(dialog);
+
+        const closeModal: () => void = (): void => {
+            dialog.close();
+            dialog.remove();
+        };
+
+        dialog.querySelector(".modal-close")?.addEventListener("click", closeModal);
+        dialog.querySelector(".cancel")?.addEventListener("click", closeModal);
+        dialog.querySelector(".confirm")?.addEventListener("click", () => {
+            closeModal();
+            onConfirm();
+        });
+
+        dialog.showModal();
     }
 
     public onClickRegister(): void {
@@ -35,46 +66,44 @@ export class RegisterController {
             const expertise: string = "Onbekend";
             const years_experience: string = "Onbekend";
 
-            // Controleer of de velden zijn ingevuld
             if (username && password && email) {
                 if (!this.isValidEmail(email)) {
-                    console.log("Ongeldig e-mailadres.");
-                    alert("Voer een geldig e-mailadres in.");
+                    this.showModal("Voer een geldig e-mailadres in.", () => {});
                     return;
                 }
 
-                // Controleert of het e-mailadres al bestaat
                 const emailExists: boolean = await this.user.doesUserExistByEmail(email);
                 if (emailExists) {
-                    console.log("E-mailadres bestaat al.");
-                    alert("Dit e-mailadres is al geregistreerd. Gebruik een ander e-mailadres.");
+                    this.showModal("Dit e-mailadres is al geregistreerd. Gebruik een ander e-mailadres.", () => {});
                     return;
                 }
 
-                // Valideert het wachtwoord
                 if (!this.isValidPassword(password)) {
-                    console.log("Wachtwoord voldoet niet aan de vereisten.");
-                    alert("Het wachtwoord moet minimaal 8 tekens lang zijn, een hoofdletter, een kleine letter en een cijfer bevatten.");
+                    this.showModal("Het wachtwoord moet minimaal 8 tekens lang zijn, een hoofdletter, een kleine letter en een cijfer bevatten.", () => {});
                     return;
                 }
 
-                // Maakt de nieuwe gebruiker aan
                 const newUser: User = new User(username, password, email, birthdate, expertise, years_experience);
+                const success: boolean = await this.user.createUser(
+                    newUser.username,
+                    newUser.password,
+                    newUser.email,
+                    newUser.birthdate,
+                    newUser.expertise,
+                    newUser.years_experience
+                );
 
-                const success: boolean = await this.user.createUser(newUser.username, newUser.password, newUser.email, newUser.birthdate, newUser.expertise, newUser.years_experience);
                 if (success) {
-                    console.log("Registratie succesvol.");
-                    alert("Je bent succesvol geregistreerd!");
-                    window.location.href = "inloggen.html";
+                    this.showModal("Je bent succesvol geregistreerd!", () => {
+                        window.location.href = "inloggen.html";
+                    });
                 }
                 else {
-                    console.log("Er is een fout opgetreden bij de registratie.");
-                    alert("Er bestaat al een account met dit e-mailadres. Probeer het opnieuw.");
+                    this.showModal("Er bestaat al een account met dit e-mailadres. Probeer het opnieuw.", () => {});
                 }
             }
             else {
-                console.log("Vul alle velden in.");
-                alert("Vul alle velden in.");
+                this.showModal("Vul alle velden in.", () => {});
             }
         });
     }

@@ -16,6 +16,37 @@ export class PostController {
         return { title, content, codesnippet };
     }
 
+    private showModal(message: string, onConfirm: () => void = () => {}): void {
+        const dialog: HTMLDialogElement = document.createElement("dialog");
+        dialog.innerHTML = `
+            <div class="modal-header">
+                <span class="modal-title">Melding</span>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>${message}</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button confirm">OK</button>
+            </div>
+        `;
+
+        document.body.appendChild(dialog);
+
+        const closeModal: () => void = (): void => {
+            dialog.close();
+            dialog.remove();
+        };
+
+        dialog.querySelector(".modal-close")?.addEventListener("click", closeModal);
+        dialog.querySelector(".confirm")?.addEventListener("click", () => {
+            closeModal();
+            onConfirm();
+        });
+
+        dialog.showModal();
+    }
+
     public async onClickPost(): Promise<void> {
         const username: string | null = sessionStorage.getItem("username");
         const { title, content, codesnippet } = this.GetInputdata();
@@ -33,13 +64,13 @@ export class PostController {
 
         // Controleer of de gebruiker is ingelogd
         if (!username) {
-            alert("Je moet inloggen");
+            this.showModal("Je moet inloggen");
             return;
         }
 
         // Controleer of beide invoervelden zijn ingevuld
         if (!title || !content) {
-            alert("Niet allebei de invoervelden zijn ingevoerd");
+            this.showModal("Niet allebei de invoervelden zijn ingevoerd");
             return;
         }
 
@@ -49,12 +80,11 @@ export class PostController {
         const success: boolean = await this.post.createPost(newPost.username, newPost.title, newPost.content, newPost.codesnippet, newPost.created_at, newPost.commentCount);
         if (success) {
             console.log("Post maken succesvol.");
-            alert("De post is gemaakt");
+            this.showModal("De post is gemaakt");
         }
-
         else {
-            console.log("Er is een fout opgetreden bij de registratie.");
-            alert("Er bestaat al een account met dit e-mailadres. Probeer het opnieuw.");
+            console.log("Er is een fout opgetreden bij het maken van de Post.");
+            this.showModal("Er is een fout opgetreden bij het maken van een post. Probeer het opnieuw.");
         }
     }
-};
+}

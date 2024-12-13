@@ -20,7 +20,7 @@ export class PostplaceController {
             console.log(success);
 
             if (Array.isArray(success)) { // Controleer of 'success' een array is
-                success.forEach((post) => {
+                success.forEach(post => {
                     const Post: { post_id: number; username: string; title: string; created_at: string; commentCount: number } = post as { post_id: number; username: string; title: string; created_at: string; commentCount: number };
 
                     // Maak een nieuwe div aan voor elke post
@@ -50,7 +50,8 @@ export class PostplaceController {
                         }
                     });
                 });
-            } else {
+            }
+            else {
                 console.error("De returned data is geen array:", success);
             }
         }

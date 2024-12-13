@@ -56,9 +56,18 @@ export class User {
 
     public async createUser(username: string, password: string, email: string, birthdate: string, expertise: string, years_experience: string): Promise<boolean> {
         try {
-            // Maak een nieuwe gebruiker aan in de database
-            const result: Array<unknown> = await api.queryDatabase("INSERT INTO user (username, password, email, birthdate, expertise, years_experience) VALUES (?, ?, ?)", username, password, email, birthdate, expertise, years_experience) as Array<unknown>;
-            console.log(result);
+            // Correct aantal placeholders
+            const result: Array<unknown> = await api.queryDatabase(
+                "INSERT INTO user (username, password, email, birthdate, expertise, years_experience) VALUES (?, ?, ?, ?, ?, ?)",
+                username,
+                password,
+                email,
+                birthdate,
+                expertise,
+                years_experience
+            ) as Array<unknown>;
+
+            console.log("Gebruiker aangemaakt:", result);
             return true;
         }
         catch (error) {
@@ -105,7 +114,8 @@ export class User {
 
             console.log("Login successful:", login[0]);
             return login[0].id;
-        } catch (error) {
+        }
+        catch (error) {
             console.error("Inloggen niet gelukt.", error);
             return null;
         }
@@ -123,7 +133,7 @@ export class User {
     public async userdataforfieldsprofilepage(id: string): Promise<Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>> {
         try {
         // Haal de postdetails op met alleen het postId
-            const userdataforpage: Array<{id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase("SELECT id, username, email, birthdate, expertise, years_experience FROM user WHERE id = ?", id) as Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
+            const userdataforpage: Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase("SELECT id, username, email, birthdate, expertise, years_experience FROM user WHERE id = ?", id) as Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
             console.log("Dit is de gebruikersdata", userdataforpage);
             return userdataforpage;
         }

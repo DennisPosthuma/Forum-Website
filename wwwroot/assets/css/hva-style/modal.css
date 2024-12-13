@@ -1,61 +1,80 @@
 /* !!Doesn't work without importing the base.css first!! */
 /* Modal */
 dialog::backdrop {
-    background-color: rgba(0, 0, 0, 0.5); /* Black w/ opacity */
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
 }
 
 dialog {
     border: none;
-    border-radius: 0.25rem;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    background-color: var(--background-color);
-    width: 30%; /* Could be more or less, depending on screen size */
-    max-width: 500px;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    background-color: var(--background-color, #ffffff);
+    color: var(--secondary-color, #333333);
+    width: 90%;
+    max-width: 450px;
     padding: 0;
+    margin: auto;
 }
 
 .modal-header {
-    padding: 0.5rem 1rem;
-    background-color: var(--primary-color);
-    color: var(--white);
-    border-bottom: 1px solid var(--border-color);
-}
-
-.modal-header {
-    border-top-left-radius: 0.25rem;
-    border-top-right-radius: 0.25rem;
-}
-
-.modal-body {
-    padding: 1rem;
-    color: var(--secondary-color);
+    padding: 0.75rem 1rem;
+    background: var(--primary-color,); 
+    color: var(--white, #ffffff); 
+    font-size: 1.25rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
 }
 
 .modal-close {
-    float: right;
     font-size: 1.5rem;
     font-weight: bold;
-    color: var(--white);
+    color: var(--white, #ffffff);
     cursor: pointer;
+    transition: color 0.2s ease;
 }
 
 .modal-close:hover,
 .modal-close:focus {
-    color: var(--secondary-color);
-    text-decoration: none;
-    cursor: pointer;
+    color: var(--accent-color, #ff4c4c); 
+}
+
+.modal-body {
+    padding: 1rem;
+    color: var(--secondary-color, #333333); 
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: justify;
+    background-color: var(--background-color, #ffffff);
 }
 
 .modal-button {
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--border-color);
-    border-radius: 0.25rem;
-    color: var(--primary-color);
+    padding: 0.5rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    color: var(--white, #ffffff);
+    font-size: 1rem;
     cursor: pointer;
-    background-color: var(--background-color);
+    background: var(--primary-color,);
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .modal-button:hover {
-    background-color: var(--secondary-color);
-    color: white;
+    background: var(--secondary-color,);
+    transform: translateY(-2px);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 1rem;
+    background-color: var(--background-color, #f9f9f9);
+    border-top: 1px solid var(--secondary-color, #cccccc); 
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
 }

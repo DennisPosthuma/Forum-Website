@@ -1,4 +1,37 @@
 export class MenuController {
+    private showModal(message: string, onConfirm: () => void): void {
+        const dialog: HTMLDialogElement = document.createElement("dialog");
+        dialog.innerHTML = `
+            <div class="modal-header">
+                <span class="modal-title">Bevestiging</span>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>${message}</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button confirm">OK</button>
+                <button class="modal-button cancel">Annuleren</button>
+            </div>
+        `;
+
+        document.body.appendChild(dialog);
+
+        const closeModal: () => void = (): void => {
+            dialog.close();
+            dialog.remove();
+        };
+
+        dialog.querySelector(".modal-close")?.addEventListener("click", closeModal);
+        dialog.querySelector(".cancel")?.addEventListener("click", closeModal);
+        dialog.querySelector(".confirm")?.addEventListener("click", () => {
+            closeModal();
+            onConfirm();
+        });
+
+        dialog.showModal();
+    }
+
     public getMenuHTML(): Promise<string> {
         try {
             const isLoggedIn: boolean = sessionStorage.getItem("username") !== null;
@@ -25,7 +58,7 @@ export class MenuController {
             }
         }
         catch (error) {
-            console.error("Menu word niet ingeladen:", error);
+            console.error("Menu wordt niet ingeladen:", error);
             return Promise.resolve(`
                 <ul>
                     <li><a href="/index.html">Home</a></li>
@@ -36,17 +69,16 @@ export class MenuController {
         }
     }
 
-    // Voeg logout-functionaliteit toe
     public bindLogout(): void {
         const logoutButton: HTMLElement | null = document.getElementById("logoutButton");
         if (logoutButton) {
             logoutButton.addEventListener("click", () => {
-                const confirmation: boolean = confirm("Weet je zeker dat je wilt uitloggen?");
-                if (confirmation) {
+                this.showModal("Weet je zeker dat je wilt uitloggen?", () => {
                     sessionStorage.clear();
-                    alert("Je bent succesvol uitgelogd.");
-                    location.reload();
-                }
+                    this.showModal("Je bent succesvol uitgelogd.", () => {
+                        location.reload();
+                    });
+                });
             });
         }
     }
