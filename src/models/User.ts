@@ -1,22 +1,22 @@
 import { api } from "@hboictcloud/api";
 
 export class User {
+    private _id: number;
     private _username: string;
     private _password: string;
     private _email: string;
     private _birthdate: string;
     private _expertise: string;
     private _years_experience: string;
-    private _id: number;
 
     public constructor(username: string, password: string, email: string, birthdate: string, expertise: string, years_experience: string, id: number = 0) {
+        this._id = id;
         this._username = username;
         this._password = password;
         this._email = email;
         this._birthdate = birthdate;
         this._expertise = expertise;
         this._years_experience = years_experience;
-        this._id = id;
     }
 
     // Getters en setters
@@ -159,6 +159,35 @@ export class User {
         catch (error) {
             console.error("Fout bij het bijwerken van gebruiker:", error);
             return [];
+        }
+    }
+
+    public async getUserById(id: number): Promise<User | null> {
+        try {
+            const result: Array<{ id: number; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase(
+                "SELECT * FROM user WHERE id = ?",
+                id
+            ) as Array<{ id: number; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
+
+            if (result.length === 0) {
+                return null; // Geen comment gevonden
+            }
+
+            const userData: { id: number; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string } = result[0]; // We verwachten slechts 1 resultaat
+            return new User(
+                userData.username,
+                userData.password,
+                userData.email,
+                userData.birthdate,
+                userData.expertise,
+                userData.years_experience,
+                userData.id
+            );
+        }
+
+        catch (error) {
+            console.error("Fout bij het ophalen van de user:", error);
+            return null;
         }
     }
 }
