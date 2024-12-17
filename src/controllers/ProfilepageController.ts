@@ -1,17 +1,11 @@
 import "../hicConfig";
-import { Comment } from "../models/Comment";
-import { Post } from "../models/Post";
-import { api } from "@hboictcloud/api";
+import { User } from "../models/User";
 
 export class PostplaceController {
     public view: HTMLElement;
-    public comment: Comment;
-    public postje: Post;
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.comment = new Comment("", "", "", "", 0); // Lege constructor, je kunt deze later aanpassen
-        this.postje = new Post("", "", "", "", "");
 
         // Voeg event listener toe aan de delete-knop
         const deleteButton: HTMLElement | null = document.querySelector("#delete-account-button");
@@ -47,10 +41,27 @@ export class PostplaceController {
 
         // Wanneer de gebruiker bevestigt, wordt de deleteUserById functie aangeroepen
         dialog.querySelector(".confirm")?.addEventListener("click", async () => {
-            const userId: number = parseInt(sessionStorage.getItem("User_id") ?? "");
+            const userId: number = parseInt(sessionStorage.getItem("user_id") ?? "");
+            console.log("Gebruiker ID voor verwijderen:", userId);
             if (userId) {
-                await this.deleteUserById(userId); // Verwijder de gebruiker
-                closeModal();
+                try {
+                    // Verwijder de gebruiker
+                    await User.deleteUserById(userId);
+
+                    // Wis de session storage
+                    sessionStorage.clear();
+
+                    // Redirect naar de homepage
+                    window.location.href = "index.html";
+
+                    closeModal();
+                }
+                catch (error) {
+                    console.error("Er is een fout opgetreden bij het verwijderen van de gebruiker.", error);
+                }
+            }
+            else {
+                console.error("Geen gebruikers-ID gevonden.");
             }
         });
 
@@ -58,70 +69,5 @@ export class PostplaceController {
         dialog.querySelector(".cancel")?.addEventListener("click", closeModal);
 
         dialog.showModal();
-    }
-
-    // Cascade delete van een gebruiker en al zijn/haar gegevens
-    public async deleteUserById(userId: number): Promise<void> {
-        try {
-            // Verwijder eerst gerelateerde gegevens van de gebruiker (bijvoorbeeld posts en reacties)
-            await this.deleteUserPosts(userId);
-            await this.deleteUserComments(userId);
-
-            // Verwijder de gebruiker zelf
-            const result: string | unknown[] | { affectedRows: number } = await api.queryDatabase(
-                "DELETE FROM user WHERE user_id = ?",
-                userId
-            );
-
-            if (typeof result === "string" || Array.isArray(result)) {
-                throw new Error("Onverwacht resultaat type");
-            }
-
-            // Controleer of de gebruiker succesvol verwijderd is
-            if (result.affectedRows === 0) {
-                throw new Error("Gebruiker niet gevonden of al verwijderd.");
-            }
-
-            console.log("Gebruiker en gerelateerde gegevens succesvol verwijderd.");
-            window.location.href = "login.html"; // Redirect naar inlogpagina na verwijdering
-        } catch (error) {
-            console.error("Fout bij het verwijderen van de gebruiker:", error);
-        }
-    }
-
-    // Verwijder posts die horen bij de gebruiker
-    private async deleteUserPosts(userId: number): Promise<void> {
-        try {
-            const result: string | unknown[] | { affectedRows: number } = await api.queryDatabase(
-                "DELETE FROM posts WHERE user_id = ?",
-                userId
-            );
-
-            if (typeof result === "string" || Array.isArray(result)) {
-                throw new Error("Onverwacht resultaat type");
-            }
-
-            console.log(`${result.affectedRows} posts verwijderd.`);
-        } catch (error) {
-            console.error("Fout bij het verwijderen van posts:", error);
-        }
-    }
-
-    // Verwijder reacties die horen bij de gebruiker
-    private async deleteUserComments(userId: number): Promise<void> {
-        try {
-            const result: string | unknown[] | { affectedRows: number } = await api.queryDatabase(
-                "DELETE FROM comments WHERE user_id = ?",
-                userId
-            );
-
-            if (typeof result === "string" || Array.isArray(result)) {
-                throw new Error("Onverwacht resultaat type");
-            }
-
-            console.log(`${result.affectedRows} reacties verwijderd.`);
-        } catch (error) {
-            console.error("Fout bij het verwijderen van reacties:", error);
-        }
     }
 }
