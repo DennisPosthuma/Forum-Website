@@ -132,6 +132,25 @@ export class Comment {
         }
     }
 
+    // Verwijder alle reacties van een gebruiker
+    public static async deleteUserComments(userId: number): Promise<void> {
+        try {
+            const queryResult: { affectedRows: number } | string | Array<unknown> = await api.queryDatabase("DELETE FROM comment WHERE user_id = ?", userId);
+
+            if (typeof queryResult === "string" || Array.isArray(queryResult)) {
+                throw new Error("Onverwacht resultaat type");
+            }
+
+            const result: { affectedRows: number } = queryResult;
+
+            console.log(`${result.affectedRows} reacties verwijderd.`);
+        }
+        catch (error) {
+            console.error("Fout bij het verwijderen van reacties:", error);
+            throw error; // Her-gooi de fout zodat hij kan worden afgehandeld in de controller
+        }
+    }
+
     public static generateTimestamp(): string {
         const timestamp: Date = new Date();
         const year: number = timestamp.getFullYear();

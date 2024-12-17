@@ -1,4 +1,6 @@
 import { api } from "@hboictcloud/api";
+import { Post } from "./Post";
+import { Comment } from "./Comment";
 
 export class User {
     private _id: number;
@@ -200,6 +202,31 @@ export class User {
         catch (error) {
             console.error("Fout bij het ophalen van de user:", error);
             return null;
+        }
+    }
+
+    public static async deleteUserById(userId: number): Promise<void> {
+        try {
+            // Verwijder eerst gerelateerde gegevens van de gebruiker (bijvoorbeeld posts en reacties)
+            await Post.deleteUserPosts(userId);
+            await Comment.deleteUserComments(userId);
+
+            // Verwijder de gebruiker zelf
+            const result: { affectedRows: number } | string | Array<unknown> = await api.queryDatabase("DELETE FROM user WHERE user_id = ?", userId);
+
+            if (typeof result === "string" || Array.isArray(result)) {
+                throw new Error("Onverwacht resultaat type");
+            }
+
+            if (result.affectedRows === 0) {
+                throw new Error("Gebruiker niet gevonden of al verwijderd.");
+            }
+
+            console.log("Gebruiker succesvol verwijderd.");
+        }
+        catch (error) {
+            console.error("Fout bij het verwijderen van de gebruiker:", error);
+            throw error; // Her-gooi de fout zodat hij kan worden afgehandeld in de controller
         }
     }
 }
