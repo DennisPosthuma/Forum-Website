@@ -3,15 +3,17 @@ import { api } from "@hboictcloud/api";
 export class Post {
     private _post_id: number;
     private _username: string;
+    private _user_id: number;
     private _title: string;
     private _content: string;
     private _codesnippet: string;
     private _created_at: string;
     private _commentCount: number;
 
-    public constructor(username: string, title: string, content: string, codesnippet: string, created_at: string, commentCount: number = 0, post_id: number = 0) {
+    public constructor(username: string, user_id: number = 0, title: string, content: string, codesnippet: string, created_at: string, commentCount: number = 0, post_id: number = 0) {
         this._post_id = post_id;
         this._username = username;
+        this._user_id = user_id;
         this._title = title;
         this._content = content;
         this._codesnippet = codesnippet;
@@ -25,6 +27,9 @@ export class Post {
 
     public get username(): string { return this._username; }
     public set username(username: string) { this._username = username; }
+
+    public get user_id(): number { return this._user_id; }
+    public set user_id(user_id: number) { this._user_id = user_id; }
 
     public get title(): string { return this._title; }
     public set title(title: string) { this._title = title; }
@@ -41,10 +46,10 @@ export class Post {
     public get commentCount(): number { return this._commentCount; }
     public set commentCount(commentCount: number) { this._commentCount = commentCount; }
 
-    public async createPost(username: string, title: string, content: string, codesnippet: string, created_at: string, commentCount: number): Promise<boolean> {
+    public async createPost(username: string, user_id: number = 0, title: string, content: string, codesnippet: string, created_at: string, commentCount: number): Promise<boolean> {
         try {
             // Maak een nieuwe post aan in de database
-            const result: Array<unknown> = await api.queryDatabase("INSERT INTO post (username, title, content, codesnippet, created_at, commentCount) VALUES (?, ?, ?, ?, ?, ?)", username, title, content, codesnippet, created_at, commentCount) as Array<unknown>;
+            const result: Array<unknown> = await api.queryDatabase("INSERT INTO post (username, user_id, title, content, codesnippet, created_at, commentCount) VALUES (?, ?, ?, ?, ?, ?, ?)", username, user_id, title, content, codesnippet, created_at, commentCount) as Array<unknown>;
             console.log(result);
             return true;
         }
@@ -55,11 +60,11 @@ export class Post {
         }
     }
 
-    public async updatePost(post_id: number, username: string, title: string, content: string, codesnippet: string, commentCount: number): Promise<boolean> {
+    public async updatePost(post_id: number, username: string, user_id: number, title: string, content: string, codesnippet: string, commentCount: number): Promise<boolean> {
         try {
             await api.queryDatabase(
-                "UPDATE post SET username = ?, title = ?, content = ?, codesnippet = ?, commentCount = ? WHERE post_id = ?",
-                username, title, content, codesnippet, commentCount, post_id
+                "UPDATE post SET username = ?, user_id = ?, title = ?, content = ?, codesnippet = ?, commentCount = ? WHERE post_id = ?",
+                username, user_id, title, content, codesnippet, commentCount, post_id
             );
             return true;
         }
@@ -69,10 +74,10 @@ export class Post {
         }
     }
 
-    public async detailpageplace(postId: number): Promise<Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>> {
+    public async detailpageplace(postId: number): Promise<Array<{ username: string; user_id: number; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>> {
         try {
             // Haal de postdetails op met alleen het postId
-            const result: Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }> = await api.queryDatabase("SELECT username, title, content, codesnippet, created_at, commentCount FROM post WHERE post_id = ?", postId) as Array<{ username: string; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>;
+            const result: Array<{ username: string; user_id: number; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }> = await api.queryDatabase("SELECT username, user_id, title, content, codesnippet, created_at, commentCount FROM post WHERE post_id = ?", postId) as Array<{ username: string; user_id: number; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>;
 
             if (typeof result === "string" || !Array.isArray(result)) {
                 throw new Error("Unexpected result from database query");
@@ -91,10 +96,10 @@ export class Post {
         }
     }
 
-    public async placePost(username: string, title: string, created_at: string, commentCount: number): Promise<Array<{ post_id: number; username: string; title: string; created_at: string; commentCount: number }>> {
+    public async placePost(username: string, user_id: number, title: string, created_at: string, commentCount: number): Promise<Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>> {
         try {
             // Maak een nieuwe post aan in de database
-            const result: Array<{ post_id: number; username: string; title: string; created_at: string; commentCount: number }> = await api.queryDatabase("SELECT post_id, username, title, created_at, commentCount FROM post ORDER BY created_at DESC", username, title, created_at, commentCount) as Array<{ post_id: number; username: string; title: string; created_at: string; commentCount: number }>;
+            const result: Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }> = await api.queryDatabase("SELECT post_id, username, user_id, title, created_at, commentCount FROM post ORDER BY created_at DESC", username, user_id, title, created_at, commentCount) as Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>;
             if (result.length !== 0) {
                 return result;
             }

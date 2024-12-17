@@ -9,24 +9,27 @@ export class PostplaceController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.comment = new Comment("", "", "", "", 0); // Lege constructor, je kunt deze later aanpassen
-        this.postje = new Post("", "", "", "", "");
+        this.comment = new Comment("", 0, "", "", "", 0); // Lege constructor, je kunt deze later aanpassen
+        this.postje = new Post("", 0, "", "", "", "");
     }
 
-    public async postplacer(username: string, title: string, created_at: string, commentCount: number): Promise<void> {
+    public async postplacer(username: string, user_id: number, title: string, created_at: string, commentCount: number): Promise<void> {
         try {
-            const success: { post_id: number; username: string; title: string; created_at: string; commentCount: number }[] | string = await this.postje.placePost(username, title, created_at, commentCount);
+            const success: { post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }[] | string = await this.postje.placePost(username, user_id, title, created_at, commentCount);
 
             console.log(success);
 
-            const storedUsername: string | null = sessionStorage.getItem("username");
+            const userid: string | null = sessionStorage.getItem("User_id");
+
+            const storedUserId: number = Number(userid);
+            console.log(storedUserId);
 
             if (Array.isArray(success)) { // Controleer of 'success' een array is
                 success.forEach(post => {
-                    const Post: { post_id: number; username: string; title: string; created_at: string; commentCount: number } = post as { post_id: number; username: string; title: string; created_at: string; commentCount: number };
+                    const Post: { post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number } = post as { post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number };
 
                     // Maak een nieuwe div aan voor elke post
-                    if (Post.username === storedUsername) {
+                    if (Post.user_id === storedUserId) {
                         const postDiv: HTMLDivElement = document.createElement("div");
                         postDiv.classList.add("post");
                         postDiv.setAttribute("data-post-id", Post.post_id.toString());

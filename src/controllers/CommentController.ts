@@ -8,7 +8,7 @@ export class CommentController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.comment = new Comment("", "", "", "", 0, 0, "");
+        this.comment = new Comment("", 0, "", "", "", 0, 0, "");
         this.user = new User("", "", "", "", "", "");
     }
 
@@ -62,9 +62,15 @@ export class CommentController {
     public async displayComments(): Promise<void> {
         const post_id: number = this.getPostId();
         const username: string | null = sessionStorage.getItem("username");
+        const idgebruiker: string = sessionStorage.getItem("User_id") ?? "";
+        console.log("Dit is de id: ", idgebruiker);
 
-        const commentsData: { username: string; content: string; created_at: string; comment_id: number; last_edited_at: string | null; expertise: string }[] = await this.comment.getAllComments(post_id);
-        const comments: Comment[] = commentsData.map(data => new Comment(data.username, data.expertise, data.content, data.created_at, post_id, data.comment_id, data.last_edited_at));
+        // Zet de waarde om naar een getal
+        const user_id: number = Number(idgebruiker);
+        console.log(user_id);
+
+        const commentsData: { username: string; user_id: number; content: string; created_at: string; comment_id: number; last_edited_at: string | null; expertise: string }[] = await this.comment.getAllComments(post_id);
+        const comments: Comment[] = commentsData.map(data => new Comment(data.username, data.user_id, data.expertise, data.content, data.created_at, post_id, data.comment_id, data.last_edited_at));
 
         const commentsContainer: HTMLElement | null = this.view.querySelector("#comments-container");
         if (!commentsContainer) {
@@ -128,10 +134,10 @@ export class CommentController {
         console.log("Dit is de id: ", idgebruiker);
 
         // Zet de waarde om naar een getal
-        const id: number = Number(idgebruiker);
-        console.log(id);
+        const user_id: number = Number(idgebruiker);
+        console.log(user_id);
 
-        const user: User | null = await this.user.getUserById(id);
+        const user: User | null = await this.user.getUserById(user_id);
 
         if (!username) {
             this.showModal("Je moet ingelogd zijn om te kunnen commenten.", () => {});
@@ -139,9 +145,10 @@ export class CommentController {
         }
 
         this.showModal("Weet je zeker dat je deze comment wilt plaatsen?", async () => {
-            const newComment: Comment = new Comment(username, user!.expertise, content, created_at, post_id);
+            const newComment: Comment = new Comment(username, user_id, user!.expertise, content, created_at, post_id);
             const success: boolean = await this.comment.createComment(
                 newComment.username,
+                newComment.user_id,
                 newComment.expertise,
                 newComment.content,
                 newComment.created_at,

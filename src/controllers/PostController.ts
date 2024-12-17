@@ -6,7 +6,7 @@ export class PostController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.post = new Post("", "", "", "", "", 0);
+        this.post = new Post("", 0, "", "", "", "");
     }
 
     private GetInputdata(): { title: string; content: string; codesnippet: string } {
@@ -53,8 +53,8 @@ export class PostController {
         console.log("Dit is de id: ", idgebruiker);
 
         // Zet de waarde om naar een getal
-        const id: number = Number(idgebruiker);
-        console.log(id);
+        const user_id: number = Number(idgebruiker);
+        console.log(user_id);
         const { title, content, codesnippet } = this.GetInputdata();
 
         const timestamp: Date = new Date();
@@ -80,10 +80,10 @@ export class PostController {
             return;
         }
 
-        const newPost: Post = new Post(username, title, content, codesnippet, created_at, 0);
+        const newPost: Post = new Post(username, user_id, title, content, codesnippet, created_at, 0);
 
         // Geeft een succesbericht of een redirect met een alert om het opnieuw te maken
-        const success: boolean = await this.post.createPost(newPost.username, newPost.title, newPost.content, newPost.codesnippet, newPost.created_at, newPost.commentCount);
+        const success: boolean = await this.post.createPost(newPost.username, newPost.user_id, newPost.title, newPost.content, newPost.codesnippet, newPost.created_at, newPost.commentCount);
         if (success) {
             console.log("Post maken succesvol.");
             this.showModal("De post is gemaakt");
