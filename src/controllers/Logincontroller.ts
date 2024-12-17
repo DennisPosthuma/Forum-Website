@@ -56,18 +56,19 @@ export class LoginController {
 
                 if (userId !== null) {
                     sessionStorage.setItem("username", username);
-                    sessionStorage.setItem("User_id", userId.toString());
+                    sessionStorage.setItem("user_id", userId.toString());
 
                     this.showModal("Je bent succesvol ingelogd.", () => {
                         window.location.href = "index.html";
                     });
                 }
                 else {
-                    this.showModal("Er is geen account gevonden.", () => {});
+                    this.showModal("Er is geen account gevonden met deze gegevens.", () => {});
                 }
             }
             catch (error) {
                 console.error("Er is een fout opgetreden bij het inloggen:", error);
+                this.showModal("Er is een fout opgetreden bij het inloggen. Probeer het opnieuw.", () => {});
             }
         }
         else {

@@ -13,16 +13,16 @@ export class PostplaceController {
         this.postje = new Post("", "", "", "", "");
     }
 
-    public async postplacer(post_id: number, username: string, title: string, created_at: string, commentCount: number): Promise<void> {
+    public async postplacer(username: string, title: string, created_at: string, commentCount: number): Promise<void> {
         try {
-            const success: any = await this.postje.placePost(post_id, username, title, created_at, commentCount);
+            const success: { post_id: number; username: string; title: string; created_at: string; commentCount: number }[] | string = await this.postje.placePost(username, title, created_at, commentCount);
 
             console.log(success);
 
-            const storedUsername = sessionStorage.getItem("username");
+            const storedUsername: string | null = sessionStorage.getItem("username");
 
             if (Array.isArray(success)) { // Controleer of 'success' een array is
-                success.forEach(async (post) => {
+                success.forEach(post => {
                     const Post: { post_id: number; username: string; title: string; created_at: string; commentCount: number } = post as { post_id: number; username: string; title: string; created_at: string; commentCount: number };
 
                     // Maak een nieuwe div aan voor elke post

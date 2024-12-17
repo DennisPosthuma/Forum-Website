@@ -88,35 +88,47 @@ export class User {
         }
     }
 
-    public async deleteUser(id: number): Promise<boolean> {
+    public static async deleteUser(userID: number, username: string): Promise <boolean> {
         try {
-            const result: Array<unknown> = await api.queryDatabase("DELETE FROM user WHERE id = ?", id) as Array<unknown>;
-            console.log(result);
-            return true;
+            const result: unknown = await api.queryDatabase(
+                "DELETE FROM user WHERE id = ? AND username = ?"
+                , userID, username
+            );
+            return result !== null;
         }
         catch (error) {
-            console.error("Fout bij het verwijderen van gebruiker:", error);
+            console.log("Er is iets fout gegaan", error);
             return false;
         }
     }
 
     public async loginUser(username: string, password: string): Promise<number | null> {
         try {
-            // Query the database for the user
-            const login: Array<{ id: number }> = await api.queryDatabase(
-                "SELECT id FROM user WHERE username = ? AND password = ?",
-                username, password
-            ) as Array<{ id: number }>;
+            // Haal de gebruiker op uit de database op basis van de gebruikersnaam
+            const login: Array<{ user_id: number; password: string }> = await api.queryDatabase(
+                "SELECT user_id, password FROM user WHERE username = ?",
+                username
+            ) as Array<{ user_id: number; password: string }>;
 
             if (login.length === 0) {
-                return null; // No user found
+                console.log("Geen gebruiker gevonden voor de opgegeven gebruikersnaam.");
+                return null;
             }
 
-            console.log("Login successful:", login[0]);
-            return login[0].id;
+            console.log("Gevonden gebruiker:", login[0]);
+
+            // Vergelijk het ingevoerde wachtwoord met de platte tekst wachtwoord in de database
+            if (password === login[0].password) {
+                console.log("Login succesvol:", login[0]);
+                return login[0].user_id;
+            }
+            else {
+                console.log("Wachtwoord komt niet overeen.");
+                return null;
+            }
         }
         catch (error) {
-            console.error("Inloggen niet gelukt.", error);
+            console.error("Inloggen niet gelukt:", error);
             return null;
         }
     }
