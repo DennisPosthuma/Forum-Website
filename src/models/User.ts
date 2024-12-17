@@ -145,7 +145,7 @@ export class User {
     public async userdataforfieldsprofilepage(id: string): Promise<Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>> {
         try {
         // Haal de postdetails op met alleen het postId
-            const userdataforpage: Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase("SELECT id, username, email, birthdate, expertise, years_experience FROM user WHERE id = ?", id) as Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
+            const userdataforpage: Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase("SELECT user_id, username, email, birthdate, expertise, years_experience FROM user WHERE user_id = ?", id) as Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
             console.log("Dit is de gebruikersdata", userdataforpage);
             return userdataforpage;
         }
@@ -161,7 +161,7 @@ export class User {
             console.log("Input values:", { id, username, email, birthdate, expertise, years_experience });
 
             const updatedprofileinfo: Array<{ username: string; email: string; birthdate: string; expertise: string; years_experience: string; id: number }> = await api.queryDatabase(
-                "UPDATE user SET username = ?, email = ?, birthdate = ?, expertise = ?, years_experience = ? WHERE id = ?",
+                "UPDATE user SET username = ?, email = ?, birthdate = ?, expertise = ?, years_experience = ? WHERE user_id = ?",
                 username, email, birthdate, expertise, years_experience, id
             ) as Array<{ username: string; email: string; birthdate: string; expertise: string; years_experience: string; id: number }>;
 
@@ -177,7 +177,7 @@ export class User {
     public async getUserById(id: number): Promise<User | null> {
         try {
             const result: Array<{ id: number; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase(
-                "SELECT * FROM user WHERE id = ?",
+                "SELECT * FROM user WHERE user_id = ?",
                 id
             ) as Array<{ id: number; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
 
