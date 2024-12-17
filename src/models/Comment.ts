@@ -4,14 +4,16 @@ export class Comment {
     private _post_id: number;
     private _comment_id: number;
     private _username: string;
+    private _expertise: string;
     private _content: string;
     private _created_at: string;
     private _last_edited_at: string | null;
 
-    public constructor(username: string, content: string, created_at: string, post_id: number, comment_id: number = 0, last_edited_at: string | null = null) {
+    public constructor(username: string, expertise: string, content: string, created_at: string, post_id: number, comment_id: number = 0, last_edited_at: string | null = null) {
         this._post_id = post_id;
         this._comment_id = comment_id;
         this._username = username;
+        this._expertise = expertise;
         this._content = content;
         this._created_at = created_at;
         this._last_edited_at = last_edited_at;
@@ -27,6 +29,9 @@ export class Comment {
     public get username(): string { return this._username; }
     public set username(username: string) { this._username = username; }
 
+    public get expertise(): string { return this._expertise; }
+    public set expertise(expertise: string) { this._expertise = expertise; }
+
     public get content(): string { return this._content; }
     public set content(content: string) { this._content = content; }
 
@@ -37,13 +42,13 @@ export class Comment {
     public set last_edited_at(last_edited_at: string | null) { this._last_edited_at = last_edited_at; }
 
     // Functie om een comment te maken
-    public async createComment(username: string, content: string, created_at: string, post_id: number): Promise<boolean> {
+    public async createComment(username: string, expertise: string, content: string, created_at: string, post_id: number): Promise<boolean> {
         try {
-            await api.queryDatabase("INSERT INTO comment (post_id, username, content, created_at) VALUES (?, ?, ?, ?)", post_id, username, content, created_at);
+            await api.queryDatabase("INSERT INTO comment (post_id, username, expertise, content, created_at) VALUES (?, ?, ?, ?, ?)", post_id, username, expertise, content, created_at);
             return true;
         }
         catch (error) {
-            console.error("Fout bij het maken van de post:", error);
+            console.error("Fout bij het maken van de comment:", error);
             return false;
         }
     }
@@ -64,12 +69,12 @@ export class Comment {
     }
 
     // Functie om alle comments voor een post op te halen
-    public async getAllComments(post_id: number): Promise<Array<{ comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null }>> {
+    public async getAllComments(post_id: number): Promise<Array<{ comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null; expertise: string }>> {
         try {
-            const result: Array<{ comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null }> = await api.queryDatabase(
-                "SELECT comment_id, username, content, created_at, last_edited_at FROM comment WHERE post_id = ? ORDER BY created_at DESC",
+            const result: Array<{ comment_id: number; username: string; expertise: string; content: string; created_at: string; last_edited_at: string | null }> = await api.queryDatabase(
+                "SELECT comment_id, username, expertise, content, created_at, last_edited_at FROM comment WHERE post_id = ? ORDER BY created_at DESC",
                 post_id
-            ) as Array<{ comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null }>;
+            ) as Array<{ comment_id: number; username: string; expertise: string; content: string; created_at: string; last_edited_at: string | null }>;
             return result;
         }
         catch (error) {
@@ -95,18 +100,19 @@ export class Comment {
 
     public async getCommentById(comment_id: number): Promise<Comment | null> {
         try {
-            const result: Array<{ comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null }> = await api.queryDatabase(
-                "SELECT comment_id, username, content, created_at, last_edited_at FROM comment WHERE comment_id = ?",
+            const result: Array<{ comment_id: number; username: string; expertise: string; content: string; created_at: string; last_edited_at: string | null }> = await api.queryDatabase(
+                "SELECT comment_id, username, expertise, content, created_at, last_edited_at FROM comment WHERE comment_id = ?",
                 comment_id
-            ) as Array<{ comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null }>;
+            ) as Array<{ comment_id: number; username: string; expertise: string; content: string; created_at: string; last_edited_at: string | null }>;
 
             if (result.length === 0) {
                 return null; // Geen comment gevonden
             }
 
-            const commentData: { comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null } = result[0]; // We verwachten slechts 1 resultaat
+            const commentData: { comment_id: number; username: string; expertise: string; content: string; created_at: string; last_edited_at: string | null } = result[0]; // We verwachten slechts 1 resultaat
             return new Comment(
                 commentData.username,
+                commentData.expertise,
                 commentData.content,
                 commentData.created_at,
                 0,

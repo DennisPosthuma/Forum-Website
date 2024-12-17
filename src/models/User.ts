@@ -88,35 +88,47 @@ export class User {
         }
     }
 
-    public async deleteUser(id: number): Promise<boolean> {
+    public static async deleteUser(userID: number, username: string): Promise <boolean> {
         try {
-            const result: Array<unknown> = await api.queryDatabase("DELETE FROM user WHERE id = ?", id) as Array<unknown>;
-            console.log(result);
-            return true;
+            const result: unknown = await api.queryDatabase(
+                "DELETE FROM user WHERE id = ? AND username = ?"
+                , userID, username
+            );
+            return result !== null;
         }
         catch (error) {
-            console.error("Fout bij het verwijderen van gebruiker:", error);
+            console.log("Er is iets fout gegaan", error);
             return false;
         }
     }
 
     public async loginUser(username: string, password: string): Promise<number | null> {
         try {
-            // Query the database for the user
-            const login: Array<{ id: number }> = await api.queryDatabase(
-                "SELECT id FROM user WHERE username = ? AND password = ?",
-                username, password
-            ) as Array<{ id: number }>;
+            // Haal de gebruiker op uit de database op basis van de gebruikersnaam
+            const login: Array<{ user_id: number; password: string }> = await api.queryDatabase(
+                "SELECT user_id, password FROM user WHERE username = ?",
+                username
+            ) as Array<{ user_id: number; password: string }>;
 
             if (login.length === 0) {
-                return null; // No user found
+                console.log("Geen gebruiker gevonden voor de opgegeven gebruikersnaam.");
+                return null;
             }
 
-            console.log("Login successful:", login[0]);
-            return login[0].id;
+            console.log("Gevonden gebruiker:", login[0]);
+
+            // Vergelijk het ingevoerde wachtwoord met de platte tekst wachtwoord in de database
+            if (password === login[0].password) {
+                console.log("Login succesvol:", login[0]);
+                return login[0].user_id;
+            }
+            else {
+                console.log("Wachtwoord komt niet overeen.");
+                return null;
+            }
         }
         catch (error) {
-            console.error("Inloggen niet gelukt.", error);
+            console.error("Inloggen niet gelukt:", error);
             return null;
         }
     }
@@ -133,7 +145,7 @@ export class User {
     public async userdataforfieldsprofilepage(id: string): Promise<Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>> {
         try {
         // Haal de postdetails op met alleen het postId
-            const userdataforpage: Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase("SELECT id, username, email, birthdate, expertise, years_experience FROM user WHERE id = ?", id) as Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
+            const userdataforpage: Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase("SELECT user_id, username, email, birthdate, expertise, years_experience FROM user WHERE user_id = ?", id) as Array<{ id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
             console.log("Dit is de gebruikersdata", userdataforpage);
             return userdataforpage;
         }
@@ -149,7 +161,7 @@ export class User {
             console.log("Input values:", { id, username, email, birthdate, expertise, years_experience });
 
             const updatedprofileinfo: Array<{ username: string; email: string; birthdate: string; expertise: string; years_experience: string; id: number }> = await api.queryDatabase(
-                "UPDATE user SET username = ?, email = ?, birthdate = ?, expertise = ?, years_experience = ? WHERE id = ?",
+                "UPDATE user SET username = ?, email = ?, birthdate = ?, expertise = ?, years_experience = ? WHERE user_id = ?",
                 username, email, birthdate, expertise, years_experience, id
             ) as Array<{ username: string; email: string; birthdate: string; expertise: string; years_experience: string; id: number }>;
 
@@ -165,7 +177,7 @@ export class User {
     public async getUserById(id: number): Promise<User | null> {
         try {
             const result: Array<{ id: number; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase(
-                "SELECT * FROM user WHERE id = ?",
+                "SELECT * FROM user WHERE user_id = ?",
                 id
             ) as Array<{ id: number; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
 

@@ -1,12 +1,15 @@
 import { Comment } from "../models/Comment";
+import { User } from "../models/User";
 
 export class CommentController {
     public view: HTMLElement;
     public comment: Comment;
+    public user: User;
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.comment = new Comment("", "", "", 0);
+        this.comment = new Comment("", "", "", "", 0, 0, "");
+        this.user = new User("", "", "", "", "", "");
     }
 
     private showModal(message: string, onConfirm: (inputValue?: string) => void, promptInput: boolean = false): void {
@@ -60,8 +63,8 @@ export class CommentController {
         const post_id: number = this.getPostId();
         const username: string | null = sessionStorage.getItem("username");
 
-        const commentsData: { username: string; content: string; created_at: string; comment_id: number; last_edited_at: string | null }[] = await this.comment.getAllComments(post_id);
-        const comments: Comment[] = commentsData.map(data => new Comment(data.username, data.content, data.created_at, post_id, data.comment_id, data.last_edited_at));
+        const commentsData: { username: string; content: string; created_at: string; comment_id: number; last_edited_at: string | null; expertise: string }[] = await this.comment.getAllComments(post_id);
+        const comments: Comment[] = commentsData.map(data => new Comment(data.username, data.expertise, data.content, data.created_at, post_id, data.comment_id, data.last_edited_at));
 
         const commentsContainer: HTMLElement | null = this.view.querySelector("#comments-container");
         if (!commentsContainer) {
@@ -78,6 +81,7 @@ export class CommentController {
             commentElement.innerHTML = `
                 <div class="comment-header">
                     <span class="comment-username">${comment.username}</span>
+                    <span class="comment-expertise">${comment.expertise}</span>
                     <span class="comment-timestamp">${comment.created_at}</span>
                     ${comment.last_edited_at ? `<span class="comment-edited">Bewerkt op: ${comment.last_edited_at}</span>` : ""}
                     <div class="button-group">
@@ -120,15 +124,25 @@ export class CommentController {
         const post_id: number = this.getPostId();
         const created_at: string = Comment.generateTimestamp();
 
+        const idgebruiker: string = sessionStorage.getItem("User_id") ?? "";
+        console.log("Dit is de id: ", idgebruiker);
+
+        // Zet de waarde om naar een getal
+        const id: number = Number(idgebruiker);
+        console.log(id);
+
+        const user: User | null = await this.user.getUserById(id);
+
         if (!username) {
             this.showModal("Je moet ingelogd zijn om te kunnen commenten.", () => {});
             return;
         }
 
         this.showModal("Weet je zeker dat je deze comment wilt plaatsen?", async () => {
-            const newComment: Comment = new Comment(username, content, created_at, post_id);
+            const newComment: Comment = new Comment(username, user!.expertise, content, created_at, post_id);
             const success: boolean = await this.comment.createComment(
                 newComment.username,
+                newComment.expertise,
                 newComment.content,
                 newComment.created_at,
                 newComment.post_id

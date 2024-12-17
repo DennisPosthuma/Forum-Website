@@ -9,7 +9,7 @@ export class PostplaceController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.comment = new Comment("", "", "", 0); // Lege constructor, je kunt deze later aanpassen
+        this.comment = new Comment("", "", "", "", 0); // Lege constructor, je kunt deze later aanpassen
         this.postje = new Post("", "", "", "", "");
     }
 
@@ -19,7 +19,7 @@ export class PostplaceController {
 
             console.log(success);
 
-            const storedUsername = sessionStorage.getItem("username");
+            const storedUsername: string | null = sessionStorage.getItem("username");
 
             if (Array.isArray(success)) { // Controleer of 'success' een array is
                 success.forEach(async (post) => {
