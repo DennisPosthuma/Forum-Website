@@ -9,7 +9,7 @@ export class CommentController {
     public constructor(view: HTMLElement) {
         this.view = view;
         this.comment = new Comment("", 0, "", "", "", 0, 0, "");
-        this.user = new User("", "", "", "", "", "");
+        this.user = new User("", "", "", "", "", "", "");
     }
 
     private showModal(message: string, onConfirm: (inputValue?: string) => void, promptInput: boolean = false): void {
@@ -130,7 +130,7 @@ export class CommentController {
         const post_id: number = this.getPostId();
         const created_at: string = Comment.generateTimestamp();
 
-        const idgebruiker: string = sessionStorage.getItem("User_id") ?? "";
+        const idgebruiker: string = sessionStorage.getItem("user_id") ?? "";
         console.log("Dit is de id: ", idgebruiker);
 
         // Zet de waarde om naar een getal

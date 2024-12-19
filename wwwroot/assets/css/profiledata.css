@@ -34,6 +34,15 @@ body {
     align-items: center;
 }
 
+#profielfotootje {
+    width: 100px; /* Maak de afbeelding kleiner in breedte */
+    height: 100px; /* Zorg ervoor dat de hoogte gelijk is voor een vierkant */
+    border-radius: 50%; /* Maakt de afbeelding rond */
+    object-fit: cover; /* Zorgt ervoor dat de afbeelding netjes past */
+    display: block; /* Optioneel, zorgt ervoor dat het inline-gedrag van <img> wordt verwijderd */
+    margin: 0 auto; /* Centreert de afbeelding horizontaal */
+}
+
 .post {
     margin-top: 1vh;
     margin-left: 350px;
@@ -98,3 +107,4 @@ body {
     display: flex;
     margin-right: 80%;
   }
+

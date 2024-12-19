@@ -7,12 +7,12 @@ export class ProfiledataController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.user = new User("", "", "", "", "", "");
+        this.user = new User("", "", "", "", "", "", "");
     }
 
     public async manageProfiledata(): Promise<void> {
         try {
-            const id: string | null = sessionStorage.getItem("User_id");
+            const id: string | null = sessionStorage.getItem("user_id");
 
             if (!id) {
                 console.error("Geen username gevonden in sessionStorage.");
@@ -20,15 +20,22 @@ export class ProfiledataController {
             }
 
             // Haal de postdetails op met postId
-            const postDetails: { id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = await this.user.userdataforfieldsprofilepage(String(id));
-            console.log("dit zijn de gebruikersdetails ", postDetails);
+            const userDetails: { id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = await this.user.userdataforfieldsprofilepage(String(id));
+            console.log("dit zijn de gebruikersdetails ", userDetails);
 
             // Controleer of postDetails niet leeg is en pak het eerste object
-            if (postDetails.length > 0) {
-                const user: { id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string } = postDetails[0];
-                console.log("Postdetails:", user);
+            if (userDetails.length > 0) {
+                const user: { id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string } = userDetails[0];
+                console.log("Userdetails:", user);
 
                 // Update HTML elementen
+                const profielplaatje: HTMLImageElement | null = document.getElementById("profielfotootje") as HTMLImageElement | null;
+
+                if (profielplaatje) {
+                    profielplaatje.src = user.profilepicture;
+                    console.log("Dit is de URL: ", profielplaatje.src);
+                }
+
                 const naamvangebruikertje: HTMLElement | null = document.getElementById("gebruiker");
                 if (naamvangebruikertje) naamvangebruikertje.innerText = "Gebruikersnaam: " + user.username;
 

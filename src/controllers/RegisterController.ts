@@ -6,7 +6,7 @@ export class RegisterController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.user = new User("", "", "", "", "", "");
+        this.user = new User("", "", "", "", "", "", "");
     }
 
     private isValidEmail(email: string): boolean {
@@ -59,6 +59,7 @@ export class RegisterController {
         const registerButton: HTMLButtonElement = document.querySelector("#registreer_button")!;
 
         registerButton.addEventListener("click", async () => {
+            const profilepicture: string = "";
             const username: string = usernameInput.value;
             const password: string = passwordInput.value;
             const email: string = emailInput.value;
@@ -83,8 +84,9 @@ export class RegisterController {
                     return;
                 }
 
-                const newUser: User = new User(username, password, email, birthdate, expertise, years_experience);
+                const newUser: User = new User(profilepicture, username, password, email, birthdate, expertise, years_experience);
                 const success: boolean = await this.user.createUser(
+                    newUser.profilepicture,
                     newUser.username,
                     newUser.password,
                     newUser.email,

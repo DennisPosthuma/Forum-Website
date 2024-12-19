@@ -9,13 +9,13 @@ export class PostplaceController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.comment = new Comment("", "", "", 0, 0); // Lege constructor, je kunt deze later aanpassen
-        this.postje = new Post ("", "", "", "", "", 0);
+        this.comment = new Comment("", 0, "", "", "", 0); // Lege constructor, je kunt deze later aanpassen
+        this.postje = new Post ("", 0, "", "", "", "", 0);
     }
 
-    public async postplacer(username: string, title: string, created_at: string, commentCount: number): Promise<void> {
+    public async postplacer(username: string, user_id: number, title: string, created_at: string, commentCount: number): Promise<void> {
         try {
-            const success: Array<{ post_id: number; username: string; title: string; created_at: string; commentCount: number }> = await this.postje.placePost(username, title, created_at, commentCount);
+            const success: Array<{ post_id: number; username: string; title: string; created_at: string; commentCount: number }> = await this.postje.placePost(username, user_id, title, created_at, commentCount);
 
             console.log(success);
 

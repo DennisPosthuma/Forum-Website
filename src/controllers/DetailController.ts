@@ -7,7 +7,7 @@ export class DetailController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.post = new Post("", "", "", "", ""); // Here we still initialize with default values
+        this.post = new Post("", 0, "", "", "", ""); // Here we still initialize with default values
     }
 
     public async placepostdetails(): Promise<void> {
@@ -20,11 +20,27 @@ export class DetailController {
             }
 
             // Haal de postdetails op met postId
-            const postDetails = await this.post.detailpageplace(Number(postId));
+            const postDetails: {
+                username: string;
+                user_id: number;
+                title: string;
+                content: string;
+                codesnippet: string;
+                created_at: string;
+                commentCount: number;
+            }[] = await this.post.detailpageplace(Number(postId));
 
             // Controleer of postDetails niet leeg is en pak het eerste object
             if (postDetails.length > 0) {
-                const post = postDetails[0]; // Extract the first post detail
+                const post: {
+                    username: string;
+                    user_id: number;
+                    title: string;
+                    content: string;
+                    codesnippet: string;
+                    created_at: string;
+                    commentCount: number;
+                } = postDetails[0]; // Extract the first post detail
                 console.log("Postdetails:", post);
 
                 // Update HTML elementen

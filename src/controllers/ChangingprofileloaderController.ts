@@ -7,12 +7,12 @@ export class ProfilepagechangingloaderController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.user = new User("", "", "", "", "", "");
+        this.user = new User("", "", "", "", "", "", "");
     }
 
     public async loadProfiledata(): Promise<void> {
         try {
-            const id: string | null = sessionStorage.getItem("User_id");
+            const id: string | null = sessionStorage.getItem("user_id");
 
             if (!id) {
                 console.error("Geen username gevonden in sessionStorage.");
