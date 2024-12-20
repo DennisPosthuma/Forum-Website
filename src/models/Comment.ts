@@ -74,12 +74,12 @@ export class Comment {
     }
 
     // Functie om alle comments voor een post op te halen
-    public async getAllComments(post_id: number): Promise<Array<{ comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null; expertise: string }>> {
+    public async getAllComments(post_id: number): Promise<{ comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null; expertise: string; user_id: number }[]> {
         try {
-            const result: Array<{ comment_id: number; username: string; expertise: string; content: string; created_at: string; last_edited_at: string | null }> = await api.queryDatabase(
-                "SELECT comment_id, username, expertise, content, created_at, last_edited_at FROM comment WHERE post_id = ? ORDER BY created_at DESC",
+            const result: Array<{ comment_id: number; username: string; user_id: number; expertise: string; content: string; created_at: string; last_edited_at: string | null }> = await api.queryDatabase(
+                "SELECT comment_id, username, user_id, expertise, content, created_at, last_edited_at FROM comment WHERE post_id = ? ORDER BY created_at DESC",
                 post_id
-            ) as Array<{ comment_id: number; username: string; expertise: string; content: string; created_at: string; last_edited_at: string | null }>;
+            ) as Array<{ comment_id: number; username: string; user_id: number; expertise: string; content: string; created_at: string; last_edited_at: string | null }>;
             return result;
         }
         catch (error) {

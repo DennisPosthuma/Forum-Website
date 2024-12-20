@@ -69,7 +69,7 @@ export class CommentController {
         const user_id: number = Number(idgebruiker);
         console.log(user_id);
 
-        const commentsData: { username: string; user_id: number; content: string; created_at: string; comment_id: number; last_edited_at: string | null; expertise: string }[] = await this.comment.getAllComments(post_id);
+        const commentsData: { comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null; expertise: string; user_id: number }[] = await this.comment.getAllComments(post_id);
         const comments: Comment[] = commentsData.map(data => new Comment(data.username, data.user_id, data.expertise, data.content, data.created_at, post_id, data.comment_id, data.last_edited_at));
 
         const commentsContainer: HTMLElement | null = this.view.querySelector("#comments-container");
