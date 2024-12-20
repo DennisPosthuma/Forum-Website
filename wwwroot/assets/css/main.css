@@ -70,6 +70,11 @@ body {
     line-height: 1.4; /* Zorg voor betere leesbaarheid */
 }
 
+.search-container {
+    display: flex;
+    justify-content: center;
+}
+
 #commentteller {
     font-size: 0.9rem;
     color: white;

@@ -236,4 +236,22 @@ export class User {
             throw error; // Her-gooi de fout zodat hij kan worden afgehandeld in de controller
         }
     }
+
+    public async getUserExpertise(expertise: string): Promise<Array<{ id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>> {
+        try {
+            const result: Array<{ id: number; profilepicture: string; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase(
+                "SELECT * FROM user WHERE expertise = ?", expertise
+            ) as Array<{ id: number; profilepicture: string; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
+
+            if (result.length === 0) {
+                return result; // No users found, return empty array
+            }
+            return result; // Return the result array if users are found
+        }
+
+        catch (error) {
+            console.error("Fout bij het ophalen van de user:", error);
+            return []; // Return an empty array in case of an error
+        }
+    }
 }

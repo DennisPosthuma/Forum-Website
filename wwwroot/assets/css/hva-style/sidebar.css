@@ -91,6 +91,15 @@
     outline: none;
 }
 
+#profielfotoveld {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
 /* Toon hamburger-menu op kleinere schermen */
 @media (max-width: 768px) {
     .hamburger {

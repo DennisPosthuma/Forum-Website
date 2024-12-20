@@ -28,7 +28,6 @@ export class ProfiledataController {
                 const user: { id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string } = userDetails[0];
                 console.log("Userdetails:", user);
 
-                // Update HTML elementen
                 const profielplaatje: HTMLImageElement | null = document.getElementById("profielfotootje") as HTMLImageElement | null;
 
                 if (profielplaatje) {

@@ -52,3 +52,20 @@ document.addEventListener("DOMContentLoaded", async () => {
         console.error("Fout bij het initialiseren van het menu:", error);
     }
 });
+
+document.addEventListener("DOMContentLoaded", async () => {
+    const menuController: MenuController = new MenuController(document.querySelector("#menuView") as HTMLElement);
+    await menuController.getMenuHTML().then(async menuHTML => { // Voeg 'async' toe hier om ook te wachten op PlaceProfilePicture
+        const menuContainer: Element | null = document.querySelector("#menuContainer");
+        if (menuContainer) {
+            menuContainer.innerHTML = menuHTML;
+        }
+        await menuController.PlaceProfilePicture(); // Wacht hier nu op de Promise
+    }).catch((error: unknown) => {
+        if (error instanceof Error) {
+            console.error("Er is een fout opgetreden bij het laden van het menu:", error.message);
+        } else {
+            console.error("Er is een onbekende fout opgetreden bij het laden van het menu.");
+        }
+    });
+});
