@@ -3,7 +3,7 @@ import { Post } from "./Post";
 import { Comment } from "./Comment";
 
 export class User {
-    private _id: number;
+    private _user_id: number;
     private _profilepicture: string;
     private _username: string;
     private _password: string;
@@ -12,8 +12,8 @@ export class User {
     private _expertise: string;
     private _years_experience: string;
 
-    public constructor(profilepicture: string, username: string, password: string, email: string, birthdate: string, expertise: string, years_experience: string, id: number = 0) {
-        this._id = id;
+    public constructor(profilepicture: string, username: string, password: string, email: string, birthdate: string, expertise: string, years_experience: string, user_id: number = 0) {
+        this._user_id = user_id;
         this._profilepicture = profilepicture;
         this._username = username;
         this._password = password;
@@ -24,8 +24,8 @@ export class User {
     }
 
     // Getters en setters
-    public get id(): number { return this._id; }
-    public set id(id: number) { this._id = id; }
+    public get user_id(): number { return this._user_id; }
+    public set user_id(user_id: number) { this._user_id = user_id; }
 
     public get profilepicture(): string { return this._profilepicture; }
     public set profilepicture(profilepicture: string) { this._profilepicture = profilepicture; }
@@ -48,10 +48,8 @@ export class User {
     public get years_experience(): string { return this._years_experience; }
     public set years_experience(years_experience: string) { this._years_experience = years_experience; }
 
-    // Methodes voor database-interactie
     public async doesUserExistByEmail(email: string): Promise<boolean> {
         try {
-            // Controleer of de gebruiker bestaat via de e-mail in de database
             const result: Array<unknown> = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as Array<unknown>;
             return result.length > 0;
         }
@@ -63,9 +61,8 @@ export class User {
 
     public async createUser(profilepicture: string, username: string, password: string, email: string, birthdate: string, expertise: string, years_experience: string): Promise<boolean> {
         try {
-            // Correct aantal placeholders
             const result: Array<unknown> = await api.queryDatabase(
-                "INSERT INTO user (profilepicture, username, password, email, birthdate, expertise, years_experience) VALUES (?, ?, ?, ?, ?, ?)",
+                "INSERT INTO user (profilepicture, username, password, email, birthdate, expertise, years_experience) VALUES (?, ?, ?, ?, ?, ?, ?)",
                 profilepicture,
                 username,
                 password,
@@ -84,9 +81,9 @@ export class User {
         }
     }
 
-    public async updateUser(id: number, username: string, password: string, email: string): Promise<boolean> {
+    public async updateUser(user_id: number, username: string, password: string, email: string): Promise<boolean> {
         try {
-            const result: Array<unknown> = await api.queryDatabase("UPDATE user SET username = ?, password = ?, email = ? WHERE id = ?", id, username, password, email) as Array<unknown>;
+            const result: Array<unknown> = await api.queryDatabase("UPDATE user SET username = ?, password = ?, email = ? WHERE id = ?", user_id, username, password, email) as Array<unknown>;
             console.log(result);
             return true;
         }
@@ -112,7 +109,6 @@ export class User {
 
     public async loginUser(username: string, password: string): Promise<number | null> {
         try {
-            // Haal de gebruiker op uit de database op basis van de gebruikersnaam
             const login: Array<{ user_id: number; password: string }> = await api.queryDatabase(
                 "SELECT user_id, password FROM user WHERE username = ?",
                 username
@@ -125,7 +121,6 @@ export class User {
 
             console.log("Gevonden gebruiker:", login[0]);
 
-            // Vergelijk het ingevoerde wachtwoord met de platte tekst wachtwoord in de database
             if (password === login[0].password) {
                 console.log("Login succesvol:", login[0]);
                 return login[0].user_id;
@@ -150,10 +145,10 @@ export class User {
         return null;
     }
 
-    public async userdataforfieldsprofilepage(id: string): Promise<Array<{ id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>> {
+    public async userdataforfieldsprofilepage(user_id: string): Promise<Array<{ user_id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>> {
         try {
         // Haal de postdetails op met alleen het postId
-            const userdataforpage: Array<{ id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase("SELECT user_id, profilepicture, username, email, birthdate, expertise, years_experience FROM user WHERE user_id = ?", id) as Array<{ id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
+            const userdataforpage: Array<{ user_id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase("SELECT user_id, profilepicture, username, email, birthdate, expertise, years_experience FROM user WHERE user_id = ?", user_id) as Array<{ user_id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
             console.log("Dit is de gebruikersdata", userdataforpage);
             return userdataforpage;
         }
@@ -164,14 +159,14 @@ export class User {
         }
     }
 
-    public async updateProfile(profilepicture: string, username: string, email: string, birthdate: string, expertise: string, years_experience: string, id: number): Promise<Array<{ username: string; email: string; birthdate: string; expertise: string; years_experience: string; id: number }>> {
+    public async updateProfile(profilepicture: string, username: string, email: string, birthdate: string, expertise: string, years_experience: string, user_id: number): Promise<Array<{ username: string; email: string; birthdate: string; expertise: string; years_experience: string; user_id: number }>> {
         try {
-            console.log("Input values:", { id, username, email, birthdate, expertise, years_experience });
+            console.log("Input values:", { user_id, username, email, birthdate, expertise, years_experience });
 
-            const updatedprofileinfo: Array<{ profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string; id: number }> = await api.queryDatabase(
+            const updatedprofileinfo: Array<{ profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string; user_id: number }> = await api.queryDatabase(
                 "UPDATE user SET profilepicture = ?, username = ?, email = ?, birthdate = ?, expertise = ?, years_experience = ? WHERE user_id = ?",
-                profilepicture, username, email, birthdate, expertise, years_experience, id
-            ) as Array<{ profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string; id: number }>;
+                profilepicture, username, email, birthdate, expertise, years_experience, user_id
+            ) as Array<{ profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string; user_id: number }>;
 
             console.log(updatedprofileinfo);
             return updatedprofileinfo;
@@ -182,18 +177,18 @@ export class User {
         }
     }
 
-    public async getUserById(id: number): Promise<User | null> {
+    public async getUserById(user_id: number): Promise<User | null> {
         try {
-            const result: Array<{ id: number; profilepicture: string; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase(
+            const result: Array<{ user_id: number; profilepicture: string; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase(
                 "SELECT * FROM user WHERE user_id = ?",
-                id
-            ) as Array<{ id: number; profilepicture: string; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
+                user_id
+            ) as Array<{ user_id: number; profilepicture: string; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
 
             if (result.length === 0) {
-                return null; // Geen comment gevonden
+                return null;
             }
 
-            const userData: { id: number; profilepicture: string; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string } = result[0]; // We verwachten slechts 1 resultaat
+            const userData: { user_id: number; profilepicture: string; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string } = result[0]; // We verwachten slechts 1 resultaat
             return new User(
                 userData.profilepicture,
                 userData.username,
@@ -202,7 +197,7 @@ export class User {
                 userData.birthdate,
                 userData.expertise,
                 userData.years_experience,
-                userData.id
+                userData.user_id
             );
         }
 
@@ -214,7 +209,6 @@ export class User {
 
     public static async deleteUserById(userId: number): Promise<void> {
         try {
-            // Verwijder eerst gerelateerde gegevens van de gebruiker (bijvoorbeeld posts en reacties)
             await Post.deleteUserPosts(userId);
             await Comment.deleteUserComments(userId);
 
@@ -233,25 +227,25 @@ export class User {
         }
         catch (error) {
             console.error("Fout bij het verwijderen van de gebruiker:", error);
-            throw error; // Her-gooi de fout zodat hij kan worden afgehandeld in de controller
+            throw error;
         }
     }
 
-    public async getUserExpertise(expertise: string): Promise<Array<{ id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>> {
+    public async getUserExpertise(expertise: string): Promise<Array<{ user_id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }>> {
         try {
-            const result: Array<{ id: number; profilepicture: string; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase(
-                "SELECT * FROM user WHERE expertise = ?", expertise
-            ) as Array<{ id: number; profilepicture: string; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
+            const result: Array<{ user_id: number; profilepicture: string; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }> = await api.queryDatabase(
+                "SELECT * FROM user WHERE expertise LIKE ?", expertise + "%"
+            ) as Array<{ user_id: number; profilepicture: string; username: string; password: string; email: string; birthdate: string; expertise: string; years_experience: string }>;
 
             if (result.length === 0) {
-                return result; // No users found, return empty array
+                return result;
             }
-            return result; // Return the result array if users are found
+            return result;
         }
 
         catch (error) {
             console.error("Fout bij het ophalen van de user:", error);
-            return []; // Return an empty array in case of an error
+            return [];
         }
     }
 }

@@ -48,7 +48,6 @@ export class Post {
 
     public async createPost(username: string, user_id: number = 0, title: string, content: string, codesnippet: string, created_at: string, commentCount: number): Promise<boolean> {
         try {
-            // Maak een nieuwe post aan in de database
             const result: Array<unknown> = await api.queryDatabase("INSERT INTO post (username, user_id, title, content, codesnippet, created_at, commentCount) VALUES (?, ?, ?, ?, ?, ?, ?)", username, user_id, title, content, codesnippet, created_at, commentCount) as Array<unknown>;
             console.log(result);
             return true;
@@ -60,23 +59,8 @@ export class Post {
         }
     }
 
-    public async updatePost(post_id: number, username: string, user_id: number, title: string, content: string, codesnippet: string, commentCount: number): Promise<boolean> {
-        try {
-            await api.queryDatabase(
-                "UPDATE post SET username = ?, user_id = ?, title = ?, content = ?, codesnippet = ?, commentCount = ? WHERE post_id = ?",
-                username, user_id, title, content, codesnippet, commentCount, post_id
-            );
-            return true;
-        }
-        catch (error) {
-            console.error("Fout bij het bijwerken van de post:", error);
-            return false;
-        }
-    }
-
     public async detailpageplace(postId: number): Promise<Array<{ username: string; user_id: number; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>> {
         try {
-            // Haal de postdetails op met alleen het postId
             const result: Array<{ username: string; user_id: number; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }> = await api.queryDatabase("SELECT username, user_id, title, content, codesnippet, created_at, commentCount FROM post WHERE post_id = ?", postId) as Array<{ username: string; user_id: number; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>;
 
             if (typeof result === "string" || !Array.isArray(result)) {
@@ -96,23 +80,63 @@ export class Post {
         }
     }
 
-    public async placePost(username: string, user_id: number, title: string, created_at: string, commentCount: number): Promise<Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>> {
+    public async placePost(
+        username: string,
+        user_id: number,
+        title: string,
+        created_at: string,
+        commentCount: number
+    ): Promise<Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>> {
         try {
-            // Maak een nieuwe post aan in de database
-            const result: Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }> = await api.queryDatabase("SELECT post_id, username, user_id, title, created_at, commentCount FROM post ORDER BY created_at DESC", username, user_id, title, created_at, commentCount) as Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>;
+            const result: Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }> = await api.queryDatabase(
+                "SELECT post_id, username, user_id, title, created_at, commentCount FROM post ORDER BY created_at DESC",
+                username,
+                user_id,
+                title,
+                created_at,
+                commentCount
+            ) as Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>;
+
             if (result.length !== 0) {
                 return result;
             }
+
             console.log(result);
             return [];
         }
+
         catch (error) {
             console.error("Inloggen niet gelukt.", error);
             return [];
         }
     }
 
-    // Verwijder alle posts van een gebruiker
+    public async filterPost(
+        user_ids: number[]
+    ): Promise<Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>> {
+        try {
+            const placeholders: string = user_ids.map(() => "?").join(", ");
+            const query: string = `SELECT post_id, username, user_id, title, created_at, commentCount FROM post WHERE user_id IN (${placeholders}) ORDER BY created_at DESC`;
+
+            const result: {
+                post_id: number;
+                username: string;
+                user_id: number;
+                title: string;
+                created_at: string;
+                commentCount: number;
+            }[] = await api.queryDatabase(
+                query,
+                ...user_ids
+            ) as Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>;
+
+            return result.length !== 0 ? result : [];
+        } catch (error) {
+            console.error("Failed to retrieve posts.", error);
+            return [];
+        }
+    }
+
     public static async deleteUserPosts(userId: number): Promise<void> {
         try {
             const queryResult: { affectedRows: number } | string | Array<unknown> = await api.queryDatabase("DELETE FROM post WHERE user_id = ?", userId);
@@ -127,7 +151,7 @@ export class Post {
         }
         catch (error) {
             console.error("Fout bij het verwijderen van posts:", error);
-            throw error; // Her-gooi de fout zodat hij kan worden afgehandeld in de controller
+            throw error;
         }
     }
 }

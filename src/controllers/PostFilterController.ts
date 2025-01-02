@@ -20,24 +20,27 @@ export class PostfilterController {
     }
 
     public async FilterPosts(): Promise<void> {
-        // Verkrijg de ingevoerde waarde in de zoekbalk
         const expertisefilterinfo: { expertise: string } = this.GetInputdata();
 
-        // Controleer of er een zoekterm is ingevoerd
         if (expertisefilterinfo.expertise.trim() !== "") {
-            // Pas de zoekterm toe in de databasequery
-            const postDetails: { username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = await this.user.getUserExpertise(expertisefilterinfo.expertise);
+            const userDetails: { user_id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = await this.user.getUserExpertise(expertisefilterinfo.expertise);
 
-            // Doen iets met postDetails, zoals het weergeven van de gefilterde resultaten
-            console.log(postDetails);
+            if (userDetails.length > 0) {
+                const user_ids: number[] = userDetails.map(user => user.user_id);
+
+                const postDetails: { post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }[] = await this.post.filterPost(user_ids);
+                console.log(postDetails);
+            }
+
+            else {
+                console.log("Geen gebruikers gevonden voor de opgegeven expertise.");
+            }
         }
 
         else {
-            // Als er geen zoekterm is, haal dan alle gegevens op zonder filter
-            const postDetails: { username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = await this.user.getUserExpertise("");
+            const userDetails: { username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = await this.user.getUserExpertise("");
 
-            // Doen iets met postDetails, zoals het weergeven van alle resultaten
-            console.log(postDetails);
+            console.log(userDetails);
         }
     }
 }

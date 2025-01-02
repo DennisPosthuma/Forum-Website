@@ -64,7 +64,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     }).catch((error: unknown) => {
         if (error instanceof Error) {
             console.error("Er is een fout opgetreden bij het laden van het menu:", error.message);
-        } else {
+        }
+
+        else {
             console.error("Er is een onbekende fout opgetreden bij het laden van het menu.");
         }
     });

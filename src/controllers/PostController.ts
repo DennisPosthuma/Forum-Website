@@ -49,7 +49,7 @@ export class PostController {
 
     public async onClickPost(): Promise<void> {
         const username: string | null = sessionStorage.getItem("username");
-        const idgebruiker: string = sessionStorage.getItem("User_id") ?? "";
+        const idgebruiker: string = sessionStorage.getItem("user_id") ?? "";
         console.log("Dit is de id: ", idgebruiker);
 
         // Zet de waarde om naar een getal
