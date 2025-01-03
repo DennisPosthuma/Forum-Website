@@ -73,7 +73,7 @@ export class RegisterController {
                     return;
                 }
 
-                const emailExists: boolean = await this.user.doesUserExistByEmail(email);
+                const emailExists: boolean = await User.doesUserExistByEmail(email);
                 if (emailExists) {
                     this.showModal("Dit e-mailadres is al geregistreerd. Gebruik een ander e-mailadres.", () => {});
                     return;

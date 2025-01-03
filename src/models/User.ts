@@ -49,7 +49,7 @@ export class User {
     public get years_experience(): string { return this._years_experience; }
     public set years_experience(years_experience: string) { this._years_experience = years_experience; }
 
-    public async doesUserExistByEmail(email: string): Promise<boolean> {
+    public static async doesUserExistByEmail(email: string): Promise<boolean> {
         try {
             const result: NonQueryResult = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email);
             if (!Array.isArray(result)) {
