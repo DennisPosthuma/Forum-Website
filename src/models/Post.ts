@@ -131,7 +131,9 @@ export class Post {
             ) as Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>;
 
             return result.length !== 0 ? result : [];
-        } catch (error) {
+        }
+
+        catch (error) {
             console.error("Failed to retrieve posts.", error);
             return [];
         }
