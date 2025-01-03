@@ -20,7 +20,15 @@ export class ProfiledataController {
             }
 
             // Haal de postdetails op met postId
-            const userDetails: { id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = await this.user.userdataforfieldsprofilepage(String(id));
+            const userDetails: { id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = (await this.user.userdataforfieldsprofilepage(String(id))).map(user => ({
+                id: user.user_id,
+                profilepicture: user.profilepicture,
+                username: user.username,
+                email: user.email,
+                birthdate: user.birthdate,
+                expertise: user.expertise,
+                years_experience: user.years_experience,
+            }));
             console.log("dit zijn de gebruikersdetails ", userDetails);
 
             // Controleer of postDetails niet leeg is en pak het eerste object

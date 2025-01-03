@@ -20,7 +20,14 @@ export class ProfilepagechangingloaderController {
             }
 
             // Haal de postdetails op met postId
-            const postDetails: { id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = await this.user.userdataforfieldsprofilepage(String(id));
+            const postDetails: { id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = (await this.user.userdataforfieldsprofilepage(String(id))).map(user => ({
+                id: user.user_id,
+                username: user.username,
+                email: user.email,
+                birthdate: user.birthdate,
+                expertise: user.expertise,
+                years_experience: user.years_experience,
+            }));
             console.log("dit zijn de gebruikersdetails ", postDetails);
 
             // Controleer of postDetails niet leeg is en pak het eerste object

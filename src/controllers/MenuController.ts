@@ -92,8 +92,15 @@ export class MenuController {
                 return "";
             }
 
-            const userDetails: { id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] =
-                await this.user.userdataforfieldsprofilepage(id);
+            const userDetails: { id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = (await this.user.userdataforfieldsprofilepage(id)).map((user: { user_id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }) => ({
+                id: user.user_id,
+                profilepicture: user.profilepicture,
+                username: user.username,
+                email: user.email,
+                birthdate: user.birthdate,
+                expertise: user.expertise,
+                years_experience: user.years_experience,
+            }));
 
             if (userDetails.length > 0) {
                 const user: { id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string } = userDetails[0];

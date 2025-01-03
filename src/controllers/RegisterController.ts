@@ -73,7 +73,7 @@ export class RegisterController {
                     return;
                 }
 
-                const emailExists: boolean = await this.user.doesUserExistByEmail(email);
+                const emailExists: boolean = await User.doesUserExistByEmail(email);
                 if (emailExists) {
                     this.showModal("Dit e-mailadres is al geregistreerd. Gebruik een ander e-mailadres.", () => {});
                     return;
@@ -85,7 +85,7 @@ export class RegisterController {
                 }
 
                 const newUser: User = new User(profilepicture, username, password, email, birthdate, expertise, years_experience);
-                const success: boolean = await this.user.createUser(
+                const result: number | null = await this.user.createUser(
                     newUser.profilepicture,
                     newUser.username,
                     newUser.password,
@@ -95,7 +95,7 @@ export class RegisterController {
                     newUser.years_experience
                 );
 
-                if (success) {
+                if (result !== null && result > 0) {
                     this.showModal("Je bent succesvol geregistreerd!", () => {
                         window.location.href = "inloggen.html";
                     });
