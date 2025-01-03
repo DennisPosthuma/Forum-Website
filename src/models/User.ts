@@ -1,6 +1,7 @@
 import { api } from "@hboictcloud/api";
 import { Post } from "./Post";
 import { Comment } from "./Comment";
+import { NonQueryResult } from "@hboictcloud/api";
 
 export class User {
     private _user_id: number;
@@ -50,7 +51,10 @@ export class User {
 
     public async doesUserExistByEmail(email: string): Promise<boolean> {
         try {
-            const result: Array<unknown> = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email) as Array<unknown>;
+            const result: NonQueryResult = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email);
+            if (!Array.isArray(result)) {
+                throw new Error("Unexpected result type");
+            }
             return result.length > 0;
         }
         catch (error) {
@@ -59,9 +63,17 @@ export class User {
         }
     }
 
-    public async createUser(profilepicture: string, username: string, password: string, email: string, birthdate: string, expertise: string, years_experience: string): Promise<boolean> {
+    public async createUser(
+        profilepicture: string,
+        username: string,
+        password: string,
+        email: string,
+        birthdate: string,
+        expertise: string,
+        years_experience: string
+    ): Promise<number | null> {
         try {
-            const result: Array<unknown> = await api.queryDatabase(
+            const result: NonQueryResult = await api.queryDatabase(
                 "INSERT INTO user (profilepicture, username, password, email, birthdate, expertise, years_experience) VALUES (?, ?, ?, ?, ?, ?, ?)",
                 profilepicture,
                 username,
@@ -70,32 +82,50 @@ export class User {
                 birthdate,
                 expertise,
                 years_experience
-            ) as Array<unknown>;
+            );
 
-            console.log("Gebruiker aangemaakt:", result);
-            return true;
+            if (result && typeof result === "object" && "affectedRows" in result && "insertId" in result) {
+                console.log("Resultaat van de query:", result);
+
+                if ((result as { affectedRows: number }).affectedRows > 0) {
+                    console.log(`Gebruiker succesvol aangemaakt met ID: ${(result as { insertId: number }).insertId}`);
+                    return (result as { insertId: number }).insertId || null;
+                }
+            }
         }
         catch (error) {
             console.error("Fout bij het maken van gebruiker:", error);
-            return false;
+            return null;
         }
+        return null;
     }
 
     public async updateUser(user_id: number, username: string, password: string, email: string): Promise<boolean> {
         try {
-            const result: Array<unknown> = await api.queryDatabase("UPDATE user SET username = ?, password = ?, email = ? WHERE id = ?", user_id, username, password, email) as Array<unknown>;
-            console.log(result);
-            return true;
+            const result: NonQueryResult = await api.queryDatabase(
+                "UPDATE user SET username = ?, password = ?, email = ? WHERE id = ?",
+                username,
+                password,
+                email,
+                user_id
+            );
+            if (result && typeof result === "object" && "changedRows" in result) {
+                console.log(result);
+                return (result as { changedRows: number }).changedRows > 0;
+            }
+            else {
+                throw new Error("Query gaf een onverwacht resultaat terug.");
+            }
         }
         catch (error) {
-            console.error("Fout bij het bijwerken van gebruiker:", error);
+            console.error("Error updating user:", error);
             return false;
         }
     }
 
-    public static async deleteUser(userID: number, username: string): Promise <boolean> {
+    public async deleteUser(userID: number, username: string): Promise <boolean> {
         try {
-            const result: unknown = await api.queryDatabase(
+            const result: NonQueryResult = await api.queryDatabase(
                 "DELETE FROM user WHERE id = ? AND username = ?"
                 , userID, username
             );
