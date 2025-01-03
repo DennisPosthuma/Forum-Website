@@ -132,10 +132,6 @@ export class Post {
 
             return result.length !== 0 ? result : [];
         }
-<<<<<<< HEAD
-
-=======
->>>>>>> d0d6bb824e86630340b1832ae155820ab0ccd6a7
         catch (error) {
             console.error("Failed to retrieve posts.", error);
             return [];

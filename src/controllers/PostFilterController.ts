@@ -1,16 +1,19 @@
 import "../hicConfig";
 import { Post } from "../models/Post";
 import { User } from "../models/User";
+import { PostplaceController } from "./PostplaceController"; // Importeer de PostplaceController
 
 export class PostfilterController {
     public view: HTMLElement;
     public post: Post;
     public user: User;
+    private postplaceController: PostplaceController; // Voeg een instantie van PostplaceController toe
 
     public constructor(view: HTMLElement) {
         this.view = view;
         this.post = new Post("", 0, "", "", "", "", 0);
         this.user = new User("", "", "", "", "", "", "");
+        this.postplaceController = new PostplaceController(view); // Initialiseer de PostplaceController
     }
 
     public GetInputdata(): { expertise: string } {
@@ -22,8 +25,12 @@ export class PostfilterController {
     public async FilterPosts(): Promise<void> {
         const expertisefilterinfo: { expertise: string } = this.GetInputdata();
 
+        // Controleer of de zoekbalk leeg is
         if (expertisefilterinfo.expertise.trim() === "") {
             console.log("De zoekbalk is leeg.");
+
+            // Herlaad de originele posts via de PostplaceController
+            await this.LoadOriginalPosts();
             return;
         }
 
@@ -50,11 +57,22 @@ export class PostfilterController {
 
             await this.DisplayFilteredPosts(postDetails);
         }
-
         else {
             console.log("Geen gebruikers gevonden voor de opgegeven expertise.");
-            this.view.innerHTML = "<p>Geen resultaten gevonden.</p>"; // Optioneel: Geef een leegmeldingsbericht weer
         }
+    }
+
+    // Laad de originele posts via de PostplaceController
+    // Laad de originele posts via de PostplaceController
+    private async LoadOriginalPosts(): Promise<void> {
+        // Maak de container leeg om oude posts te verwijderen
+        const postContainer: HTMLElement | null = document.querySelector("#postplace");
+        if (postContainer) {
+            postContainer.innerHTML = "";
+        }
+
+        // Vraag de PostplaceController om de originele posts op te halen en weer te geven
+        await this.postplaceController.postplacer("", 0, "", "", 0); // Roep postplacer aan zonder specifieke filters
     }
 
     public DisplayFilteredPosts(posts: Array<{ post_id: number; username: string; title: string; created_at: string; commentCount: number }>): Promise<void> {
