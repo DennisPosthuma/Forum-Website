@@ -9,11 +9,11 @@ export class PostfilterController {
     public user: User;
     private postplaceController: PostplaceController; // Voeg een instantie van PostplaceController toe
 
-    public constructor(view: HTMLElement) {
+    public constructor(view: HTMLElement, postView: HTMLElement) {
         this.view = view;
         this.post = new Post("", 0, "", "", "", "", 0);
         this.user = new User("", "", "", "", "", "", "");
-        this.postplaceController = new PostplaceController(view); // Initialiseer de PostplaceController
+        this.postplaceController = new PostplaceController(postView); // Initialiseer de PostplaceController
     }
 
     public GetInputdata(): { expertise: string } {

@@ -20,7 +20,7 @@ export class PostplaceController {
             console.log(success);
 
             if (Array.isArray(success)) { // Controleer of 'success' een array is
-                success.forEach(post => {
+                success.forEach(async post => {
                     const Post: { post_id: number; username: string; title: string; created_at: string; commentCount: number } = post as { post_id: number; username: string; title: string; created_at: string; commentCount: number };
 
                     // Maak een nieuwe div aan voor elke post
@@ -41,6 +41,14 @@ export class PostplaceController {
                     // Voeg de postDiv toe aan de view
                     this.view.appendChild(postDiv);
 
+                    const totalComments: number = await this.comment.getTotalComments(Post.post_id);
+
+                    // Zoek het element voor het aantal comments en werk het bij
+                    const commentTellerElement: HTMLElement | null = postDiv.querySelector("#commentteller");
+                    if (commentTellerElement) {
+                        commentTellerElement.textContent = `Aantal comments: ${totalComments}`;
+                    }
+
                     // Voeg de event listener toe voor klik
                     postDiv.addEventListener("click", () => {
                         const postId: string | null = postDiv.getAttribute("data-post-id");
@@ -51,6 +59,7 @@ export class PostplaceController {
                     });
                 });
             }
+
             else {
                 console.error("De returned data is geen array:", success);
             }
