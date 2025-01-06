@@ -44,19 +44,19 @@ export class ProfiledataController {
                 }
 
                 const naamvangebruikertje: HTMLElement | null = document.getElementById("gebruiker");
-                if (naamvangebruikertje) naamvangebruikertje.innerText = "Gebruikersnaam: " + user.username;
+                if (naamvangebruikertje) naamvangebruikertje.innerText = user.username;
 
                 const contentplaatsen: HTMLElement | null = document.getElementById("mail");
-                if (contentplaatsen) contentplaatsen.innerText = "Email: " + user.email;
+                if (contentplaatsen) contentplaatsen.innerText = user.email;
 
                 const geboortedatumplaatsen: HTMLElement | null = document.getElementById("geboortedatum");
-                if (geboortedatumplaatsen) geboortedatumplaatsen.innerText = "Geboortedatum: " + user.birthdate;
+                if (geboortedatumplaatsen) geboortedatumplaatsen.innerText = user.birthdate;
 
                 const expertiseplaatsen: HTMLElement | null = document.getElementById("expertisetje");
-                if (expertiseplaatsen) expertiseplaatsen.innerText = "Expertise: " + user.expertise;
+                if (expertiseplaatsen) expertiseplaatsen.innerText = user.expertise;
 
                 const years_experienceplaatsen: HTMLElement | null = document.getElementById("jaren-ervaring");
-                if (years_experienceplaatsen) years_experienceplaatsen.innerText = "Aantal jaren ervaring: " + user.years_experience;
+                if (years_experienceplaatsen) years_experienceplaatsen.innerText = user.years_experience;
             }
         }
 
