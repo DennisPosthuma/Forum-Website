@@ -41,7 +41,7 @@ export class PostplaceController {
                     // Voeg de postDiv toe aan de view
                     this.view.appendChild(postDiv);
 
-                    const totalComments: number = await this.comment.getTotalComments(Post.post_id);
+                    const totalComments: number = await Comment.getTotalComments(Post.post_id);
 
                     // Zoek het element voor het aantal comments en werk het bij
                     const commentTellerElement: HTMLElement | null = postDiv.querySelector("#commentteller");

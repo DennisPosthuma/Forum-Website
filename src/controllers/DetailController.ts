@@ -27,7 +27,6 @@ export class DetailController {
                 content: string;
                 codesnippet: string;
                 created_at: string;
-                commentCount: number;
             }[] = await this.post.detailpageplace(Number(postId));
 
             // Controleer of postDetails niet leeg is en pak het eerste object
@@ -39,7 +38,6 @@ export class DetailController {
                     content: string;
                     codesnippet: string;
                     created_at: string;
-                    commentCount: number;
                 } = postDetails[0]; // Extract the first post detail
                 console.log("Postdetails:", post);
 
@@ -61,12 +59,6 @@ export class DetailController {
 
                 const codetextje: HTMLElement | null = document.getElementById("code-snippet");
                 if (codetextje) codetextje.innerText = post.codesnippet;
-
-                const commentcounter: HTMLElement | null = document.getElementById("commentaantalgetal");
-                if (commentcounter) {
-                    console.log("Setting comment count to: ", post.commentCount);
-                    commentcounter.textContent = post.commentCount.toString();
-                }
             }
         }
 

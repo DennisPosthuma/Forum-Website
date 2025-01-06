@@ -115,7 +115,6 @@ export class MenuController {
                 }
 
                 else {
-                    console.error("Element met ID 'profielfotoveld' niet gevonden.");
                     return "";
                 }
             }

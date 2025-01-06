@@ -18,6 +18,7 @@ export class Post {
     private _codesnippet: string;
     private _created_at: string;
     private _commentCount: number;
+    public static post_id: number;
 
     public constructor(username: string, user_id: number = 0, title: string, content: string, codesnippet: string, created_at: string, commentCount: number = 0, post_id: number = 0) {
         this._post_id = post_id;

@@ -58,29 +58,21 @@ export class Comment {
         }
     }
 
-    public async getTotalComments(post_id: number): Promise<number> {
+    public static async getTotalComments(post_id: number): Promise<number> {
         try {
             const result: Array<{ comment_count: number }> = await api.queryDatabase(
                 "SELECT COUNT(comment_id) AS comment_count FROM comment WHERE post_id = ?",
                 [post_id]
-            );
+            ) as Array<{ comment_count: number }>;
             const totalComments: number = result.length > 0 ? result[0].comment_count : 0;
 
             console.log("Aantal reacties opgehaald:", totalComments);
-
-            if (totalComments >= 0) {
-                console.log(`UPDATE post SET commentCount = ${totalComments} WHERE post_id = ${post_id}`);
-                console.log("Type of totalComments:", typeof totalComments, "Value:", totalComments);
-                console.log("Type of post_id:", typeof post_id, "Value:", post_id);
-
-                const query: string = `UPDATE post SET commentCount = ${totalComments} WHERE post_id = ${post_id}`;
-                const seven = await api.queryDatabase(query);
-                console.log(seven);
-            }
+            return totalComments;
         }
 
         catch (error) {
             console.error("Fout bij het uitvoeren van de query:", error);
+            return 0;
         }
     }
 

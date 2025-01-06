@@ -6,7 +6,8 @@ export class MenuView {
     private hamburgerButton: HTMLElement | null;
 
     public constructor() {
-        this.menuController = new MenuController();
+        const menuViewElement: HTMLElement = document.querySelector("#menuView") as HTMLElement;
+        this.menuController = new MenuController(menuViewElement);
         this.sidebarMenu = document.getElementById("sidebarMenu");
         this.hamburgerButton = document.getElementById("hamburgerButton");
     }
