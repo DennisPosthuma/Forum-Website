@@ -83,7 +83,7 @@ export class PostController {
         const newPost: Post = new Post(username, user_id, title, content, codesnippet, created_at, 0);
 
         // Geeft een succesbericht of een redirect met een alert om het opnieuw te maken
-        const success: boolean = await this.post.createPost(newPost.username, newPost.user_id, newPost.title, newPost.content, newPost.codesnippet, newPost.created_at, newPost.commentCount);
+        const success: number | boolean = await this.post.createPost(newPost.username, newPost.user_id, newPost.title, newPost.content, newPost.codesnippet, newPost.created_at, newPost.commentCount);
         if (success) {
             console.log("Post maken succesvol.");
             this.showModal("De post is gemaakt");

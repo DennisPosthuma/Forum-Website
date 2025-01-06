@@ -1,5 +1,14 @@
 import { api } from "@hboictcloud/api";
 
+interface NonQueryResult {
+    /** Number of rows affected by an INSERT-, UPDATE-, or DELETE-query. */
+    affectedRows: number;
+    /** Number of rows actually changed by an UPDATE-query */
+    changedRows: number;
+    /** Id of the last inserted row by an INSERT-query */
+    insertId: number;
+}
+
 export class Post {
     private _post_id: number;
     private _username: string;
@@ -46,11 +55,16 @@ export class Post {
     public get commentCount(): number { return this._commentCount; }
     public set commentCount(commentCount: number) { this._commentCount = commentCount; }
 
-    public async createPost(username: string, user_id: number = 0, title: string, content: string, codesnippet: string, created_at: string, commentCount: number): Promise<boolean> {
+    public async createPost(username: string, user_id: number = 0, title: string, content: string, codesnippet: string, created_at: string, commentCount: number): Promise<number | boolean> {
         try {
-            const result: Array<unknown> = await api.queryDatabase("INSERT INTO post (username, user_id, title, content, codesnippet, created_at, commentCount) VALUES (?, ?, ?, ?, ?, ?, ?)", username, user_id, title, content, codesnippet, created_at, commentCount) as Array<unknown>;
-            console.log(result);
-            return true;
+            const result: NonQueryResult = await api.queryDatabase("INSERT INTO post (username, user_id, title, content, codesnippet, created_at, commentCount) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                username,
+                user_id, title,
+                content,
+                codesnippet,
+                created_at,
+                commentCount) as NonQueryResult;
+            return result.insertId && result.affectedRows > 0;
         }
 
         catch (error) {
@@ -86,28 +100,22 @@ export class Post {
         title: string,
         created_at: string,
         commentCount: number
-    ): Promise<Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>> {
+    ): Promise<boolean | number> {
         try {
-            const result: Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }> = await api.queryDatabase(
+            const result: NonQueryResult = await api.queryDatabase(
                 "SELECT post_id, username, user_id, title, created_at, commentCount FROM post ORDER BY created_at DESC",
                 username,
                 user_id,
                 title,
                 created_at,
                 commentCount
-            ) as Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>;
-
-            if (result.length !== 0) {
-                return result;
-            }
-
-            console.log(result);
-            return [];
+            ) as NonQueryResult;
+            return result.insertId && result.affectedRows > 0;
         }
 
         catch (error) {
             console.error("Inloggen niet gelukt.", error);
-            return [];
+            return false;
         }
     }
 

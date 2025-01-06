@@ -1,7 +1,15 @@
 import { api } from "@hboictcloud/api";
 import { Post } from "./Post";
 import { Comment } from "./Comment";
-import { NonQueryResult } from "@hboictcloud/api";
+
+interface NonQueryResult {
+    /** Number of rows affected by an INSERT-, UPDATE-, or DELETE-query. */
+    affectedRows: number;
+    /** Number of rows actually changed by an UPDATE-query */
+    changedRows: number;
+    /** Id of the last inserted row by an INSERT-query */
+    insertId: number;
+}
 
 export class User {
     private _user_id: number;
@@ -51,7 +59,7 @@ export class User {
 
     public static async doesUserExistByEmail(email: string): Promise<boolean> {
         try {
-            const result: NonQueryResult = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email);
+            const result: unknown = await api.queryDatabase("SELECT * FROM user WHERE email = ?", email);
             if (!Array.isArray(result)) {
                 throw new Error("Unexpected result type");
             }
@@ -71,9 +79,9 @@ export class User {
         birthdate: string,
         expertise: string,
         years_experience: string
-    ): Promise<number | null> {
+    ): Promise<boolean | number | null> {
         try {
-            const result: NonQueryResult = await api.queryDatabase(
+            const result: string | unknown[] | NonQueryResult = await api.queryDatabase(
                 "INSERT INTO user (profilepicture, username, password, email, birthdate, expertise, years_experience) VALUES (?, ?, ?, ?, ?, ?, ?)",
                 profilepicture,
                 username,
@@ -84,18 +92,14 @@ export class User {
                 years_experience
             );
 
-            if (result && typeof result === "object" && "affectedRows" in result && "insertId" in result) {
-                console.log("Resultaat van de query:", result);
-
-                if ((result as { affectedRows: number }).affectedRows > 0) {
-                    console.log(`Gebruiker succesvol aangemaakt met ID: ${(result as { insertId: number }).insertId}`);
-                    return (result as { insertId: number }).insertId || null;
-                }
+            if (typeof result === "object" && "affectedRows" in result) {
+                console.log("InsertID", result.insertId);
+                return result.insertId > 0 && result.affectedRows > 0;
             }
         }
         catch (error) {
-            console.error("Fout bij het maken van gebruiker:", error);
-            return null;
+            console.error("Er is een fout opgetreden bij het maken van een gebruiker.");
+            console.debug("Foutdetails:", error);
         }
         return null;
     }
@@ -108,14 +112,8 @@ export class User {
                 password,
                 email,
                 user_id
-            );
-            if (result && typeof result === "object" && "changedRows" in result) {
-                console.log(result);
-                return (result as { changedRows: number }).changedRows > 0;
-            }
-            else {
-                throw new Error("Query gaf een onverwacht resultaat terug.");
-            }
+            ) as NonQueryResult;
+            return result.affectedRows > 0;
         }
         catch (error) {
             console.error("Error updating user:", error);
@@ -128,8 +126,8 @@ export class User {
             const result: NonQueryResult = await api.queryDatabase(
                 "DELETE FROM user WHERE id = ? AND username = ?"
                 , userID, username
-            );
-            return result !== null;
+            ) as NonQueryResult;
+            return result.affectedRows > 0;
         }
         catch (error) {
             console.log("Er is iets fout gegaan", error);
