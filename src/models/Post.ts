@@ -100,22 +100,28 @@ export class Post {
         title: string,
         created_at: string,
         commentCount: number
-    ): Promise<boolean | number> {
+    ): Promise<Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>> {
         try {
-            const result: NonQueryResult = await api.queryDatabase(
+            const result: Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }> = await api.queryDatabase(
                 "SELECT post_id, username, user_id, title, created_at, commentCount FROM post ORDER BY created_at DESC",
                 username,
                 user_id,
                 title,
                 created_at,
                 commentCount
-            ) as NonQueryResult;
-            return result.insertId && result.affectedRows > 0;
+            ) as Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>;
+
+            if (result.length !== 0) {
+                return result;
+            }
+
+            console.log(result);
+            return [];
         }
 
         catch (error) {
             console.error("Inloggen niet gelukt.", error);
-            return false;
+            return [];
         }
     }
 
