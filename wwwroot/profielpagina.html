@@ -16,19 +16,34 @@
         <button id="hamburgerButton" class="hamburger" aria-label="Menu openen">&#9776;</button>
         <div id="sidebarMenu"></div>
     </nav>
-
-    <main id="postplace"></main>
-    
     <main class="profiledata">
         <img id="profielfotootje"></img>
-        <p id="gebruiker"></p>
-        <p id="mail"></p>
-        <p id="geboortedatum"></p>
-        <p id="expertisetje"></p>
-        <p id="jaren-ervaring"></p>
-        <p>Gegevens aanpassen klik <a href="profielaanpassen.html">hier</a>!</p>
+        <div class="profiledata-box">
+            <strong>Gebruiker:</strong>
+            <p id="gebruiker"></p>
+        </div>
+        <div class="profiledata-box">
+            <strong>E-mail:</strong>
+            <p id="mail"></p>
+        </div>
+        <div class="profiledata-box">
+            <strong>Geboortedatum:</strong>
+            <p id="geboortedatum"></p>
+        </div>
+        <div class="profiledata-box">
+            <strong>Expertise:</strong>
+            <p id="expertisetje"></p>
+        </div>
+        <div class="profiledata-box">
+            <strong>Jaren Ervaring:</strong>
+            <p id="jaren-ervaring"></p>
+        </div>
+        <p>Gegevens aanpassen? Klik <a href="profielaanpassen.html">hier!</a></p>
         <button id="delete-account-button">Verwijder Account</button>
     </main>
+
+    
+    <main id="postplace"></main>
 
     <script src="/src/views/index.ts" type="module"></script>
     <script src="/src/views/nav.ts" type="module"></script>

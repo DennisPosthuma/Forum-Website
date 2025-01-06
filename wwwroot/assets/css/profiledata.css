@@ -10,101 +10,159 @@
 @import url("./hva-style/sidebar.css");
 @import url("./hva-style/table.css");
 
+*/* Algemene Stijl */
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    font-size: 1.2em;
-    color: var(--black);
-}
-
-.maincontent {
-    display: flex;
-    justify-content: center;
-}
-
-.Code-Exchange {
-    text-align: center;
-}
-
-.topnav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-#profielfotootje {
-    width: 100px; /* Maak de afbeelding kleiner in breedte */
-    height: 100px; /* Zorg ervoor dat de hoogte gelijk is voor een vierkant */
-    border-radius: 50%; /* Maakt de afbeelding rond */
-    object-fit: cover; /* Zorgt ervoor dat de afbeelding netjes past */
-    display: block; /* Optioneel, zorgt ervoor dat het inline-gedrag van <img> wordt verwijderd */
-    margin: 0 auto; /* Centreert de afbeelding horizontaal */
-}
-
-.post {
-    margin-top: 1vh;
-    margin-left: 350px;
-    margin-right: auto;          /* Center the .post div */
-    background-color: var(--accent-color);
-    width: 50%;                  /* Set the width of .post */
-    padding: 0.75rem;
-    border: none;
-    cursor: pointer;
+    font-family: Arial, sans-serif;
     font-size: 1rem;
-    text-align: center;
-    border-radius: 4px;
-    display: flex;               /* Use flexbox for the layout */
-    flex-direction: column;      /* Stack children vertically */
-    justify-content: flex-start; 
+    color: #333;
+    background-color: #f9f9f9;
+    line-height: 1.6;
+    background-color: var(--background-color);
 }
 
-.top-row {
-    display: flex;               /* Use flexbox for the top row */
-    justify-content: space-between; /* Push items to opposite sides */
-    width: 100%;                 /* Ensure the row takes full width */
+h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 1rem;
+    color: #222;
+}
+
+/* Navigatie */
+.navbar {
+    display: flex;
     align-items: center;
-    color: white;       /* Align items vertically */
-}
-
-#titel {
-    margin-top: 10px;
-    text-align: center;
-    font-size: 1.5rem;
-    font-weight: bold; /* Maak de titel opvallender */
+    justify-content: space-between;
+    background-color: var(--primary-color);
     color: white;
-    line-height: 1.4; /* Zorg voor betere leesbaarheid */
+    padding: 15px 20px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
 }
 
-.profiledata p {
-    color: black;
-    font-size: 25px;
-    text-align: left;
-    margin: 20px 0; /* Vergroot de ruimte tussen de paragrafen */
-    visibility: visible;
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Profielfoto en Data */
+#profielfotootje {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 20px auto;
+    display: block;
+    border: 3px solid var(--accent-color);
 }
 
 .profiledata {
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin: 70px auto;
+    border-radius: 8px;
+    max-width: 700px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start; /* Zorg ervoor dat de items naar links uitgelijnd zijn */
-    justify-content: flex-start; /* Zorg ervoor dat de inhoud naar de bovenkant wordt uitgelijnd */
-    width: 500px; /* Maak de container een strook */
-    height: 100vh; /* Maak de container de volledige hoogte van het scherm */
-    background-color: white;
-    padding: 10px;
-    box-sizing: border-box;
-    position: fixed;
-    right: 0;
-    top: 0;
-    margin-top: 70px; /* Voeg ruimte toe aan de bovenkant van de container */
+    gap: 20px;
 }
 
-#commentteller {
-    font-size: 0.9rem;
-    color: white;
+/* Boxen voor individuele data */
+.profiledata-box {
+    background-color: #f9f9f9;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-size: 1.1rem;
+    color: #555;
     display: flex;
-    margin-right: 80%;
-  }
+    flex-direction: column;
+    gap: 5px;
+}
 
+.profiledata-box strong {
+    font-weight: bold;
+    color: #222;
+}
+
+.profiledata a {
+    color: var(--accent-color);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.profiledata a:hover {
+    text-decoration: underline;
+}
+
+#delete-account-button {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#delete-account-button:hover {
+    background-color: #cc0000;
+}
+
+
+/* Content */
+main#postplace {
+    margin: 80px auto;
+    padding: 20px;
+    max-width: 800px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.post {
+    background-color: var(--accent-color);
+    color: white;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.post .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.post #titel {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+/* Media Queries voor Responsiviteit */
+@media (max-width: 768px) {
+    .profiledata {
+        width: 90%;
+        margin: 70px auto;
+    }
+
+    .post {
+        width: 100%;
+    }
+}

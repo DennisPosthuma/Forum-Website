@@ -1,5 +1,14 @@
 import { api } from "@hboictcloud/api";
 
+interface NonQueryResult {
+    /** Number of rows affected by an INSERT-, UPDATE-, or DELETE-query. */
+    affectedRows: number;
+    /** Number of rows actually changed by an UPDATE-query */
+    changedRows: number;
+    /** Id of the last inserted row by an INSERT-query */
+    insertId: number;
+}
+
 export class Post {
     private _post_id: number;
     private _username: string;
@@ -46,11 +55,16 @@ export class Post {
     public get commentCount(): number { return this._commentCount; }
     public set commentCount(commentCount: number) { this._commentCount = commentCount; }
 
-    public async createPost(username: string, user_id: number = 0, title: string, content: string, codesnippet: string, created_at: string, commentCount: number): Promise<boolean> {
+    public async createPost(username: string, user_id: number = 0, title: string, content: string, codesnippet: string, created_at: string, commentCount: number): Promise<number | boolean> {
         try {
-            const result: Array<unknown> = await api.queryDatabase("INSERT INTO post (username, user_id, title, content, codesnippet, created_at, commentCount) VALUES (?, ?, ?, ?, ?, ?, ?)", username, user_id, title, content, codesnippet, created_at, commentCount) as Array<unknown>;
-            console.log(result);
-            return true;
+            const result: NonQueryResult = await api.queryDatabase("INSERT INTO post (username, user_id, title, content, codesnippet, created_at, commentCount) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                username,
+                user_id, title,
+                content,
+                codesnippet,
+                created_at,
+                commentCount) as NonQueryResult;
+            return result.insertId && result.affectedRows > 0;
         }
 
         catch (error) {
