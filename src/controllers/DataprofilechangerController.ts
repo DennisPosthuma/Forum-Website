@@ -77,6 +77,9 @@ export class DataprofilechangerController {
             console.log("Profiel bijwerken succesvol.");
             alert("Je profiel is succesvol bijgewerkt.");
             sessionStorage.setItem("username", username);
+
+            // Navigeer naar de profielpagina
+            window.location.href = "profielpagina.html";
         }
 
         catch (error) {

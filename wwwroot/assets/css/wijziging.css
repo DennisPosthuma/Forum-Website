@@ -1,17 +1,137 @@
-#wijzigingsknopje {
-    margin-top: 1vh;
-    background-color: var(--accent-color);
-    display: block;
-    width: 100%;
-    padding: 0.75rem;
-    border: none;
-    cursor: pointer;
-    font-size: 1rem;
-    text-align: center;
-    border-radius: 4px;
+/* Imports for the HvA Style */
+@import url("./hva-style/base.css");
+@import url("./hva-style/card.css");
+@import url("./hva-style/form.css");
+@import url("./hva-style/modal.css");
+@import url("./hva-style/nav.css");
+@import url("./hva-style/pagination.css");
+@import url("./hva-style/profile.css");
+@import url("./hva-style/question.css");
+@import url("./hva-style/sidebar.css");
+@import url("./hva-style/table.css");
+
+
+/* Algemene Stijl */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color, );
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
 }
 
-.profielfotoveld {
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--primary-color,);
+}
+
+/* Navigatiebalk */
+.navbar {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--primary-color,);
+    color: white;
+    padding: 15px 20px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar .hamburger {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Hoofdinhoud */
+.maincontent {
+    margin-top: 90px;
+    text-align: center;
+}
+
+/* Formuliercontainer */
+#wijzingvangegevens {
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 600px;
+    margin: 60px auto;
+}
+
+#wijzingvangegevens label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+#wijzingvangegevens input[type="text"],
+#wijzingvangegevens input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+#wijzingvangegevens input[type="text"]:focus,
+#wijzingvangegevens input[type="file"]:focus {
+    border-color: var(--primary-color, );
+    outline: none;
+}
+
+/* Formuliersecties */
+form {
+    margin-bottom: 20px;
+}
+
+.knopvoorwijziginggegevens {
+    text-align: center;
+}
+
+.knop {
+    background-color: var(--accent-color, );
+    text-decoration: none;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.knop:hover {
+    background-color: var(--primary-color, );
+}
+
+/* Profielfoto uploaden */
+.profielfotoveld {
+    margin-bottom: 20px;
+}
+
+.profielfotoveld label {
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* Responsiviteit */
+@media (max-width: 768px) {
+    #wijzingvangegevens {
+        padding: 15px;
+        max-width: 90%;
+    }
 }
