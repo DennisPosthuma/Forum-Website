@@ -8,7 +8,7 @@ export class CommentController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.comment = new Comment("", 0, "", "", "", 0, 0, "");
+        this.comment = new Comment("", 0, "", "", "", 0, 0, "", "");
         this.user = new User("", "", "", "", "", "", "");
     }
 
@@ -69,8 +69,8 @@ export class CommentController {
         const user_id: number = Number(idgebruiker);
         console.log(user_id);
 
-        const commentsData: { comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null; expertise: string; user_id: number }[] = await this.comment.getAllComments(post_id);
-        const comments: Comment[] = commentsData.map(data => new Comment(data.username, data.user_id, data.expertise, data.content, data.created_at, post_id, data.comment_id, data.last_edited_at));
+        const commentsData: { comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null; expertise: string; user_id: number; code_snippet: string | null }[] = await this.comment.getAllComments(post_id);
+        const comments: Comment[] = commentsData.map(data => new Comment(data.username, data.user_id, data.expertise, data.content, data.created_at, post_id, data.comment_id, data.last_edited_at, data.code_snippet));
 
         const commentsContainer: HTMLElement | null = this.view.querySelector("#comments-container");
         if (!commentsContainer) {
@@ -98,6 +98,14 @@ export class CommentController {
                 <div class="comment-content">${comment.content}</div>
             `;
 
+            // Voeg de code-snippet toe als tekst
+            if (comment.code_snippet) {
+                const codeSnippetElement: HTMLElement = document.createElement("pre");
+                codeSnippetElement.classList.add("code-snippet");
+                codeSnippetElement.textContent = comment.code_snippet; // Gebruik textContent in plaats van innerHTML
+                commentElement.appendChild(codeSnippetElement);
+            }
+
             commentsContainer.appendChild(commentElement);
 
             // Voeg event listeners toe voor bewerken en verwijderen
@@ -111,18 +119,15 @@ export class CommentController {
                 deleteButton.addEventListener("click", event => this.onClickDeleteComment(event, comment.comment_id));
             }
         });
-
-        if (comments.length === 0) {
-            commentsContainer.innerHTML = "<p>Geen comments beschikbaar.</p>";
-        }
     }
 
     public async onClickComment(): Promise<void> {
         const { content } = this.GetInputdata();
+        const codeSnippet: string = (this.view.querySelector("#code-snippet") as HTMLInputElement).value || ""; // Haal code snippet op
         await Promise.resolve();
 
-        if (!content) {
-            this.showModal("Het tekstveld is leeg. Vul een comment in.", () => {});
+        if (!content && !codeSnippet) {
+            this.showModal("Het tekstveld en de code-snippet zijn beide leeg. Vul een comment of code-snippet in.", () => {});
             return;
         }
 
@@ -131,11 +136,7 @@ export class CommentController {
         const created_at: string = Comment.generateTimestamp();
 
         const idgebruiker: string = sessionStorage.getItem("user_id") ?? "";
-        console.log("Dit is de id: ", idgebruiker);
-
-        // Zet de waarde om naar een getal
         const user_id: number = Number(idgebruiker);
-        console.log(user_id);
 
         const user: User | null = await this.user.getUserById(user_id);
 
@@ -145,14 +146,15 @@ export class CommentController {
         }
 
         this.showModal("Weet je zeker dat je deze comment wilt plaatsen?", async () => {
-            const newComment: Comment = new Comment(username, user_id, user!.expertise, content, created_at, post_id);
+            const newComment: Comment = new Comment(username, user_id, user!.expertise, content, created_at, post_id, 0, null, codeSnippet);
             const success: boolean = await this.comment.createComment(
                 newComment.username,
                 newComment.user_id,
                 newComment.expertise,
                 newComment.content,
                 newComment.created_at,
-                newComment.post_id
+                newComment.post_id,
+                newComment.code_snippet
             );
 
             if (success) {
