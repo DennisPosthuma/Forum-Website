@@ -225,6 +225,18 @@ textarea {
     margin-bottom: 10px;
 }
 
+/* Styling voor de code snippet in comments */
+.code-snippet {
+    background-color: #2d2d2d;
+    color: #f8f8f2;
+    font-family: "Courier New", Courier, monospace;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 1rem;
+    margin-top: 10px;
+    overflow-x: auto;
+}
+
 /* Responsiviteit */
 @media (max-width: 600px) {
     #postdata, .commentveld, .comments-section {
