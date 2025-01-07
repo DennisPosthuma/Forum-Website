@@ -19,11 +19,16 @@
 
     <main class="maincontent">
         <h1 class="Code-Exchange">Welkom bij Code Exchange!</h1>
-    </main>
+    </main>      
 
     <div class="search-container">
-        <input type="text" id="searchbar" placeholder="Search..." name="search">
-        <button class="knop" id="zoeken">Search</button>
+        <input type="text" id="searchbar" placeholder="Filter op expertise" name="search">
+    </div>
+
+    <div class="filterknopvoorcomments">
+        <label>
+            <input type="checkbox" id="commentfiltercheckbox"> Alleen posts met comments
+        </label>
     </div>
 
     <main id="postplace"></main>
@@ -34,7 +39,8 @@
     <script src="/src/views/placepost.ts" type="module"></script>
     <script src="/src/views/menu.ts" type="module"></script>
     <script src="/src/views/comments.ts" type="module"></script>
-    <script src="/src/views/filter.ts" type="module"></script>
+    <script src="/src/views/expertisefilter.ts" type="module"></script>
+    <script src="/src/views/commentfilter.ts" type="module"></script>
 </body>
 
 </html>

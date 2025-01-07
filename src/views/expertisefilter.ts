@@ -1,4 +1,4 @@
-import { PostfilterController } from "../controllers/PostFilterController";
+import { PostfilterController } from "../controllers/ExpertiseFilterController";
 import "../hicConfig";
 
 // Haal de zoekcontainer (view) op

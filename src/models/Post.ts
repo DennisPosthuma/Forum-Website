@@ -170,4 +170,31 @@ export class Post {
             throw error;
         }
     }
+
+    public async filtercommentPost(
+        minCommentCount: number // bijvoorbeeld een minimum aantal opmerkingen
+    ): Promise<Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>> {
+        try {
+            // De query met een WHERE-clausule die het aantal opmerkingen vergelijkt met minCommentCount
+            const query: string = "SELECT post_id, username, user_id, title, created_at, commentCount FROM post WHERE commentCount >= ? ORDER BY created_at DESC";
+
+            const result: {
+                post_id: number;
+                username: string;
+                user_id: number;
+                title: string;
+                created_at: string;
+                commentCount: number;
+            }[] = await api.queryDatabase(
+                query,
+                minCommentCount
+            ) as Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>;
+
+            return result.length !== 0 ? result : [];
+        }
+        catch (error) {
+            console.error("Failed to retrieve posts.", error);
+            return [];
+        }
+    }
 }
