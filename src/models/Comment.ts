@@ -9,19 +9,8 @@ export class Comment {
     private _content: string;
     private _created_at: string;
     private _last_edited_at: string | null;
-    private _code_snippet: string | null; // Nieuw veld voor code snippets
 
-    public constructor(
-        username: string,
-        user_id: number,
-        expertise: string,
-        content: string,
-        created_at: string,
-        post_id: number,
-        comment_id: number = 0,
-        last_edited_at: string | null = null,
-        code_snippet: string | null = null // Default null als er geen code snippet is
-    ) {
+    public constructor(username: string, user_id: number, expertise: string, content: string, created_at: string, post_id: number, comment_id: number = 0, last_edited_at: string | null = null) {
         this._post_id = post_id;
         this._comment_id = comment_id;
         this._username = username;
@@ -30,7 +19,6 @@ export class Comment {
         this._content = content;
         this._created_at = created_at;
         this._last_edited_at = last_edited_at;
-        this._code_snippet = code_snippet;
     }
 
     // Getters en setters
@@ -58,24 +46,10 @@ export class Comment {
     public get last_edited_at(): string | null { return this._last_edited_at; }
     public set last_edited_at(last_edited_at: string | null) { this._last_edited_at = last_edited_at; }
 
-    public get code_snippet(): string | null { return this._code_snippet; }
-    public set code_snippet(code_snippet: string | null) { this._code_snippet = code_snippet; }
-
-    // Functie om een comment te maken (met code snippet)
-    public async createComment(
-        username: string,
-        user_id: number,
-        expertise: string,
-        content: string,
-        created_at: string,
-        post_id: number,
-        code_snippet: string | null = null
-    ): Promise<boolean> {
+    // Functie om een comment te maken
+    public async createComment(username: string, user_id: number, expertise: string, content: string, created_at: string, post_id: number): Promise<boolean> {
         try {
-            await api.queryDatabase(
-                "INSERT INTO comment (post_id, username, user_id, expertise, content, created_at, code_snippet) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                post_id, username, user_id, expertise, content, created_at, code_snippet
-            );
+            await api.queryDatabase("INSERT INTO comment (post_id, username, user_id, expertise, content, created_at) VALUES (?, ?, ?, ?, ?, ?)", post_id, username, user_id, expertise, content, created_at);
             return true;
         }
         catch (error) {
@@ -84,123 +58,60 @@ export class Comment {
         }
     }
 
-    // Functie om het totaal aantal comments op te halen
-    public static async getTotalComments(post_id: number): Promise<number> {
+    public async getTotalComments(post_id: number): Promise<number> {
         try {
-            const result: Array<{ comment_count: number }> = await api.queryDatabase(
+            // Verwacht een array van objecten met comment_count of een string (foutmelding)
+            const result: { comment_count: number }[] | string = await api.queryDatabase(
                 "SELECT COUNT(comment_id) AS comment_count FROM comment WHERE post_id = ?",
                 [post_id]
-            ) as Array<{ comment_count: number }>;
-            const totalComments: number = result.length > 0 ? result[0].comment_count : 0;
+            );
 
-            console.log("Aantal reacties opgehaald:", totalComments);
-            return totalComments;
+            // Controleer of result een array van objecten is
+            if (Array.isArray(result) && result.length > 0 && typeof result[0].comment_count === "number") {
+                const totalComments: number = result[0].comment_count;
+
+                console.log("Aantal reacties opgehaald:", totalComments);
+
+                if (totalComments >= 0) {
+                    console.log(`UPDATE post SET commentCount = ${totalComments} WHERE post_id = ${post_id}`);
+                    console.log("Type of totalComments:", typeof totalComments, "Value:", totalComments);
+                    console.log("Type of post_id:", typeof post_id, "Value:", post_id);
+
+                    const query: string = `UPDATE post SET commentCount = ${totalComments} WHERE post_id = ${post_id}`;
+                    // Voer de update uit zonder resultaat terug te geven
+                    await api.queryDatabase(query); // Geen resultaat nodig van de UPDATE-query
+                }
+
+                // Retourneer de totale reacties
+                return totalComments;
+            }
+
+            else {
+                // Als het resultaat niet het verwachte type heeft, retourneer dan 0
+                console.error("Onverwacht resultaat van de query:", result);
+                return 0;
+            }
         }
+
         catch (error) {
-            console.error("Fout bij het ophalen van het totaal aantal reacties:", error);
+            console.error("Fout bij het uitvoeren van de query:", error);
+            // Als er een fout optreedt, retourneer dan 0 of een andere geschikte waarde
             return 0;
         }
     }
 
-    // Functie om een specifieke comment op te halen
-    public async getCommentById(comment_id: number): Promise<Comment | null> {
-        try {
-            const result: Array<{
-                comment_id: number;
-                username: string;
-                user_id: number;
-                expertise: string;
-                content: string;
-                created_at: string;
-                last_edited_at: string | null;
-                code_snippet: string | null;
-            }> = await api.queryDatabase(
-                "SELECT comment_id, username, user_id, expertise, content, created_at, last_edited_at, code_snippet FROM comment WHERE comment_id = ?",
-                comment_id
-            ) as Array<{
-                comment_id: number;
-                username: string;
-                user_id: number;
-                expertise: string;
-                content: string;
-                created_at: string;
-                last_edited_at: string | null;
-                code_snippet: string | null;
-            }>;
-
-            if (result.length === 0) return null;
-
-            const commentData: {
-                comment_id: number;
-                username: string;
-                user_id: number;
-                expertise: string;
-                content: string;
-                created_at: string;
-                last_edited_at: string | null;
-                code_snippet: string | null;
-            } = result[0];
-            return new Comment(
-                commentData.username,
-                commentData.user_id,
-                commentData.expertise,
-                commentData.content,
-                commentData.created_at,
-                0,
-                commentData.comment_id,
-                commentData.last_edited_at,
-                commentData.code_snippet
-            );
-        }
-        catch (error) {
-            console.error("Fout bij het ophalen van de comment:", error);
-            return null;
-        }
-    }
-
     // Functie om alle comments voor een post op te halen
-    public async getAllComments(post_id: number): Promise<
-        { comment_id: number; username: string; user_id: number; expertise: string; content: string; created_at: string; last_edited_at: string | null; code_snippet: string | null }[]
-    > {
+    public async getAllComments(post_id: number): Promise<{ comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null; expertise: string; user_id: number }[]> {
         try {
-            const result: Array<{
-                comment_id: number;
-                username: string;
-                user_id: number;
-                expertise: string;
-                content: string;
-                created_at: string;
-                last_edited_at: string | null;
-                code_snippet: string | null;
-            }> = await api.queryDatabase(
-                "SELECT comment_id, username, user_id, expertise, content, created_at, last_edited_at, code_snippet FROM comment WHERE post_id = ? ORDER BY created_at DESC",
+            const result: Array<{ comment_id: number; username: string; user_id: number; expertise: string; content: string; created_at: string; last_edited_at: string | null }> = await api.queryDatabase(
+                "SELECT comment_id, username, user_id, expertise, content, created_at, last_edited_at FROM comment WHERE post_id = ? ORDER BY created_at DESC",
                 post_id
-            ) as Array<{ comment_id: number; username: string; user_id: number; expertise: string; content: string; created_at: string; last_edited_at: string | null; code_snippet: string | null }>;
+            ) as Array<{ comment_id: number; username: string; user_id: number; expertise: string; content: string; created_at: string; last_edited_at: string | null }>;
             return result;
         }
         catch (error) {
             console.error("Fout bij het ophalen van de comments:", error);
             return [];
-        }
-    }
-
-    // Functie om een comment bij te werken
-    public async updateComment(
-        comment_id: number,
-        content: string,
-        last_edited_at: string,
-        code_snippet: string | null = null
-    ): Promise<boolean> {
-        try {
-            await api.queryDatabase(
-                "UPDATE comment SET content = ?, last_edited_at = ?, code_snippet = ? WHERE comment_id = ?",
-                content, last_edited_at, code_snippet, comment_id
-            );
-            return true;
-        }
-        catch (error) {
-            console.error("Fout bij het bijwerken van de comment:", error);
-            return false;
         }
     }
 
@@ -219,7 +130,36 @@ export class Comment {
         }
     }
 
-    // Functie om alle reacties van een gebruiker te verwijderen
+    public async getCommentById(comment_id: number): Promise<Comment | null> {
+        try {
+            const result: Array<{ comment_id: number; username: string; user_id: number; expertise: string; content: string; created_at: string; last_edited_at: string | null }> = await api.queryDatabase(
+                "SELECT comment_id, username, expertise, content, created_at, last_edited_at FROM comment WHERE comment_id = ?",
+                comment_id
+            ) as Array<{ comment_id: number; username: string; user_id: number; expertise: string; content: string; created_at: string; last_edited_at: string | null }>;
+
+            if (result.length === 0) {
+                return null; // Geen comment gevonden
+            }
+
+            const commentData: { comment_id: number; username: string; user_id: number; expertise: string; content: string; created_at: string; last_edited_at: string | null } = result[0]; // We verwachten slechts 1 resultaat
+            return new Comment(
+                commentData.username,
+                commentData.user_id,
+                commentData.expertise,
+                commentData.content,
+                commentData.created_at,
+                0,
+                commentData.comment_id,
+                commentData.last_edited_at
+            );
+        }
+        catch (error) {
+            console.error("Fout bij het ophalen van de comment:", error);
+            return null;
+        }
+    }
+
+    // Verwijder alle reacties van een gebruiker
     public static async deleteUserComments(userId: number): Promise<void> {
         try {
             const queryResult: { affectedRows: number } | string | Array<unknown> = await api.queryDatabase("DELETE FROM comment WHERE user_id = ?", userId);
@@ -238,7 +178,6 @@ export class Comment {
         }
     }
 
-    // Functie om een timestamp te genereren
     public static generateTimestamp(): string {
         const timestamp: Date = new Date();
         const year: number = timestamp.getFullYear();

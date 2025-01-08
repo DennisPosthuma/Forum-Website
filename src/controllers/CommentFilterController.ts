@@ -11,70 +11,33 @@ export class CommentfilterController {
         this.view = view;
         this.post = new Post("", 0, "", "", "", "", 0);
         this.postplaceController = new PostplaceController(postView); // Initialiseer de PostplaceController
-
-        // Voeg event listener toe aan de knop met id 'commentfiltercheckbox'
-        const commentFilterButton: Element | null = document.querySelector("#commentfiltercheckbox");
-        if (commentFilterButton) {
-            commentFilterButton.addEventListener("change", () => this.FilterPosts()); // Verbind de knop met de filter functie (change in plaats van click)
-        }
     }
 
     private async LoadOriginalPosts(): Promise<void> {
-        // Maak de container voor posts leeg
         const postContainer: HTMLElement | null = document.querySelector("#postplace");
         if (postContainer) {
-            postContainer.innerHTML = ""; // Leeg de container volledig
+            postContainer.innerHTML = ""; // Leeg de container
         }
 
-        // Haal de originele posts opnieuw op via de controller
         await this.postplaceController.postplacer("", 0, "", "", 0);
     }
 
     public async FilterPosts(): Promise<void> {
-        // Controleer of de checkbox #commentfiltercheckbox is aangevinkt
         const isCommentFilterChecked: boolean = (document.getElementById("commentfiltercheckbox") as HTMLInputElement).checked;
 
-        // Haal de posts op voor de gegeven expertise
-        const postDetails: {
-            post_id: number;
-            username: string;
-            user_id: number;
-            title: string;
-            created_at: string;
-            commentCount: number;
-        }[] = await this.post.filtercommentPost(0); // Hier wordt geen expertise meer gebruikt
-
         if (isCommentFilterChecked) {
-            // Filter de posts op basis van commentCount > 0 als de checkbox is aangevinkt
-            const filteredPostDetails: {
-                post_id: number;
-                username: string;
-                user_id: number;
-                title: string;
-                created_at: string;
-                commentCount: number;
-            }[] = postDetails.filter(post => post.commentCount > 0);
+            // Haal de posts met comments op
+            const postDetails = await this.post.filtercommentPost();
+            const filteredPostDetails = postDetails.filter(post => post.commentCount > 0);
 
             if (filteredPostDetails.length > 0) {
-                // Toon de gefilterde posts
                 await this.DisplayFilteredPosts(filteredPostDetails);
-            }
-
-            else {
+            } else {
                 console.log("Geen posts met reacties gevonden.");
             }
-        }
-
-        else {
-            // Als de checkbox niet is aangevinkt, toon dan alle posts zonder commentcount filter
-            if (postDetails.length > 0) {
-                await this.DisplayFilteredPosts(postDetails);
-            }
-
-            else {
-                console.log("Geen posts gevonden.");
-                await this.LoadOriginalPosts(); // Herlaad de originele posts als er geen posts zijn
-            }
+        } else {
+            // Laad de originele posts wanneer de checkbox wordt uitgeschakeld
+            await this.LoadOriginalPosts();
         }
     }
 

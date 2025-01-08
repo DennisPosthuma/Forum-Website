@@ -1,15 +1,18 @@
 import { Comment } from "../models/Comment";
 import { User } from "../models/User";
+import { Post } from "../models/Post";
 
 export class CommentController {
     public view: HTMLElement;
     public comment: Comment;
     public user: User;
+    public post: Post;
 
     public constructor(view: HTMLElement) {
         this.view = view;
         this.comment = new Comment("", 0, "", "", "", 0, 0, "", "");
         this.user = new User("", "", "", "", "", "", "");
+        this.post = new Post("", 0, "", "", "", "");
     }
 
     private showModal(message: string, onConfirm: (inputValue?: string) => void, promptInput: boolean = false): void {
@@ -62,7 +65,7 @@ export class CommentController {
     public async displayComments(): Promise<void> {
         const post_id: number = this.getPostId();
         const username: string | null = sessionStorage.getItem("username");
-        const idgebruiker: string = sessionStorage.getItem("User_id") ?? "";
+        const idgebruiker: string = sessionStorage.getItem("user_id") ?? "";
         console.log("Dit is de id: ", idgebruiker);
 
         // Zet de waarde om naar een getal
@@ -162,6 +165,7 @@ export class CommentController {
                     await this.displayComments();
                 });
             }
+
             else {
                 this.showModal("Er is een fout opgetreden bij het toevoegen van de comment.", () => {});
             }

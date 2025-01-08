@@ -20,7 +20,7 @@ export class ProfilepagechangingloaderController {
             }
 
             // Haal de postdetails op met postId
-            const postDetails: { id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = (await this.user.userdataforfieldsprofilepage(String(id))).map(user => ({
+            const postDetails: { id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = (await this.user.userdataforfieldsprofilepage(String(id))).map(user => ({
                 id: user.user_id,
                 profilepicture: user.profilepicture,
                 username: user.username,
@@ -33,7 +33,15 @@ export class ProfilepagechangingloaderController {
 
             // Controleer of postDetails niet leeg is en pak het eerste object
             if (postDetails.length > 0) {
-                const user: { id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string } = postDetails[0];
+                const user: {
+                    id: number;
+                    profilepicture: string;
+                    username: string;
+                    email: string;
+                    birthdate: string;
+                    expertise: string;
+                    years_experience: string;
+                } = postDetails[0];
                 console.log("Postdetails:", user);
 
                 const profielplaatjefoto: HTMLElement | null = document.getElementById("profielfotoinvullen");

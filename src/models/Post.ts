@@ -139,7 +139,6 @@ export class Post {
                 user_id: number;
                 title: string;
                 created_at: string;
-                commentCount: number;
             }[] = await api.queryDatabase(
                 query,
                 ...user_ids
@@ -171,29 +170,62 @@ export class Post {
         }
     }
 
-    public async filtercommentPost(
-        minCommentCount: number // bijvoorbeeld een minimum aantal opmerkingen
-    ): Promise<Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>> {
+    public async filtercommentPost(): Promise<
+        Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>
+    > {
         try {
-            // De query met een WHERE-clausule die het aantal opmerkingen vergelijkt met minCommentCount
-            const query: string = "SELECT post_id, username, user_id, title, created_at, commentCount FROM post WHERE commentCount >= ? ORDER BY created_at DESC";
+        // Query om alleen posts met minstens 1 opmerking op te halen
+            const query: string = `
+            SELECT post_id, username, user_id, title, created_at, commentCount 
+            FROM post 
+            WHERE commentCount >= 1 
+            ORDER BY created_at DESC
+        `;
 
-            const result: {
+            // Voer de query uit zonder parameters, aangezien we altijd dezelfde filter toepassen
+            const result: Array<{
                 post_id: number;
                 username: string;
                 user_id: number;
                 title: string;
                 created_at: string;
                 commentCount: number;
-            }[] = await api.queryDatabase(
-                query,
-                minCommentCount
-            ) as Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>;
+            }> = await api.queryDatabase(query) as Array<{
+                post_id: number;
+                username: string;
+                user_id: number;
+                title: string;
+                created_at: string;
+                commentCount: number;
+            }>;
 
+            // Controleer of er resultaten zijn en retourneer deze
             return result.length !== 0 ? result : [];
+        } catch (error) {
+            console.error("Fout bij het ophalen van posts met minstens 1 opmerking:", error);
+            return [];
         }
+    }
+
+    public async getAllPosts(): Promise<
+        { post_id: number; username: string; user_id: number; title: string; created_at: string }[]
+    > {
+        try {
+            const result: {
+                post_id: number;
+                username: string;
+                user_id: number;
+                title: string;
+                created_at: string;
+            }[] = await api.queryDatabase(
+                "SELECT post_id, username, user_id, title, created_at FROM post"
+            ) as Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string }>;
+
+            return result;
+        }
+
         catch (error) {
-            console.error("Failed to retrieve posts.", error);
+            console.error("Fout bij het ophalen van de posts:", error);
             return [];
         }
     }
