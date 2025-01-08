@@ -20,7 +20,7 @@ export class ProfilepagechangingloaderController {
             }
 
             // Haal de postdetails op met postId
-            const postDetails: { id: number; username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = (await this.user.userdataforfieldsprofilepage(String(id))).map(user => ({
+            const postDetails: { id: number; profilepicture: string; username: string; email: string; birthdate: string; expertise: string; years_experience: string }[] = (await this.user.userdataforfieldsprofilepage(String(id))).map(user => ({
                 id: user.user_id,
                 profilepicture: user.profilepicture,
                 username: user.username,
