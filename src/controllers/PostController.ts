@@ -86,8 +86,11 @@ export class PostController {
         const success: number | boolean = await this.post.createPost(newPost.username, newPost.user_id, newPost.title, newPost.content, newPost.codesnippet, newPost.created_at, newPost.commentCount);
         if (success) {
             console.log("Post maken succesvol.");
-            this.showModal("De post is gemaakt");
+            this.showModal("De post is gemaakt.", () => {
+                window.location.href = "index.html";
+            });
         }
+
         else {
             console.log("Er is een fout opgetreden bij het maken van de Post.");
             this.showModal("Er is een fout opgetreden bij het maken van een post. Probeer het opnieuw.");
