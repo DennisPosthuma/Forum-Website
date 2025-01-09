@@ -48,7 +48,7 @@ export class ProfilepagechangingloaderController {
 
                 if (profielplaatjefoto) {
                     // Voeg profielfoto toe als <img> element
-                    profielplaatjefoto.innerHTML = `<img src="${user.profilepicture}" alt="Profielfoto" style="width: 100%; height: auto; border-radius: 50%;">`;
+                    profielplaatjefoto.innerHTML = `<img src="${user.profilepicture}" alt="Profielfoto">`;
                 }
 
                 // Update HTML elementen

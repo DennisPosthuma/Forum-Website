@@ -10,7 +10,7 @@ export class CommentController {
 
     public constructor(view: HTMLElement) {
         this.view = view;
-        this.comment = new Comment("", 0, "", "", "", 0, 0, "", "");
+        this.comment = new Comment("", 0, "", "", "", 0, 0, "");
         this.user = new User("", "", "", "", "", "", "");
         this.post = new Post("", 0, "", "", "", "");
     }
@@ -163,6 +163,8 @@ export class CommentController {
             if (success) {
                 this.showModal("De comment is succesvol toegevoegd.", async () => {
                     await this.displayComments();
+                    await this.comment.getTotalComments(post_id);
+                    location.reload();
                 });
             }
 

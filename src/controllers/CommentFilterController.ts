@@ -27,15 +27,33 @@ export class CommentfilterController {
 
         if (isCommentFilterChecked) {
             // Haal de posts met comments op
-            const postDetails = await this.post.filtercommentPost();
-            const filteredPostDetails = postDetails.filter(post => post.commentCount > 0);
+            const postDetails: {
+                post_id: number;
+                username: string;
+                user_id: number;
+                title: string;
+                created_at: string;
+                commentCount: number;
+            }[] = await this.post.filtercommentPost();
+            const filteredPostDetails: {
+                post_id: number;
+                username: string;
+                user_id: number;
+                title: string;
+                created_at: string;
+                commentCount: number;
+            }[] = postDetails.filter(post => post.commentCount > 0);
 
             if (filteredPostDetails.length > 0) {
                 await this.DisplayFilteredPosts(filteredPostDetails);
-            } else {
+            }
+
+            else {
                 console.log("Geen posts met reacties gevonden.");
             }
-        } else {
+        }
+
+        else {
             // Laad de originele posts wanneer de checkbox wordt uitgeschakeld
             await this.LoadOriginalPosts();
         }

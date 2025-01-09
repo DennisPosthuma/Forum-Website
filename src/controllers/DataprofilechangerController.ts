@@ -50,11 +50,9 @@ export class DataprofilechangerController {
         }
     }
 
-    // Functie die ervoor zorgt dat een gebruiker succesvol wordt ingelogd
     public async onClickChangeData(): Promise<void> {
         // Verkrijg de gegevens uit de invoervelden
         const { username, email, birthdate, expertise, years_experience } = this.GetInputdata();
-        const profilepicture: string = await this.GetPicturedata();
 
         // Haal het Gebruiker id op uit de sessionStorage en zet het om naar een getal
         const idgebruiker: string = sessionStorage.getItem("user_id") ?? "";
@@ -65,9 +63,20 @@ export class DataprofilechangerController {
         console.log(id);
 
         try {
+            // Haal de oude gebruikersgegevens op
             const olduser: User | null = await this.user.getUserById(id);
 
-            const newUser: User = new User(profilepicture, username, olduser!.password, email, birthdate, expertise, years_experience, id);
+            if (!olduser) {
+                console.error("Gebruiker niet gevonden.");
+                this.showModal("Gebruiker niet gevonden. Probeer het opnieuw.");
+                return;
+            }
+
+            // Haal de nieuwe profielfoto op of gebruik de oude als er geen nieuwe is geüpload
+            const profilepicture: string = await this.GetPicturedata() || olduser.profilepicture;
+
+            // Maak een nieuwe gebruiker aan met de bijgewerkte gegevens
+            const newUser: User = new User(profilepicture, username, olduser.password, email, birthdate, expertise, years_experience, id);
             console.log("newUser dat is", newUser);
 
             // Roep de updateProfile functie aan met de id en de andere gegevens
@@ -75,17 +84,46 @@ export class DataprofilechangerController {
 
             // Als de update succesvol is
             console.log("Profiel bijwerken succesvol.");
-            alert("Je profiel is succesvol bijgewerkt.");
-            sessionStorage.setItem("username", username);
-
-            // Navigeer naar de profielpagina
-            window.location.href = "profielpagina.html";
+            this.showModal("Je profiel is succesvol bijgewerkt.", () => {
+                window.location.href = "profielpagina.html";
+            });
         }
 
         catch (error) {
             // Foutafhandeling
             console.error("Er is een fout opgetreden bij het bijwerken:", error);
-            alert("Er is een fout opgetreden. Probeer het opnieuw.");
+            this.showModal("Bijwerken is niet gelukt");
         }
+    }
+
+    private showModal(message: string, onConfirm: () => void = () => {}): void {
+        const dialog: HTMLDialogElement = document.createElement("dialog");
+        dialog.innerHTML = `
+            <div class="modal-header">
+                <span class="modal-title">Melding</span>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>${message}</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button confirm">OK</button>
+            </div>
+        `;
+
+        document.body.appendChild(dialog);
+
+        const closeModal: () => void = (): void => {
+            dialog.close();
+            dialog.remove();
+        };
+
+        dialog.querySelector(".modal-close")?.addEventListener("click", closeModal);
+        dialog.querySelector(".confirm")?.addEventListener("click", () => {
+            closeModal();
+            onConfirm();
+        });
+
+        dialog.showModal();
     }
 };
