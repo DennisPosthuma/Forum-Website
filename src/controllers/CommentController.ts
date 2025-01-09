@@ -147,28 +147,26 @@ export class CommentController {
             return;
         }
 
-        this.showModal("Weet je zeker dat je deze comment wilt plaatsen?", async () => {
-            const newComment: Comment = new Comment(username, user_id, user!.expertise, content, created_at, post_id, 0, codeSnippet);
-            const success: boolean = await this.comment.createComment(
-                newComment.username,
-                newComment.user_id,
-                newComment.expertise,
-                newComment.content,
-                newComment.created_at,
-                newComment.post_id,
-                newComment.code_snippet
-            );
+        const newComment: Comment = new Comment(username, user_id, user!.expertise, content, created_at, post_id, 0, codeSnippet);
+        const success: boolean = await this.comment.createComment(
+            newComment.username,
+            newComment.user_id,
+            newComment.expertise,
+            newComment.content,
+            newComment.created_at,
+            newComment.post_id,
+            newComment.code_snippet
+        );
 
-            if (success) {
-                await this.displayComments();
-                await this.comment.getTotalComments(post_id);
-                location.reload();
-            }
+        if (success) {
+            await this.displayComments();
+            await this.comment.getTotalComments(post_id);
+            location.reload();
+        }
 
-            else {
-                this.showModal("Er is een fout opgetreden bij het toevoegen van de comment.", () => {});
-            }
-        });
+        else {
+            this.showModal("Er is een fout opgetreden bij het toevoegen van de comment.", () => {});
+        }
     }
 
     public async onClickEditComment(_event: MouseEvent, comment_id: number): Promise<void> {
