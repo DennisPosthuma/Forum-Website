@@ -47,12 +47,10 @@ export class CommentfilterController {
             if (filteredPostDetails.length > 0) {
                 await this.DisplayFilteredPosts(filteredPostDetails);
             }
-
             else {
                 console.log("Geen posts met reacties gevonden.");
             }
         }
-
         else {
             // Laad de originele posts wanneer de checkbox wordt uitgeschakeld
             await this.LoadOriginalPosts();

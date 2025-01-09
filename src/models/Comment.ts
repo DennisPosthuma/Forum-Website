@@ -1,6 +1,10 @@
-import { api } from "@hboictcloud/api";
+import { api, NonQueryResult } from "@hboictcloud/api";
 
 export class Comment {
+    public updateComment(_comment_id: number, _content: string, _last_edited_at: string): boolean | PromiseLike<boolean> {
+        throw new Error("Method not implemented.");
+    }
+
     private _post_id: number;
     private _comment_id: number;
     private _username: string;
@@ -9,6 +13,7 @@ export class Comment {
     private _content: string;
     private _created_at: string;
     private _last_edited_at: string | null;
+    public code_snippet: string | null | undefined;
 
     public constructor(username: string, user_id: number, expertise: string, content: string, created_at: string, post_id: number, comment_id: number = 0, last_edited_at: string | null = null) {
         this._post_id = post_id;
@@ -47,7 +52,7 @@ export class Comment {
     public set last_edited_at(last_edited_at: string | null) { this._last_edited_at = last_edited_at; }
 
     // Functie om een comment te maken
-    public async createComment(username: string, user_id: number, expertise: string, content: string, created_at: string, post_id: number): Promise<boolean> {
+    public async createComment(username: string, user_id: number, expertise: string, content: string, created_at: string, post_id: number, _code_snippet: unknown): Promise<boolean> {
         try {
             await api.queryDatabase("INSERT INTO comment (post_id, username, user_id, expertise, content, created_at) VALUES (?, ?, ?, ?, ?, ?)", post_id, username, user_id, expertise, content, created_at);
             return true;
@@ -61,14 +66,14 @@ export class Comment {
     public async getTotalComments(post_id: number): Promise<number> {
         try {
             // Verwacht een array van objecten met comment_count of een string (foutmelding)
-            const result: { comment_count: number }[] | string = await api.queryDatabase(
+            const result: { comment_count: number }[] | string | NonQueryResult = await api.queryDatabase(
                 "SELECT COUNT(comment_id) AS comment_count FROM comment WHERE post_id = ?",
                 [post_id]
-            );
+            ) as NonQueryResult;
 
             // Controleer of result een array van objecten is
-            if (Array.isArray(result) && result.length > 0 && typeof result[0].comment_count === "number") {
-                const totalComments: number = result[0].comment_count;
+            if (Array.isArray(result) && result.length > 0 && typeof (result[0] as { comment_count: number }).comment_count === "number") {
+                const totalComments: number = (result as { comment_count: number }[])[0].comment_count;
 
                 console.log("Aantal reacties opgehaald:", totalComments);
 
@@ -101,12 +106,12 @@ export class Comment {
     }
 
     // Functie om alle comments voor een post op te halen
-    public async getAllComments(post_id: number): Promise<{ comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null; expertise: string; user_id: number }[]> {
+    public async getAllComments(post_id: number): Promise<{ comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null; expertise: string; user_id: number; code_snippet: null }[]> {
         try {
-            const result: Array<{ comment_id: number; username: string; user_id: number; expertise: string; content: string; created_at: string; last_edited_at: string | null }> = await api.queryDatabase(
-                "SELECT comment_id, username, user_id, expertise, content, created_at, last_edited_at FROM comment WHERE post_id = ? ORDER BY created_at DESC",
+            const result: Array<{ comment_id: number; username: string; user_id: number; expertise: string; content: string; created_at: string; last_edited_at: string | null; code_snippet: null }> = await api.queryDatabase(
+                "SELECT comment_id, username, user_id, expertise, content, created_at, last_edited_at, NULL as code_snippet FROM comment WHERE post_id = ? ORDER BY created_at DESC",
                 post_id
-            ) as Array<{ comment_id: number; username: string; user_id: number; expertise: string; content: string; created_at: string; last_edited_at: string | null }>;
+            ) as Array<{ comment_id: number; username: string; user_id: number; expertise: string; content: string; created_at: string; last_edited_at: string | null; code_snippet: null }>;
             return result;
         }
         catch (error) {

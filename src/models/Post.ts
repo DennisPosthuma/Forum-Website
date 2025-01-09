@@ -139,6 +139,7 @@ export class Post {
                 user_id: number;
                 title: string;
                 created_at: string;
+                commentCount: number;
             }[] = await api.queryDatabase(
                 query,
                 ...user_ids
@@ -201,14 +202,15 @@ export class Post {
 
             // Controleer of er resultaten zijn en retourneer deze
             return result.length !== 0 ? result : [];
-        } catch (error) {
+        }
+        catch (error) {
             console.error("Fout bij het ophalen van posts met minstens 1 opmerking:", error);
             return [];
         }
     }
 
     public async getAllPosts(): Promise<
-        { post_id: number; username: string; user_id: number; title: string; created_at: string }[]
+        { post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }[]
     > {
         try {
             const result: {
@@ -217,9 +219,10 @@ export class Post {
                 user_id: number;
                 title: string;
                 created_at: string;
+                commentCount: number;
             }[] = await api.queryDatabase(
-                "SELECT post_id, username, user_id, title, created_at FROM post"
-            ) as Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string }>;
+                "SELECT post_id, username, user_id, title, created_at, commentCount FROM post"
+            ) as Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>;
 
             return result;
         }

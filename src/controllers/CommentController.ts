@@ -72,8 +72,8 @@ export class CommentController {
         const user_id: number = Number(idgebruiker);
         console.log(user_id);
 
-        const commentsData: { comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null; expertise: string; user_id: number; code_snippet: string | null }[] = await this.comment.getAllComments(post_id);
-        const comments: Comment[] = commentsData.map(data => new Comment(data.username, data.user_id, data.expertise, data.content, data.created_at, post_id, data.comment_id, data.last_edited_at, data.code_snippet));
+        const commentsData: { comment_id: number; username: string; content: string; created_at: string; last_edited_at: string | null; expertise: string; user_id: number; code_snippet: null }[] = await this.comment.getAllComments(post_id);
+        const comments: Comment[] = commentsData.map(data => new Comment(data.username, data.user_id, data.expertise, data.content, data.created_at, post_id, data.comment_id, data.code_snippet));
 
         const commentsContainer: HTMLElement | null = this.view.querySelector("#comments-container");
         if (!commentsContainer) {
@@ -105,8 +105,7 @@ export class CommentController {
             if (comment.code_snippet) {
                 const codeSnippetElement: HTMLElement = document.createElement("pre");
                 codeSnippetElement.classList.add("code-snippet");
-                codeSnippetElement.textContent = comment.code_snippet; // Gebruik textContent in plaats van innerHTML
-                commentElement.appendChild(codeSnippetElement);
+                codeSnippetElement.textContent = typeof comment.code_snippet === "string" ? comment.code_snippet : "";
             }
 
             commentsContainer.appendChild(commentElement);
@@ -149,7 +148,7 @@ export class CommentController {
         }
 
         this.showModal("Weet je zeker dat je deze comment wilt plaatsen?", async () => {
-            const newComment: Comment = new Comment(username, user_id, user!.expertise, content, created_at, post_id, 0, null, codeSnippet);
+            const newComment: Comment = new Comment(username, user_id, user!.expertise, content, created_at, post_id, 0, codeSnippet);
             const success: boolean = await this.comment.createComment(
                 newComment.username,
                 newComment.user_id,
@@ -192,7 +191,13 @@ export class CommentController {
 
             const last_edited_at: string = Comment.generateTimestamp();
 
-            const success: boolean = await this.comment.updateComment(comment_id, content, last_edited_at);
+            let success: boolean = false;
+            try {
+                success = await this.comment.updateComment(comment_id, content, last_edited_at);
+            }
+            catch (error) {
+                console.error("Error updating comment:", error);
+            }
 
             if (success) {
                 this.showModal("De comment is succesvol bewerkt.", async () => {
