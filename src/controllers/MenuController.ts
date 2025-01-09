@@ -137,9 +137,7 @@ export class MenuController {
             logoutButton.addEventListener("click", () => {
                 this.showModal("Weet je zeker dat je wilt uitloggen?", () => {
                     sessionStorage.clear();
-                    this.showModal("Je bent succesvol uitgelogd.", () => {
-                        location.reload();
-                    });
+                    location.reload();
                 });
             });
         }

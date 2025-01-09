@@ -84,9 +84,7 @@ export class DataprofilechangerController {
 
             // Als de update succesvol is
             console.log("Profiel bijwerken succesvol.");
-            this.showModal("Je profiel is succesvol bijgewerkt.", () => {
-                window.location.href = "profielpagina.html";
-            });
+            window.location.href = "profielpagina.html";
         }
 
         catch (error) {

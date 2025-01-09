@@ -160,11 +160,9 @@ export class CommentController {
             );
 
             if (success) {
-                this.showModal("De comment is succesvol toegevoegd.", async () => {
-                    await this.displayComments();
-                    await this.comment.getTotalComments(post_id);
-                    location.reload();
-                });
+                await this.displayComments();
+                await this.comment.getTotalComments(post_id);
+                location.reload();
             }
 
             else {
