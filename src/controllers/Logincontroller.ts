@@ -2,45 +2,15 @@ import "../hicConfig";
 import { User } from "../models/User";
 
 export class LoginController {
-    public view: HTMLElement;
-    public user: User;
+    private view: HTMLElement;
+    private user: User;
 
     public constructor(view: HTMLElement) {
         this.view = view;
         this.user = new User("", "", "", "", "", "", "");
     }
 
-    private showModal(message: string, onConfirm: () => void): void {
-        const dialog: HTMLDialogElement = document.createElement("dialog");
-        dialog.innerHTML = `
-            <div class="modal-header">
-                <span class="modal-title">Melding</span>
-                <span class="modal-close">&times;</span>
-            </div>
-            <div class="modal-body">
-                <p>${message}</p>
-            </div>
-            <div class="modal-footer">
-                <button class="modal-button confirm">OK</button>
-            </div>
-        `;
-
-        document.body.appendChild(dialog);
-
-        const closeModal: () => void = () => {
-            dialog.close();
-            dialog.remove();
-        };
-
-        dialog.querySelector(".modal-close")?.addEventListener("click", closeModal);
-        dialog.querySelector(".confirm")?.addEventListener("click", () => {
-            closeModal();
-            onConfirm();
-        });
-
-        dialog.showModal();
-    }
-
+    // Deze hunctie haalt de waarden van de ingevoerde gebruikersnaam en wachtwoord op uit de invoervelden
     private GetInputdata(): { username: string; password: string } {
         const username: string = (this.view.querySelector("#inloggen") as HTMLInputElement).value;
         const password: string = (this.view.querySelector("#wachtwoord") as HTMLInputElement).value;
@@ -74,5 +44,36 @@ export class LoginController {
         else {
             this.showModal("Vul alle velden in.", () => {});
         }
+    }
+
+    private showModal(message: string, onConfirm: () => void): void {
+        const dialog: HTMLDialogElement = document.createElement("dialog");
+        dialog.innerHTML = `
+            <div class="modal-header">
+                <span class="modal-title">Melding</span>
+                <span class="modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>${message}</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button confirm">OK</button>
+            </div>
+        `;
+
+        document.body.appendChild(dialog);
+
+        const closeModal: () => void = () => {
+            dialog.close();
+            dialog.remove();
+        };
+
+        dialog.querySelector(".modal-close")?.addEventListener("click", closeModal);
+        dialog.querySelector(".confirm")?.addEventListener("click", () => {
+            closeModal();
+            onConfirm();
+        });
+
+        dialog.showModal();
     }
 }

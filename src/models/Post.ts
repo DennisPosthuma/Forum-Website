@@ -76,7 +76,7 @@ export class Post {
 
     public async detailpageplace(postId: number): Promise<Array<{ username: string; user_id: number; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>> {
         try {
-            const result: Array<{ username: string; user_id: number; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }> = await api.queryDatabase("SELECT username, user_id, title, content, codesnippet, created_at, commentCount FROM post WHERE post_id = ?", postId) as Array<{ username: string; user_id: number; title: string; content: string; codesnippet: string; created_at: string; commentCount: number }>;
+            const result: Array<PostDetails> = await api.queryDatabase("SELECT username, user_id, title, content, codesnippet, created_at, commentCount FROM post WHERE post_id = ?", postId) as Array<PostDetails>;
 
             if (typeof result === "string" || !Array.isArray(result)) {
                 throw new Error("Unexpected result from database query");
@@ -95,33 +95,22 @@ export class Post {
         }
     }
 
-    public async placePost(
-        username: string,
-        user_id: number,
-        title: string,
-        created_at: string,
-        commentCount: number
-    ): Promise<Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>> {
+    public async placePost(params: PostDetails): Promise<Array<PostDetails>> {
         try {
-            const result: Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }> = await api.queryDatabase(
+            const result: Array<PostDetails> = await api.queryDatabase(
                 "SELECT post_id, username, user_id, title, created_at, commentCount FROM post ORDER BY created_at DESC",
-                username,
-                user_id,
-                title,
-                created_at,
-                commentCount
-            ) as Array<{ post_id: number; username: string; user_id: number; title: string; created_at: string; commentCount: number }>;
-
-            if (result.length !== 0) {
-                return result;
-            }
-
-            console.log(result);
-            return [];
+                params.post_id,
+                params.username,
+                params.user_id,
+                params.title,
+                params.created_at,
+                params.commentCount
+            ) as Array<PostDetails>;
+            return result;
         }
 
         catch (error) {
-            console.error("Inloggen niet gelukt.", error);
+            console.error("Postgegevens ophalen niet gelukt.", error);
             return [];
         }
     }
@@ -233,3 +222,14 @@ export class Post {
         }
     }
 }
+
+type PostDetails = {
+    post_id: number;
+    username: string;
+    user_id: number;
+    title: string;
+    content: string;
+    codesnippet: string;
+    created_at: string;
+    commentCount: number;
+};

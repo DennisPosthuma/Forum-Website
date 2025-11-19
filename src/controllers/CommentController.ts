@@ -90,7 +90,7 @@ export class CommentController {
             commentElement.innerHTML = `
                 <div class="comment-header">
                     <span class="comment-username">${comment.username}</span>
-                    <span class="comment-expertise">${comment.expertise}</span>
+                    <span class="comment-expertise">Expertise: ${comment.expertise}</span>
                     <span class="comment-timestamp">${comment.created_at}</span>
                     ${comment.last_edited_at ? `<span class="comment-edited">Bewerkt op: ${comment.last_edited_at}</span>` : ""}
                     <div class="button-group">

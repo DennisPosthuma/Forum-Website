@@ -13,15 +13,17 @@ export class PostplaceController {
         this.postje = new Post ("", 0, "", "", "", "", 0);
     }
 
-    public async postplacer(username: string, user_id: number, title: string, created_at: string, commentCount: number): Promise<void> {
+    // Hier geven we het type van params op als PostDetails
+    public async postplacer(params: PostDetails): Promise<void> {
         try {
-            const success: Array<{ post_id: number; username: string; title: string; created_at: string; commentCount: number }> = await this.postje.placePost(username, user_id, title, created_at, commentCount);
+            // Geef params door naar placePost, die een PostDetails verwacht
+            const success: Array<PostDetails> = await this.postje.placePost(params);
 
             console.log(success);
 
             if (Array.isArray(success)) { // Controleer of 'success' een array is
                 success.forEach(async post => {
-                    const Post: { post_id: number; username: string; title: string; created_at: string; commentCount: number } = post as { post_id: number; username: string; title: string; created_at: string; commentCount: number };
+                    const Post: PostDetails = post; // We hebben nu al de juiste structuur via destructuring
 
                     // Maak een nieuwe div aan voor elke post
                     const postDiv: HTMLDivElement = document.createElement("div");
@@ -59,7 +61,6 @@ export class PostplaceController {
                     });
                 });
             }
-
             else {
                 console.error("De returned data is geen array:", success);
             }
@@ -69,3 +70,14 @@ export class PostplaceController {
         }
     }
 }
+
+type PostDetails = {
+    post_id: number;
+    username: string;
+    user_id: number;
+    title: string;
+    content: string;
+    codesnippet: string;
+    created_at: string;
+    commentCount: number;
+};
