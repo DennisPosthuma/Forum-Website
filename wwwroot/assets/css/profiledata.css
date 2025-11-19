@@ -10,7 +10,7 @@
 @import url("./hva-style/sidebar.css");
 @import url("./hva-style/table.css");
 
-*/* Algemene Stijl */
+/* Algemene stijl */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -18,21 +18,30 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    font-size: 1rem;
+    font-family: "Arial", sans-serif; /* Consistent lettertype */
+    font-size: 16px; /* Standaard font-grootte */
     color: #333;
-    background-color: #f9f9f9;
-    line-height: 1.6;
     background-color: var(--background-color);
+    line-height: 1.6; /* Leesbaarheid verbeteren */
 }
 
 h1, h2, h3, h4, h5, h6 {
     margin-bottom: 1rem;
+    font-family: "Arial", sans-serif; /* Zorgt dat koppen matchen */
     color: #222;
+    font-weight: bold;
+}
+
+button, a {
+    font-family: "Arial", sans-serif; /* Knoppen en links consistent */
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 1.5; /* Zorgt dat tekst binnen knoppen gecentreerd blijft */
 }
 
 /* Navigatie */
 .navbar {
+    font-family: "Arial", sans-serif;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -50,14 +59,6 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: bold;
 }
 
-.navbar button {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 1.5rem;
-    cursor: pointer;
-}
-
 /* Profielfoto en Data */
 #profielfotootje {
     width: 120px;
@@ -70,6 +71,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .profiledata {
+    font-family: "Arial", sans-serif;
     background-color: #fff;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     padding: 20px;
@@ -87,7 +89,7 @@ h1, h2, h3, h4, h5, h6 {
     padding: 15px 20px;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    font-size: 1.1rem;
+    font-size: 1rem; /* Consistente tekstgrootte */
     color: #555;
     display: flex;
     flex-direction: column;
@@ -109,20 +111,70 @@ h1, h2, h3, h4, h5, h6 {
     text-decoration: underline;
 }
 
-#delete-account-button {
-    background-color: #ff4d4d;
+/* Knoppen-container */
+#knoppen-container {
+    display: flex;
+    justify-content: center;
+    gap: 50px; /* Meer ruimte tussen de knoppen */
+    margin-top: 20px;
+}
+
+#knoppen-container a {
+    display: inline-block;
+    width: 150px;
+    background-color: var(--accent-color);
     color: white;
-    border: none;
-    border-radius: 5px;
     padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+#knoppen-container a:hover {
+    background-color: var(--primary-color);
+}
+
+/* Verwijderknop */
+#delete-account-button {
+    display: inline-block;
+    width: 150px;
+    background-color: #ff4d4d; /* Rode kleur */
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
     font-size: 1rem;
+    font-weight: bold;
+    border: none;
     cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
 #delete-account-button:hover {
-    background-color: #cc0000;
+    background-color: #cc0000; /* Donkerder rood */
 }
 
+/* Verwijderknop */
+#delete-account-button {
+    display: inline-block;
+    width: 150px;
+    background-color: #ff4d4d; /* Rode kleur */
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#delete-account-button:hover {
+    background-color: #cc0000; /* Donkerder rood */
+}
 
 /* Content */
 main#postplace {
@@ -135,6 +187,7 @@ main#postplace {
 }
 
 .post {
+    font-family: "Arial", sans-serif;
     background-color: var(--accent-color);
     color: white;
     border-radius: 8px;
@@ -164,5 +217,10 @@ main#postplace {
 
     .post {
         width: 100%;
+    }
+
+    #knoppen-container a,
+    #knoppen-container button {
+        width: 100%; /* Knoppen vullen volledige breedte op kleine schermen */
     }
 }

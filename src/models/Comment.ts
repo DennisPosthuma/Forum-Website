@@ -13,7 +13,7 @@ export class Comment {
     private _content: string;
     private _created_at: string;
     private _last_edited_at: string | null;
-    public code_snippet: string | null | undefined;
+    public code_snippet: string | undefined;
 
     public constructor(username: string, user_id: number, expertise: string, content: string, created_at: string, post_id: number, comment_id: number = 0, last_edited_at: string | null = null) {
         this._post_id = post_id;
@@ -54,7 +54,10 @@ export class Comment {
     // Functie om een comment te maken
     public async createComment(username: string, user_id: number, expertise: string, content: string, created_at: string, post_id: number, _code_snippet: unknown): Promise<boolean> {
         try {
-            await api.queryDatabase("INSERT INTO comment (post_id, username, user_id, expertise, content, created_at) VALUES (?, ?, ?, ?, ?, ?)", post_id, username, user_id, expertise, content, created_at);
+            await api.queryDatabase(
+                "INSERT INTO comment (post_id, username, user_id, expertise, content, created_at, code_snippet) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                post_id, username, user_id, expertise, content, created_at, _code_snippet
+            );
             return true;
         }
         catch (error) {

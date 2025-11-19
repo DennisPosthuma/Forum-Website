@@ -125,7 +125,8 @@ export class CommentController {
 
     public async onClickComment(): Promise<void> {
         const { content } = this.GetInputdata();
-        const codeSnippet: string = (this.view.querySelector("#code-snippet") as HTMLInputElement).value || ""; // Haal code snippet op
+        const codeSnippet: string = (this.view.querySelector("#code-snippet") as HTMLTextAreaElement).value.trim();
+        console.log("Code snippet value:", codeSnippet);
         await Promise.resolve();
 
         if (!content && !codeSnippet) {
